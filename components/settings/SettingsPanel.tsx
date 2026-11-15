@@ -5,11 +5,14 @@ import { clsx } from "clsx";
 import { useProgress } from "@/lib/progress-store";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { Button } from "@/components/ui/Button";
+import { Grandpa } from "@/components/grandpa/Grandpa";
+import type { GrandpaMood } from "@/lib/grandpa";
 
-function Toggle({ label, hint, on, onChange }: { label: string; hint: string; on: boolean; onChange: (v: boolean) => void }) {
+function Toggle({ label, hint, on, onChange, mood }: { label: string; hint: string; on: boolean; onChange: (v: boolean) => void; mood: GrandpaMood }) {
   return (
     <div className="flex items-center justify-between gap-4 py-4">
-      <div>
+      <Grandpa mood={mood} size={56} decorative />
+      <div className="flex-1">
         <p className="font-display text-lg font-bold">{label}</p>
         <p className="text-sm text-muted">{hint}</p>
       </div>
@@ -39,10 +42,12 @@ export function SettingsPanel() {
   return (
     <div className="mt-6 space-y-4">
       <section className="card divide-y-2 divide-border px-5">
-        <Toggle label="🌙 Night forest" hint="Moonlight, stars and fireflies." on={settings.night} onChange={(v) => setSetting("night", v)} />
-        <Toggle label="🍃 Calm mode" hint="Stops the trees, birds and clouds from moving." on={settings.calm} onChange={(v) => setSetting("calm", v)} />
+        <Toggle label="🌙 Night forest" hint="Moonlight, stars and fireflies." on={settings.night} mood={settings.night ? "campfire" : "umbrella"} onChange={(v) => setSetting("night", v)} />
+        <Toggle label="🍃 Calm mode" hint="Stops the trees, birds and clouds from moving." on={settings.calm} mood={settings.calm ? "meditating-glow" : "music"} onChange={(v) => setSetting("calm", v)} />
         <div className="py-4">
-          <p className="font-display text-lg font-bold">🔤 Text size</p>
+          <p className="flex items-center gap-2 font-display text-lg font-bold">
+            <Grandpa mood="binoculars" size={56} decorative /> 🔤 Text size
+          </p>
           <div className="mt-2 flex gap-2" role="radiogroup" aria-label="Text size">
             {(["md", "lg", "xl"] as const).map((s, i) => (
               <button
@@ -61,7 +66,9 @@ export function SettingsPanel() {
       </section>
 
       <section className="card p-5">
-        <p className="font-display text-lg font-bold">🔄 Start my path again</p>
+        <p className="flex items-center gap-2 font-display text-lg font-bold">
+          <Grandpa mood={wasReset ? "planting" : confirm ? "worried" : "long-ago"} size={56} decorative /> 🔄 Start my path again
+        </p>
         <p className="text-sm text-muted">Clears your lotuses and quiz score on this device. Your settings stay.</p>
         {!confirm ? (
           <Button variant="soft" className="mt-3" onClick={() => setConfirm(true)}>

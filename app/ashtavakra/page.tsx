@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { JourneyMap } from "@/components/journey/JourneyMap";
 import { Character } from "@/components/characters/Character";
+import { Grandpa } from "@/components/grandpa/Grandpa";
 
-export const metadata = { title: "Ashtavakra Gita — Gurukul Stories" };
+export const metadata = { title: "Ashtavakra Gita — Grandpa’s Story Bag" };
 
 export default function AshtavakraPath() {
   return (
@@ -22,14 +23,17 @@ export default function AshtavakraPath() {
       </div>
 
       <nav aria-label="More to explore" className="mt-10 grid gap-3 sm:grid-cols-3">
-        <Link href="/ashtavakra/words" className="card p-4 text-center font-display text-lg font-bold hover:-translate-y-0.5">
-          📜 Wise words
+        <Link href="/ashtavakra/words" className="card flex flex-col items-center p-4 text-center font-display text-lg font-bold hover:-translate-y-0.5">
+          <Grandpa mood="scroll" size={72} decorative />
+          Wise words
         </Link>
-        <Link href="/ashtavakra/quiz" className="card p-4 text-center font-display text-lg font-bold hover:-translate-y-0.5">
-          🌟 Take the quiz
+        <Link href="/ashtavakra/quiz" className="card flex flex-col items-center p-4 text-center font-display text-lg font-bold hover:-translate-y-0.5">
+          <Grandpa mood="eureka" size={72} decorative />
+          Take the quiz
         </Link>
-        <Link href="/about" className="card p-4 text-center font-display text-lg font-bold hover:-translate-y-0.5">
-          📚 For grown-ups
+        <Link href="/about" className="card flex flex-col items-center p-4 text-center font-display text-lg font-bold hover:-translate-y-0.5">
+          <Grandpa mood="reading-calm" size={72} decorative />
+          For grown-ups
         </Link>
       </nav>
     </div>

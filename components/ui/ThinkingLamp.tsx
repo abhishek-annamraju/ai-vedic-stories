@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Button } from "./Button";
-import { Character } from "@/components/characters/Character";
-import type { CharacterId } from "@/lib/content/types";
 import { Inline } from "./RichText";
+import { Grandpa } from "@/components/grandpa/Grandpa";
+import type { GrandpaMood } from "@/lib/grandpa";
 
 const THINK_MS = 4000;
 
@@ -16,12 +16,13 @@ const THINK_MS = 4000;
 export function ThinkingLamp({
   question,
   reveal,
-  guide = "uddalaka",
+  revealMood = "teaching",
   onRevealed,
 }: {
   question: string;
   reveal: string;
-  guide?: CharacterId;
+  /** Grandpa's face when he gives the answer. */
+  revealMood?: GrandpaMood;
   onRevealed?: () => void;
 }) {
   const [phase, setPhase] = useState<"idle" | "thinking" | "ready" | "revealed">("idle");
@@ -36,10 +37,19 @@ export function ThinkingLamp({
 
   return (
     <section aria-labelledby="think-q" className="card p-5 sm:p-6">
-      <p className="text-sm font-bold uppercase tracking-wider text-muted">Think about it</p>
-      <h2 id="think-q" className="mt-1 font-display text-xl font-bold leading-snug sm:text-2xl">
-        <Inline text={question} />
-      </h2>
+      <div className="flex items-start gap-3">
+        <Grandpa
+          mood={phase === "idle" ? "wondering" : phase === "thinking" ? "pondering-idea" : "idea"}
+          size={80}
+          decorative
+        />
+        <div>
+          <p className="text-sm font-bold uppercase tracking-wider text-muted">Think about it</p>
+          <h2 id="think-q" className="mt-1 font-display text-xl font-bold leading-snug sm:text-2xl">
+            <Inline text={question} />
+          </h2>
+        </div>
+      </div>
 
       <label className="mt-4 block text-sm font-bold text-muted" htmlFor="my-idea">
         My idea (you can also just think it!)
@@ -82,7 +92,7 @@ export function ThinkingLamp({
               onRevealed?.();
             }}
           >
-            See what Guru-ji says
+            See what Grandpa says
           </Button>
         )}
       </div>
@@ -95,7 +105,7 @@ export function ThinkingLamp({
               animate={{ opacity: 1, y: 0 }}
               className="mt-5 flex items-end gap-3 rounded-3xl bg-leaf-soft p-4"
             >
-              <Character id={guide} size={64} decorative bob={false} />
+              <Grandpa mood={revealMood} size={72} decorative />
               <div>
                 {idea.trim() && (
                   <p className="mb-2 text-sm text-muted">

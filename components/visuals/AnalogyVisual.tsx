@@ -6,18 +6,23 @@ import { clsx } from "clsx";
 import type { CharacterId, VisualSpec } from "@/lib/content/types";
 import { Button } from "@/components/ui/Button";
 import { Character } from "@/components/characters/Character";
+import { Grandpa } from "@/components/grandpa/Grandpa";
+import type { GrandpaMood } from "@/lib/grandpa";
 
 /* Every picture is a small experiment: the child changes something, and one sentence underneath says
    what to notice right now. The thing the chapter points at (screen, gold, sky, ocean…) never changes. */
 
-function Frame({ children, notice, controls }: { children: ReactNode; notice: string; controls?: ReactNode }) {
+function Frame({ children, notice, controls, grandpa }: { children: ReactNode; notice: string; controls?: ReactNode; grandpa: GrandpaMood }) {
   return (
     <div>
       <div className="relative overflow-hidden rounded-3xl border-2 border-border bg-river-soft">{children}</div>
       {controls && <div className="mt-4 flex flex-wrap items-center gap-3">{controls}</div>}
-      <p aria-live="polite" className="mt-3 rounded-2xl bg-saffron-soft px-4 py-3 font-display text-lg font-bold">
-        {notice}
-      </p>
+      <div className="mt-3 flex items-center gap-2 rounded-2xl bg-saffron-soft px-2 py-2">
+        <Grandpa mood={grandpa} size={60} />
+        <p aria-live="polite" className="font-display text-lg font-bold">
+          {notice}
+        </p>
+      </div>
     </div>
   );
 }
@@ -55,6 +60,7 @@ function Screen() {
   const film = i >= 0 ? FILM[i] : null;
   return (
     <Frame
+      grandpa={!film ? "camera" : "laugh"}
       notice={
         !film
           ? "The screen is blank. Play the film and watch the screen carefully."
@@ -117,6 +123,7 @@ function Gold() {
   const reduce = useReducedMotion();
   return (
     <Frame
+      grandpa={shape === "Melt it all" ? "starstruck" : "ok"}
       notice={shape === "Melt it all" ? "Melted down: only gold. It was gold all along." : `Shape: ${shape}. Made of: still gold!`}
       controls={(Object.keys(SHAPES) as (keyof typeof SHAPES)[]).map((s) => (
         <Button key={s} variant={s === shape ? "primary" : "soft"} aria-pressed={s === shape} onClick={() => setShape(s)}>
@@ -146,6 +153,7 @@ function Space({ mode }: { mode: "room" | "smoke" }) {
   if (mode === "room") {
     return (
       <Frame
+        grandpa={down ? "shrug" : "wondering"}
         notice={down ? "The walls are gone. Was the space damaged? Not at all — it’s exactly where it was." : "The walls don’t make new space. They just go around space that was already there."}
         controls={
           <Button onClick={() => setDown(!down)} variant={down ? "soft" : "primary"}>
@@ -175,6 +183,8 @@ function Space({ mode }: { mode: "room" | "smoke" }) {
   }
   return (
     <Frame
+      grandpa={puffs.length ? "hug-world" : "wondering"}
+     
       notice={puffs.length === 0 ? "Puff some smoke into the sky. Will the sky get dirty?" : `${puffs.length} puff${puffs.length > 1 ? "s" : ""} of smoke… and the sky is still perfectly clear!`}
       controls={<Button onClick={() => setPuffs([...puffs, Date.now()].slice(-8))}>💨 Puff smoke</Button>}
     >
@@ -200,6 +210,7 @@ function Boat() {
   const reduce = useReducedMotion();
   return (
     <Frame
+      grandpa={wind < 40 ? "serene" : "brave"}
       notice={wind < 40 ? "A gentle breeze. The boat drifts. Deep down, the water is still." : "A storm! Waves crash and the boat rocks — and a hundred feet down, the water is perfectly still."}
       controls={<Slider label="Storm on the surface" value={wind} onChange={setWind} left="🍃" right="🌪️" />}
     >
@@ -226,6 +237,7 @@ function LetGo({ labels, icon, prompt, centerBefore, centerAfter, settled }: Ext
   const reduce = useReducedMotion();
   return (
     <Frame
+      grandpa={done ? "content-glow" : "worried"}
       notice={done ? settled : `${prompt} ${left.length} left.`}
       controls={gone.length > 0 ? <Button variant="soft" onClick={() => setGone([])}>↺ Start again</Button> : null}
     >
@@ -265,6 +277,7 @@ function Sugar() {
   const MELT = reduce ? 0.2 : 4;
   return (
     <Frame
+      grandpa={cubes.length === 0 ? "wondering" : stirs > 0 ? "chuckle" : "delighted"}
       notice={cubes.length === 0 ? "Drop a sugar cube into the warm milk. You don’t need to push it." : stirs > 0 ? "Stirring hard didn’t make it melt any faster. Just let it rest." : "Watch… it melts on its own. No effort needed. That’s “dissolve”."}
       controls={
         <>
@@ -296,6 +309,7 @@ function Monkey() {
   const reduce = useReducedMotion();
   return (
     <Frame
+      grandpa={open ? "chuckle" : tugs > 0 ? "grumpy" : "puzzled"}
       notice={open ? "The hand slides out. Nothing was holding the monkey — only its own grip." : tugs > 0 ? `Pulled ${tugs} time${tugs > 1 ? "s" : ""}… still stuck! The fist is too big for the jar’s neck.` : "The monkey grabbed the nuts and now its fist is stuck. What will free it?"}
       controls={
         open ? (
@@ -339,7 +353,8 @@ function Todo() {
     setDone(doneCount + 1);
   };
   return (
-    <Frame notice={doneCount === 0 ? "Tick things off the list. When will it be finished?" : `You finished ${doneCount}… and the list has ${items.length} things on it! It never ends. Find peace while doing.`}>
+    <Frame
+      grandpa={doneCount === 0 ? "writing" : doneCount > 3 ? "overwhelmed" : "phew"} notice={doneCount === 0 ? "Tick things off the list. When will it be finished?" : `You finished ${doneCount}… and the list has ${items.length} things on it! It never ends. Find peace while doing.`}>
       <div className="bg-[#fffdf7] p-4">
         <p className="font-display text-lg font-extrabold">📝 To do</p>
         <ul className="mt-2 space-y-1.5">
@@ -372,6 +387,7 @@ function Weather() {
   const s = SKIES[sky];
   return (
     <Frame
+      grandpa={complain ? "sad-tear" : sky === 0 ? "laugh" : "umbrella"}
       notice={complain ? "“Why me? It shouldn’t rain!” — the rain didn’t stop. Only the misery got added." : sky === 0 ? "Change the weather. Then try complaining about it." : "The weather happens. You can carry an umbrella — and stay at peace."}
       controls={
         <>
@@ -408,6 +424,7 @@ function Mud() {
   }, [mud]);
   return (
     <Frame
+      grandpa={mud > 0.6 ? "puzzled" : mud > 0.05 ? "wondering" : "serene"}
       notice={mud > 0.6 ? "Cloudy! Now… stop stirring, and just watch." : mud > 0.05 ? "The mud is sinking by itself. You don’t have to do anything." : "Clear. It settled all on its own."}
       controls={<Button variant="soft" onClick={() => setMud(Math.min(1, mud + 0.4))}>🥄 Stir harder</Button>}
     >
@@ -427,6 +444,7 @@ function Happily({ who, actions }: { who: CharacterId; actions: { label: string;
   const a = i === null ? null : actions[i];
   return (
     <Frame
+      grandpa={a ? "silly" : "delighted"}
       notice={a ? `${a.label} — happily. No “Am I doing enough?” Just this.` : "Pick what the child does next. Watch what stays the same."}
       controls={actions.map((x, k) => (
         <Button key={x.label} variant={k === i ? "primary" : "soft"} aria-pressed={k === i} onClick={() => setI(k)}>
@@ -457,6 +475,7 @@ function Dream() {
   const reduce = useReducedMotion();
   return (
     <Frame
+      grandpa={awake ? "phew" : "sleeping"}
       notice={awake ? "Awake! No need to escape the tiger or fight it. The whole problem is simply gone — and you’re still here." : "Shh… a dream of a big scary tiger. It feels so real…"}
       controls={
         <Button onClick={() => setAwake(!awake)} variant={awake ? "soft" : "primary"}>
@@ -488,6 +507,7 @@ function Sleep() {
   const awake = Math.min(100, 30 + tries * 15);
   return (
     <Frame
+      grandpa={letGo ? "sleeping" : tries === 0 ? "attention" : "overwhelmed"}
       notice={letGo ? "Zzz… Sleep came the moment you stopped trying." : tries === 0 ? "Help the child fall asleep. Try hard!" : `Trying harder… now even MORE awake (${awake}%)!`}
       controls={
         letGo ? (
@@ -522,6 +542,7 @@ function Lake() {
   const storm = things.includes("Storm");
   return (
     <Frame
+      grandpa={storm ? "umbrella" : things.length ? "content-glow" : "daydream"}
       notice={things.length === 0 ? "Add things to the sky. Watch the lake." : storm ? "The storm ruffles the surface — but deep down, the lake is still and clear." : "The lake shows everything perfectly — without grabbing it or pushing it away."}
       controls={
         <>
@@ -554,6 +575,7 @@ function Thorns({ labels }: { labels: string[] }) {
   const left = labels.filter((l) => !pulled.includes(l));
   return (
     <Frame
+      grandpa={left.length === 0 ? "phew" : "worried"}
       notice={left.length === 0 ? "Ahh. All the thorns are out. You can still think — the thoughts just don’t stab any more." : `Each opinion we cling to is a little thorn. Pull them out! ${left.length} left.`}
       controls={pulled.length > 0 ? <Button variant="soft" onClick={() => setPulled([])}>↺ Start again</Button> : null}
     >
@@ -587,6 +609,7 @@ function Play() {
   const r = ROLES[i];
   return (
     <Frame
+      grandpa={curtain ? "ta-da" : "sparkle-wink"}
       notice={curtain ? "The curtain falls. “Were you the king or the beggar?” The actor smiles — the question no longer applies." : `The actor is playing ${r.role}. Change the role, then let the curtain fall.`}
       controls={
         curtain ? (

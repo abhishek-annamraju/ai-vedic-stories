@@ -1,12 +1,20 @@
-# Gurukul Stories 🪷
+# Grandpa’s Story Bag 🎒
 
-Cute, animated, kid-friendly retellings of Vedic stories and teachings — set in a living forest gurukul with
-rishis, students, swaying trees, birds, butterflies and (at night) fireflies.
+Grandpa opens his old cloth bag and pulls out a story. Cute, animated, kid-friendly retellings of Vedic stories
+and teachings, told by a grandpa with 97 faces, in a living forest with rishis, students, swaying trees, birds,
+butterflies and (at night) fireflies.
 
 **First scroll: the Ashtavakra Gita.** A boy with eight bends out-thinks a royal court, then teaches King Janaka
 who he really is.
 
 ## What's in it
+
+- **Grandpa** — the storyteller. His 97 stickers (`public/grandpa/`, named moods in `lib/grandpa.ts`) appear
+  wherever the feeling fits: on every story page, reacting inside every chapter picture, in quiz feedback,
+  celebrations, settings, the chat and the time-of-day greeting on the home page. A test makes sure every
+  sticker is used somewhere. Kids can browse them all in **Grandpa’s sticker book** (`/grandpa`).
+- **Ask Grandpa** — a chat that answers ONLY questions about the stories, their characters and teachings (see
+  "Ask Grandpa safety" below).
 
 - **Home** — the forest gurukul and the scroll shelf.
 - **My Path** (`/ashtavakra`) — a winding journey map: the *Story Grove* (13 stories) → the *Gate to Gita Hill* →
@@ -42,15 +50,32 @@ word for word.
 (`RICHARDS` in `chapters.ts`). The rest are TODO until the text can be fetched from realization.org or
 Wikisource (both blocked from the build sandbox) — never fill them in from memory.
 
+## Ask Grandpa safety
+
+`app/api/ask-grandpa/route.ts` → `lib/ask-grandpa.ts`, guards in `lib/safety.ts`, tests in `lib/ask-grandpa.test.ts`.
+
+1. **No personal data leaves the device.** Names, ages, schools, addresses, phone numbers, emails, handles and links
+   are caught in the browser and again on the server; such questions never reach the AI.
+2. **Story questions only.** The model (Claude Opus 5.5, low effort, structured JSON output) is grounded in the
+   app's own story text and must classify every message. Anything not about the stories gets a **fixed** reply
+   written in code — the model's own words are only ever shown for on-topic answers.
+3. **Child-safe answers.** Short, gentle, grandpa-voiced; answers are re-checked for personal details, links and
+   adult words before display. If a child seems sad, scared or unsafe, Grandpa suggests talking to a trusted grown-up.
+4. **Nothing stored.** No accounts, no saved chats, questions are never logged; a small per-visitor rate limit.
+
+Server-side refusal fallbacks are enabled (`fallbacks: "default"`), and the 21k-token grounding prompt is cached.
+
 ## Stack
 
 Next.js 16 (App Router, all pages statically generated) + React 19 + TypeScript + Tailwind CSS v4 +
-Framer Motion + Zustand (persisted) + Vitest — the same stack as the other projects.
+Framer Motion + Zustand (persisted) + Vitest + the Claude API (`@anthropic-ai/sdk`) for Ask Grandpa — the same stack
+as the other projects.
 
 ## Running it
 
 ```bash
 npm install
+cp .env.local.example .env.local   # add ANTHROPIC_API_KEY for Ask Grandpa
 npm run dev
 ```
 
@@ -62,4 +87,14 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Deploying
 
-Import the repo into Vercel (or Netlify / Cloudflare Pages). No environment variables are needed.
+Import the repo into Vercel (or Netlify / Cloudflare Pages) and set `ANTHROPIC_API_KEY` in the project’s
+environment variables. Everything except Ask Grandpa works without it.
+
+## Stickers
+
+The stickers were cut from three sticker sheets with `scripts/slice-stickers.py` using hand-measured boxes
+(`scripts/sticker-boxes-sheet{1,2,3}.json`), with white backgrounds removed:
+
+```bash
+python3 -I scripts/slice-stickers.py public/grandpa sheet1.webp:scripts/sticker-boxes-sheet1.json sheet2.webp:scripts/sticker-boxes-sheet2.json sheet3.webp:scripts/sticker-boxes-sheet3.json
+```

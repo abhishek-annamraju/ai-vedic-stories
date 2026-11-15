@@ -1,11 +1,18 @@
 @AGENTS.md
 
-# Gurukul Stories — Product & UX Principles
+# Grandpa’s Story Bag — Product & UX Principles
 
 Apply these automatically to any UI/UX or content work in this repo.
 
 **Audience:** children (roughly 6–12) learning with a parent or teacher. Everything should feel like a cute,
-warm storybook forest gurukul — rishis, students, trees, rivers, lotuses — never like a dashboard.
+warm storybook forest — rishis, students, trees, rivers, lotuses — told by Grandpa, never like a dashboard.
+
+**Grandpa:** the narrator. Use his stickers (`<Grandpa mood=…>` / `<GrandpaSays>`, moods in `lib/grandpa.ts`) where
+the feeling matches the moment. Every one of the 97 moods must stay in use (a test enforces this).
+
+**Ask Grandpa (chat):** story questions only — anything else gets the fixed replies in `lib/grandpa-replies.ts`, never
+model text. Personal details are blocked before sending (`lib/safety.ts`, client and server). Never log questions,
+never store chats, keep answers child-safe. Any change here needs a test in `lib/ask-grandpa.test.ts`.
 
 **Content is data.** Story and chapter words live in `content/<collection>/*.md` (source of truth) and are compiled
 by `npm run content` into `lib/content/<collection>/generated/`. Staging, interactions and visuals are layered on

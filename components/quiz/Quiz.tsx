@@ -8,6 +8,12 @@ import { QUIZ } from "@/lib/content/ashtavakra";
 import { Button } from "@/components/ui/Button";
 import { useProgress } from "@/lib/progress-store";
 import { useHasMounted } from "@/lib/useHasMounted";
+import { Grandpa } from "@/components/grandpa/Grandpa";
+import type { GrandpaMood } from "@/lib/grandpa";
+
+// Different happy faces for right answers; gentle, never-shaming ones for misses.
+const RIGHT: GrandpaMood[] = ["thumbs-up", "yay", "starstruck", "cheer", "sparkle-wink", "lol"];
+const NOT_YET: GrandpaMood[] = ["psst", "wink-point", "wondering"];
 
 export function Quiz() {
   const [i, setI] = useState(0);
@@ -22,7 +28,11 @@ export function Quiz() {
   if (finished) {
     return (
       <div className="card mt-6 p-6 text-center">
-        <p className="text-5xl" aria-hidden>🌟</p>
+        <Grandpa
+          mood={score === QUIZ.length ? "party" : score >= QUIZ.length / 2 ? "proud" : "namaste-wink"}
+          size={120}
+          className="mx-auto"
+        />
         <p className="mt-2 font-display text-2xl font-extrabold">
           You got {score} of {QUIZ.length}!
         </p>
@@ -95,7 +105,9 @@ export function Quiz() {
 
         <div aria-live="polite">
           {answered && (
-            <motion.div initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={clsx("mt-4 rounded-2xl p-4", correct ? "bg-leaf-soft" : "bg-saffron-soft")}>
+            <motion.div initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={clsx("mt-4 flex items-start gap-3 rounded-2xl p-4", correct ? "bg-leaf-soft" : "bg-saffron-soft")}>
+              <Grandpa mood={correct ? RIGHT[i % RIGHT.length] : NOT_YET[i % NOT_YET.length]} size={72} />
+              <div>
               <p className="font-display text-lg font-extrabold">{correct ? "Yes! 🎉" : "Not quite — here’s the secret:"}</p>
               <p className="mt-1 text-lg">{q.why}</p>
               {!correct && q.link && (
@@ -103,6 +115,7 @@ export function Quiz() {
                   Revisit: {q.link.label}
                 </Link>
               )}
+              </div>
             </motion.div>
           )}
         </div>

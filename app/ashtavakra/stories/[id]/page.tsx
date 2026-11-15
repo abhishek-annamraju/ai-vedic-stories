@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/ashtavakra/stories/[id]">) {
   const { id } = await params;
   const story = getStory(id);
-  return { title: story ? `${story.title} — Gurukul Stories` : "Gurukul Stories" };
+  return { title: story ? `${story.title} — Grandpa’s Story Bag` : "Grandpa’s Story Bag" };
 }
 
 export default async function StoryPage({ params }: PageProps<"/ashtavakra/stories/[id]">) {

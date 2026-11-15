@@ -11,6 +11,7 @@ import { Button, ButtonLink, Pill } from "@/components/ui/Button";
 import { ThinkingLamp } from "@/components/ui/ThinkingLamp";
 import { Character } from "@/components/characters/Character";
 import { Inline, RichText } from "@/components/ui/RichText";
+import { Grandpa } from "@/components/grandpa/Grandpa";
 import { useProgress } from "@/lib/progress-store";
 import { useHasMounted } from "@/lib/useHasMounted";
 import type { JourneyStop } from "@/lib/journey";
@@ -36,7 +37,8 @@ function Riddle({ page }: { page: RiddlePage }) {
                 <Button onClick={() => setShown([...shown, i])}>🤔 I have a guess — show me!</Button>
               </div>
             ) : (
-              <motion.div aria-live="polite" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-2xl bg-leaf-soft p-4">
+              <motion.div aria-live="polite" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 flex items-start gap-3 rounded-2xl bg-leaf-soft p-4">
+                <Grandpa mood="eureka" size={56} decorative />
                 <RichText blocks={r.answer} />
               </motion.div>
             )}
@@ -103,7 +105,8 @@ function Ladder({ page }: { page: LadderPage }) {
           )}
         </AnimatePresence>
         {finished && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 rounded-2xl bg-leaf-soft p-4 font-bold">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 flex items-center gap-3 rounded-2xl bg-leaf-soft p-4 font-bold">
+            <Grandpa mood="yay" size={64} decorative />
             <RichText blocks={page.ending} />
           </motion.div>
         )}
@@ -210,7 +213,10 @@ export function StoryReader({ story, next }: { story: Story; next: JourneyStop |
         </div>
         <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight sm:text-4xl">{story.title}</h1>
         <p className="mt-1 font-display text-lg font-bold text-saffron">
-          {story.subtitle} <span className="font-sans text-sm font-bold text-muted">· {story.readingTime} read</span>
+          {story.subtitle}
+        </p>
+        <p className="mt-1 flex items-center gap-1 text-sm font-bold text-muted">
+          <Grandpa mood="hourglass" size={32} decorative /> {story.readingTime} read
         </p>
       </header>
 
@@ -237,20 +243,26 @@ export function StoryReader({ story, next }: { story: Story; next: JourneyStop |
             <div className="card overflow-hidden">
               <SceneArt scene={page.scene} cast={page.cast} speaker={page.speaker} className="h-52 rounded-b-none border-0 border-b-2 sm:h-64" />
               <div className="p-5 sm:p-7">
-                <h2 className="mb-3 font-display text-2xl font-extrabold">{page.title}</h2>
+                <div className="mb-3 flex items-center gap-3">
+                  {page.grandpa && <Grandpa mood={page.grandpa} size={68} />}
+                  <h2 className="font-display text-2xl font-extrabold">{page.title}</h2>
+                </div>
                 <PageBody page={page} />
               </div>
             </div>
           )}
 
           {isThink && (
-            <ThinkingLamp question={story.reflection.question} reveal={story.reflection.reveal} onRevealed={() => setThought(true)} />
+            <ThinkingLamp question={story.reflection.question} reveal={story.reflection.reveal} revealMood="remember" onRevealed={() => setThought(true)} />
           )}
 
           {isTeach && (
             <div className="space-y-4">
               <section className="card p-5 sm:p-6">
-                <h2 className="font-display text-2xl font-extrabold">🌱 What this story teaches</h2>
+                <div className="flex items-center gap-3">
+                  <Grandpa mood="seedling" size={64} decorative />
+                  <h2 className="font-display text-2xl font-extrabold">What this story teaches</h2>
+                </div>
                 <ul className="mt-3 space-y-2">
                   {story.teaches.map((t) => (
                     <li key={t} className="flex gap-2 text-lg">
@@ -264,7 +276,9 @@ export function StoryReader({ story, next }: { story: Story; next: JourneyStop |
               </section>
 
               <details className="card p-5">
-                <summary className="min-h-11 cursor-pointer font-display text-lg font-bold">📜 Where this story comes from</summary>
+                <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-display text-lg font-bold">
+                  <Grandpa mood="quill" size={44} decorative /> Where this story comes from
+                </summary>
                 <div className="mt-3 space-y-3 text-sm">
                   <p className="font-bold">{story.sourceBadge}</p>
                   {story.versionNotes.map((n) => (
@@ -291,11 +305,13 @@ export function StoryReader({ story, next }: { story: Story; next: JourneyStop |
               <div className="card flex flex-col items-center gap-3 p-6 text-center">
                 {mounted && done ? (
                   <>
+                    <Grandpa mood="thumbs-up" size={96} />
                     <p className="font-display text-xl font-bold">🪷 This lotus has bloomed on your path.</p>
                     {next && <ButtonLink href={next.href}>Next: {next.title} →</ButtonLink>}
                   </>
                 ) : (
                   <>
+                    <Grandpa mood="hopeful" size={96} />
                     <p className="font-display text-xl font-bold">You reached the end of the story!</p>
                     <Button variant="leaf" onClick={() => completeStory(story.id, story.title, STORIES.length)}>
                       🪷 Bloom my lotus

@@ -3,26 +3,30 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useProgress, type Milestone } from "@/lib/progress-store";
+import { Grandpa } from "@/components/grandpa/Grandpa";
+import type { GrandpaMood } from "@/lib/grandpa";
 
-function copy(m: Milestone): { title: string; body: string; big: boolean } {
+function copy(m: Milestone): { title: string; body: string; big: boolean; mood: GrandpaMood } {
   switch (m.kind) {
     case "story":
-      return { title: "A lotus blooms! 🪷", body: `You finished “${m.title}”. It now glows on your path.`, big: false };
+      return { title: "A lotus blooms! 🪷", body: `You finished “${m.title}”. It now glows on your path.`, big: false, mood: "delighted" };
     case "chapter":
-      return { title: `Chapter ${m.number} learned! 🪷`, body: `“${m.title}” is now a lotus on your path.`, big: false };
+      return { title: `Chapter ${m.number} learned! 🪷`, body: `“${m.title}” is now a lotus on your path.`, big: false, mood: "proud" };
     case "quiz":
-      return { title: "Quiz complete! 🌟", body: `You answered ${m.score} of ${m.total} correctly.`, big: false };
+      return { title: "Quiz complete! 🌟", body: `You answered ${m.score} of ${m.total} correctly.`, big: false, mood: "cheer" };
     case "grove-complete":
       return {
         title: "You walked the whole Story Grove!",
         body: "You know Ashtavakra and King Janaka now. The path up Gita Hill is waiting for you.",
         big: true,
+        mood: "hero",
       };
     case "gita-complete":
       return {
         title: "You finished the whole Ashtavakra Gita!",
         body: "All 20 chapters and 298 verses. Like Janaka, you have heard the whole teaching. How wonderful you are!",
         big: true,
+        mood: "birthday",
       };
   }
 }
@@ -72,12 +76,11 @@ export function Celebration() {
             )}
             <motion.span
               aria-hidden
-              className={c.big ? "text-5xl" : "text-3xl"}
-              initial={reduce ? false : { scale: 0, rotate: -40 }}
+              initial={reduce ? false : { scale: 0, rotate: -20 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.1 }}
             >
-              🪷
+              <Grandpa mood={c.mood} size={c.big ? 96 : 64} decorative />
             </motion.span>
             <div className="relative">
               <p className={`font-display font-extrabold ${c.big ? "text-xl" : "text-lg"}`}>{c.title}</p>

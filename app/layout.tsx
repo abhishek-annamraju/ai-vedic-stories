@@ -5,15 +5,17 @@ import { ForestBackdrop } from "@/components/scene/ForestBackdrop";
 import { SettingsSync, SETTINGS_INIT } from "@/components/ui/SettingsSync";
 import { Celebration } from "@/components/ui/Celebration";
 import { PageTransition } from "@/components/ui/PageTransition";
+import { AskGrandpa } from "@/components/chat/AskGrandpa";
+import { Footer } from "@/components/ui/Footer";
 import "./globals.css";
 
 const display = Baloo_2({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700", "800"] });
 const body = Nunito({ variable: "--font-body", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  title: "Gurukul Stories — Vedic wisdom for little learners",
+  title: "Grandpa’s Story Bag — Vedic stories for little learners",
   description:
-    "Animated, kid-friendly retellings of Vedic stories and teachings, starting with the Ashtavakra Gita: a boy sage, a wise king, and the question “Who am I?”",
+    "Grandpa opens his story bag: animated, kid-friendly Vedic stories and teachings, starting with the Ashtavakra Gita — a boy sage, a wise king, and the question “Who am I?”",
 };
 
 export const viewport: Viewport = {
@@ -33,10 +35,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ForestBackdrop />
         <SettingsSync />
         <NavBar />
-        <main id="main" className="flex-1 pb-24 sm:pb-10">
+        <main id="main" className="flex-1 pb-6">
           <PageTransition>{children}</PageTransition>
         </main>
+        <Footer />
         <Celebration />
+        <AskGrandpa />
       </body>
     </html>
   );

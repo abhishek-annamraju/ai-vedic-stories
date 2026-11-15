@@ -1,3 +1,5 @@
+import type { GrandpaMood } from "../grandpa";
+
 /**
  * Content model for every scroll (text collection) in the app.
  *
@@ -53,6 +55,8 @@ export type RichText = string[];
 export interface StoryPageBase {
   /** Short heading for the page, e.g. "The night of recitation". */
   title: string;
+  /** How Grandpa feels telling this page — one of the moods in lib/grandpa.ts. */
+  grandpa?: GrandpaMood;
   scene: SceneId;
   cast: CharacterId[];
   /** Who is talking on this page, if anyone — drawn with a speech bubble. */

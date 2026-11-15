@@ -1,5 +1,6 @@
 import type { CharacterId, SceneId, Source, Story, StoryPage } from "../types";
 import RAW from "./generated/stories.json";
+import type { GrandpaMood } from "../../grandpa";
 
 /**
  * Ashtavakra stories. The words come from content/ashtavakra/0{1,2}-stories-*.md (via
@@ -183,6 +184,23 @@ const STAGING: Record<string, { hero: CharacterId; pages: Stage[]; sources: Sour
   },
 };
 
+/** Grandpa's feeling on each page, in markdown page order (so a page replaced by an interaction keeps its mood). */
+const GRANDPA_MOODS: Record<string, GrandpaMood[]> = {
+  "s01-voice-from-the-womb": ["reading-calm", "gasp", "shocked", "sad-tear"],
+  "s02-not-your-fathers-lap": ["reading", "worried", "moved", "brave"],
+  "s03-boy-at-the-gate": ["wink-point", "attention", "puzzled", "starstruck"],
+  "s04-the-great-debate": ["brave", "teaching", "music", "hero"],
+  "s05-son-of-the-sea": ["attention", "magic", "happy-tear", "delighted"],
+  "s06-dancers-who-laughed": ["worried", "meditating", "shocked", "hourglass"],
+  "s07-test-in-the-north": ["big-love", "cosy-scarf", "brave", "party"],
+  "s08-court-that-laughed": ["grumpy", "laugh", "teaching", "namaste"],
+  "s09-the-kings-dream": ["sleeping", "gasp", "overwhelmed", "serene"],
+  "s10-one-foot-in-the-stirrup": ["reading", "hiker", "shh", "meditating-glow"],
+  "s11-what-is-your-light": ["long-ago", "lantern", "awe-light"],
+  "s12-mithila-burning": ["shocked", "big-love", "scroll"],
+  "s13-sulabha": ["wondering", "grumpy", "heart-hands", "shh"],
+};
+
 /** Pages rebuilt as interactions. Text is copied verbatim from the markdown page it replaces. */
 const INTERACTIVE: Record<string, Record<number, StoryPage | null>> = {
   "s03-boy-at-the-gate": {
@@ -291,14 +309,16 @@ function build(raw: RawStory): Story {
   if (!stage) throw new Error(`No staging for story ${raw.id}`);
   const overrides = INTERACTIVE[raw.id] ?? {};
   const pages: StoryPage[] = [];
+  const moods = GRANDPA_MOODS[raw.id];
+  if (!moods || moods.length !== raw.pages.length) throw new Error(`Grandpa moods don't match pages for ${raw.id}`);
   raw.pages.forEach((p, i) => {
     if (i in overrides) {
       const o = overrides[i];
-      if (o) pages.push(o);
+      if (o) pages.push({ ...o, grandpa: moods[i] });
       return;
     }
     const [scene, cast, speaker] = stage.pages[i] ?? stage.pages[stage.pages.length - 1];
-    pages.push({ kind: "text", title: p.title, body: p.body, scene, cast, speaker });
+    pages.push({ kind: "text", title: p.title, body: p.body, scene, cast, speaker, grandpa: moods[i] });
   });
   return {
     id: raw.id,

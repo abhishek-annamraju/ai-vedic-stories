@@ -12,6 +12,7 @@ import { AnalogyVisual } from "@/components/visuals/AnalogyVisual";
 import { ThinkingLamp } from "@/components/ui/ThinkingLamp";
 import { Button, ButtonLink, Pill } from "@/components/ui/Button";
 import { Inline, RichText } from "@/components/ui/RichText";
+import { Grandpa } from "@/components/grandpa/Grandpa";
 import { useProgress } from "@/lib/progress-store";
 import { useHasMounted } from "@/lib/useHasMounted";
 import type { JourneyStop } from "@/lib/journey";
@@ -33,8 +34,8 @@ function VerseCards({ chapter }: { chapter: Chapter }) {
   return (
     <section aria-labelledby="key-verses">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 id="key-verses" className="font-display text-2xl font-extrabold">
-          Key verses
+        <h2 id="key-verses" className="flex items-center gap-2 font-display text-2xl font-extrabold">
+          <Grandpa mood="magnifier" size={52} decorative /> Key verses
         </h2>
         <span className="text-sm font-bold text-muted">
           {i + 1} of {verses.length}
@@ -197,7 +198,9 @@ export function ChapterView({ chapter, next }: { chapter: Chapter; next: Journey
               <p className="mt-4 rounded-2xl bg-saffron-soft p-4 font-display text-xl font-bold leading-snug">
                 <span className="sr-only">In one line: </span>“<Inline text={chapter.inOneLine} />”
               </p>
-              <h2 className="mt-5 font-display text-xl font-extrabold">Where we are in the story</h2>
+              <h2 className="mt-5 flex items-center gap-2 font-display text-xl font-extrabold">
+                <Grandpa mood="geography" size={52} decorative /> Where we are in the story
+              </h2>
               <p className="mt-1 text-lg leading-relaxed">
                 <Inline text={chapter.whereWeAre} />
               </p>
@@ -212,13 +215,17 @@ export function ChapterView({ chapter, next }: { chapter: Chapter; next: Journey
           {step === 1 && (
             <section className="card space-y-6 p-5 sm:p-6">
               <div>
-                <h2 className="font-display text-2xl font-extrabold">The big idea</h2>
+                <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold">
+                  <Grandpa mood="reading" size={60} decorative /> The big idea
+                </h2>
                 <RichText blocks={chapter.overview} className="mt-2" />
               </div>
               <VerseCards chapter={chapter} />
               {chapter.commentatorNotes.length > 0 && (
                 <details className="rounded-2xl bg-surface-2 p-4">
-                  <summary className="min-h-11 cursor-pointer font-bold">📚 What teachers say</summary>
+                  <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-bold">
+                    <Grandpa mood="big-book" size={44} decorative /> What teachers say
+                  </summary>
                   <RichText blocks={chapter.commentatorNotes} size="base" className="mt-2" />
                 </details>
               )}
@@ -227,8 +234,13 @@ export function ChapterView({ chapter, next }: { chapter: Chapter; next: Journey
 
           {step === 2 && (
             <section className="card p-5 sm:p-6">
-              <p className="text-sm font-bold uppercase tracking-wider text-muted">A picture to play with</p>
-              <h2 className="font-display text-2xl font-extrabold">{chapter.analogy.title}</h2>
+              <div className="flex items-center gap-3">
+                <Grandpa mood="painter" size={64} decorative />
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-wider text-muted">A picture to play with</p>
+                  <h2 className="font-display text-2xl font-extrabold">{chapter.analogy.title}</h2>
+                </div>
+              </div>
               <p className="mb-4 mt-2 text-lg leading-relaxed">
                 <Inline text={chapter.analogy.text} />
               </p>
@@ -240,21 +252,27 @@ export function ChapterView({ chapter, next }: { chapter: Chapter; next: Journey
             <ThinkingLamp
               question={chapter.reflection.question}
               reveal={chapter.reflection.reveal}
-              guide={chapter.speaker === "Janaka" ? "janaka" : "ashtavakra"}
+              revealMood="teaching"
               onRevealed={() => setThought(true)}
             />
           )}
 
           {step === 4 && (
             <section className="card p-5 sm:p-6">
-              <p className="text-sm font-bold uppercase tracking-wider text-muted">Try it today</p>
-              <h2 className="font-display text-2xl font-extrabold">🧘 {chapter.practice.title}</h2>
+              <div className="flex items-center gap-3">
+                <Grandpa mood="meditating" size={72} decorative />
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-wider text-muted">Try it today</p>
+                  <h2 className="font-display text-2xl font-extrabold">{chapter.practice.title}</h2>
+                </div>
+              </div>
               <p className="mt-3 text-lg leading-relaxed">
                 <Inline text={chapter.practice.text} />
               </p>
               <div className="mt-6 flex flex-col items-center gap-3 text-center">
                 {mounted && done ? (
                   <>
+                    <Grandpa mood="proud" size={96} />
                     <p className="font-display text-xl font-bold">🪷 Chapter {chapter.number} is a lotus on your path.</p>
                     {next ? <ButtonLink href={next.href}>Next: {next.title} →</ButtonLink> : <ButtonLink href="/ashtavakra">See my whole path →</ButtonLink>}
                   </>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { searchGlossary } from "@/lib/content/ashtavakra";
+import { GrandpaSays } from "@/components/grandpa/Grandpa";
 
 export function GlossaryView() {
   const [q, setQ] = useState("");
@@ -33,7 +34,11 @@ export function GlossaryView() {
           </li>
         ))}
       </ul>
-      {results.length === 0 && <p className="mt-4 text-center text-lg">No words found. Try another spelling!</p>}
+      {results.length === 0 && (
+        <GrandpaSays mood="shrug" className="mt-4 justify-center">
+          Hmm, that word isn’t in my bag. Try another spelling!
+        </GrandpaSays>
+      )}
     </div>
   );
 }

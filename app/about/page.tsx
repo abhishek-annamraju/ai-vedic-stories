@@ -1,6 +1,17 @@
 import { BOOKS, FREE_TEXTS, STORIES, UNCERTAINTIES, SOURCE_KIND_LABEL, RICHARDS_TODO } from "@/lib/content/ashtavakra";
 
-export const metadata = { title: "For grown-ups — Gurukul Stories" };
+import { Grandpa, GrandpaSays } from "@/components/grandpa/Grandpa";
+import type { GrandpaMood } from "@/lib/grandpa";
+
+function H2({ mood, children }: { mood: GrandpaMood; children: React.ReactNode }) {
+  return (
+    <h2 className="flex items-center gap-2 font-display text-xl font-extrabold">
+      <Grandpa mood={mood} size={52} decorative /> {children}
+    </h2>
+  );
+}
+
+export const metadata = { title: "For grown-ups — Grandpa’s Story Bag" };
 
 function SourceList({ items }: { items: { label: string; url?: string }[] }) {
   return (
@@ -24,9 +35,12 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-5 px-4 py-6">
       <h1 className="font-display text-3xl font-extrabold sm:text-4xl">📚 For parents & teachers</h1>
+      <GrandpaSays mood="namaste" tone="saffron">
+        Namaste! Here’s how the story bag works, where every story comes from, and how Ask Grandpa keeps children safe.
+      </GrandpaSays>
 
       <section className="card p-5">
-        <h2 className="font-display text-xl font-extrabold">How this app teaches</h2>
+        <H2 mood="teaching">How this app teaches</H2>
         <p className="mt-2">
           Each story is told in short illustrated pages, then the child pauses to think (the “thinking lamp”) before seeing a
           guru’s answer. Each chapter of the Gita moves through five steps: where we are in the conversation → the big idea and a
@@ -36,7 +50,18 @@ export default function AboutPage() {
       </section>
 
       <section className="card p-5">
-        <h2 className="font-display text-xl font-extrabold">Translations & honesty about sources</h2>
+        <H2 mood="listening">Ask Grandpa: how the chat keeps children safe</H2>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>Grandpa only answers questions about the stories, characters and teachings in this app. Anything else gets a fixed, friendly “that’s not in my story bag” reply — the AI’s own words are only shown for story questions.</li>
+          <li>Names, ages, schools, addresses, phone numbers, emails and links are caught in the browser and on the server, and are never sent to the AI.</li>
+          <li>If a child seems sad, scared or unsafe, Grandpa gently suggests talking to a trusted grown-up.</li>
+          <li>Answers are grounded in the app’s own story text and checked again before they’re shown.</li>
+          <li>Nothing is stored: no accounts, no saved chats, and questions are never logged. Closing the chat window forgets it.</li>
+        </ul>
+      </section>
+
+      <section className="card p-5">
+        <H2 mood="scroll">Translations & honesty about sources</H2>
         <p className="mt-2">
           Every key verse is shown in our own plain-English paraphrase. Where we have it, John Richards’ public-domain wording
           is shown underneath; no other translation is quoted. All stories are retold in original plain English. Every story
@@ -55,7 +80,7 @@ export default function AboutPage() {
       </section>
 
       <section className="card p-5">
-        <h2 className="font-display text-xl font-extrabold">What scholars aren’t sure about</h2>
+        <H2 mood="daydream">What scholars aren’t sure about</H2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           {UNCERTAINTIES.map((u) => (
             <li key={u}>{u}</li>
@@ -64,7 +89,7 @@ export default function AboutPage() {
       </section>
 
       <section className="card p-5">
-        <h2 className="font-display text-xl font-extrabold">Read the text</h2>
+        <H2 mood="globe">Read the text</H2>
         <SourceList items={FREE_TEXTS} />
         <h3 className="mt-4 font-display text-lg font-bold">Books for further reading</h3>
         <SourceList items={BOOKS} />

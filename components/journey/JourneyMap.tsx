@@ -9,6 +9,7 @@ import { useHasMounted } from "@/lib/useHasMounted";
 import { Character } from "@/components/characters/Character";
 import { ButtonLink } from "@/components/ui/Button";
 import { STORIES } from "@/lib/content/ashtavakra";
+import { Grandpa } from "@/components/grandpa/Grandpa";
 
 const ROW = 140;
 const OFFSETS = [0, 70, 96, 70, 0, -70, -96, -70];
@@ -17,7 +18,7 @@ function Trail({ count }: { count: number }) {
   const pts = Array.from({ length: count }, (_, i) => [160 + OFFSETS[i % OFFSETS.length], i * ROW + 40] as const);
   const d = pts.map(([x, y], i) => (i === 0 ? `M${x} ${y}` : `Q${pts[i - 1][0]} ${y - ROW / 2} ${x} ${y}`)).join(" ");
   return (
-    <svg aria-hidden className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2" width="320" height={count * ROW} viewBox={`0 0 320 ${count * ROW}`}>
+    <svg aria-hidden className="pointer-events-none absolute left-1/2 top-0" style={{ transform: "translateX(-50%) scaleX(var(--trail-k))" }} width="320" height={count * ROW} viewBox={`0 0 320 ${count * ROW}`}>
       <path d={d} stroke="var(--border)" strokeWidth="14" fill="none" strokeLinecap="round" />
       <path d={d} stroke="var(--surface)" strokeWidth="4" strokeDasharray="2 14" fill="none" strokeLinecap="round" />
     </svg>
@@ -30,7 +31,7 @@ function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" 
   const label = stop.kind === "story" ? `Story ${stop.index + 1}` : `Chapter ${stop.number}`;
   return (
     <li className="relative flex justify-center" style={{ height: ROW }}>
-      <div className="relative flex w-40 flex-col items-center" style={{ transform: `translateX(${OFFSETS[i % OFFSETS.length]}px)` }}>
+      <div className="relative flex w-40 flex-col items-center" style={{ transform: `translateX(calc(${OFFSETS[i % OFFSETS.length]}px * var(--trail-k)))` }}>
         {state === "current" && (
           <div className="absolute -left-14 top-0 z-10" aria-hidden>
             <Character id="ashtavakra" size={52} decorative />
@@ -74,7 +75,8 @@ function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" 
 
 function Section({ stops, startIndex, states }: { stops: JourneyStop[]; startIndex: number; states: Map<string, "done" | "current" | "upcoming"> }) {
   return (
-    <div className="relative">
+    // --trail-k narrows the path's curves on very small phones so nothing pokes off the screen.
+    <div className="relative overflow-x-clip [--trail-k:0.55] min-[380px]:[--trail-k:0.85] sm:[--trail-k:1]">
       <Trail count={stops.length} />
       <ol className="relative">
         {stops.map((s, k) => (
@@ -104,7 +106,12 @@ export function JourneyMap() {
   return (
     <div>
       <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <Grandpa
+          mood={!mounted ? "binoculars" : !next ? "party" : bloomed === 0 ? "storytime-kids" : "cheer"}
+          size={84}
+          className="self-center"
+        />
+        <div className="flex-1">
           <p className="font-display text-lg font-bold">
             🪷 {bloomed} of {JOURNEY.length} lotuses bloomed
           </p>
@@ -122,23 +129,29 @@ export function JourneyMap() {
         )}
       </section>
 
-      <div className="mx-auto mt-10 mb-6 max-w-md rounded-3xl bg-surface/85 px-4 py-3 text-center backdrop-blur-sm">
+      <div className="mx-auto mt-10 mb-6 flex max-w-md items-center gap-3 rounded-3xl bg-surface/85 px-4 py-3 text-center backdrop-blur-sm">
+        <Grandpa mood="storybook" size={72} decorative />
+        <div className="flex-1">
         <h2 className="font-display text-2xl font-extrabold">🌳 The Story Grove</h2>
         <p className="text-muted">Meet Ashtavakra and King Janaka through their adventures.</p>
+        </div>
       </div>
       <Section stops={stories} startIndex={0} states={states} />
 
       <div className={clsx("card mx-auto my-6 max-w-sm p-4 text-center", groveDone && "border-leaf")}>
-        <p className="text-4xl" aria-hidden>⛩️</p>
+        <Grandpa mood={groveDone ? "ta-da" : "telescope"} size={88} className="mx-auto" />
         <p className="font-display text-xl font-extrabold">Gate to Gita Hill</p>
         <p className="text-sm text-muted">
           {groveDone ? "The gate is open! Now hear what Ashtavakra taught the king." : "Walk the Story Grove first for the best climb — or peek ahead any time."}
         </p>
       </div>
 
-      <div className="mx-auto mt-6 mb-6 max-w-md rounded-3xl bg-surface/85 px-4 py-3 text-center backdrop-blur-sm">
-        <h2 className="font-display text-2xl font-extrabold">⛰️ Gita Hill</h2>
-        <p className="text-muted">The 20 chapters of the Ashtavakra Gita — 298 verses.</p>
+      <div className="mx-auto mt-6 mb-6 flex max-w-md items-center gap-3 rounded-3xl bg-surface/85 px-4 py-3 text-center backdrop-blur-sm">
+        <Grandpa mood="hiker" size={72} decorative />
+        <div className="flex-1">
+          <h2 className="font-display text-2xl font-extrabold">⛰️ Gita Hill</h2>
+          <p className="text-muted">The 20 chapters of the Ashtavakra Gita — 298 verses.</p>
+        </div>
       </div>
       <Section stops={chapters} startIndex={stories.length} states={states} />
     </div>
