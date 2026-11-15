@@ -168,7 +168,7 @@ Ashtavakra replied calmly:
 - A tree is not judged by how many knots it has, but by its fruit.
 - A man is not great because of his age, his wealth or his family, but because of his understanding.
 
-The gatekeeper grunted, "Very well. Prove your learning." So Ashtavakra kept answering. Wise answer after wise answer! At last the gatekeeper could not refuse him any more. ~Phew!~ He was taken to the king.
+The gatekeeper grunted, "Very well. Prove your learning." So Ashtavakra kept going, with one wise answer after another, like the ones you just heard! At last the gatekeeper could not refuse him any more. ~Phew!~ He was taken to the king.
 
 ### Page 3 — Janaka's riddles
 
@@ -279,7 +279,7 @@ Then came **thirteen**. Bandi began grandly: "The thirteenth day of the lunar mo
 
 And then he **stopped**. ~Uh... um...~ Halfway through his verse, the words would not come.
 
-Ashtavakra calmly **finished it for him**. He completed thirteen with more examples from the sacred texts.
+Ashtavakra calmly **finished it for him**. ~Ahem!~ In a clear, ringing voice he chanted: "Thirteen sacrifices are watched over by **Keshi**. And thirteen are swallowed up by the **Atichhandas**, the longest metres of the Veda!" ~Ta-daaa!~ The verse was complete. What do those lines mean? Even wise old teachers puzzle over them! One old commentary says the thirteen are inside *you*: your ten senses and doers, plus your mind, your intellect and your sense of "I".
 
 The hall erupted. ~Hooray!~ The scholars who had feared Bandi for years shouted with joy. They surrounded the boy. The champion had been beaten by a child!
 
@@ -298,6 +298,7 @@ The hall erupted. ~Hooray!~ The scholars who had feared Bandi for years shouted 
 
 - The full lists in the Mahabharata are longer and full of Vedic ritual details. This version keeps a few simple examples for each number.
 - In the Ganguli text, it is **Bandi who opens with "one"**. Some popular tellings have Ashtavakra speak first.
+- Ashtavakra's thirteen ("thirteen sacrifices are presided over by Kesi; and thirteen are devoured by Atichhandas, the longer metres of the Veda") is in Ganguli, section 134. The "ten senses, mind, intellect and ego" reading is from a commentary, not the verse itself.
 
 ---
 

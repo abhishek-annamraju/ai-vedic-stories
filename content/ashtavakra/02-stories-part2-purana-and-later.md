@@ -295,7 +295,7 @@ He couldn't move. If the body was no longer his, who would lift the leg? If the 
 
 At last, Janaka came back to ordinary awareness. He fell at Ashtavakra's feet. Something had changed that would never change back.
 
-That night, tradition says, Ashtavakra taught him in words what he had just seen without words. That teaching is the **Ashtavakra Gita**.
+That night, tradition says, Ashtavakra taught him in words what he had just seen without words. That teaching is the **Ashtavakra Gita**. It begins with Janaka asking three questions: **"How is wisdom gained? How does one become free? How does one learn to let go?"** Ashtavakra's answers fill twenty chapters. Grandpa tells them all in the Gita chapters!
 
 ### Reflection
 

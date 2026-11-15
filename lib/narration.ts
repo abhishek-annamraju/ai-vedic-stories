@@ -47,6 +47,8 @@ export const SAY_LIKE: [RegExp, string][] = [
   [/\bVadanya\b/g, "Vadaan-ya"],
   [/\bDisha\b/g, "Dishaa"],
   [/\bKubera\b/g, "Ku-bera"],
+  [/\bAtichhandas\b/g, "Ati-chhandaas"],
+  [/\bKeshi\b/g, "Kay-shee"],
   [/\bVyasa\b/g, "Vyaa-sa"],
   [/\bShuka\b/g, "Shuka"],
   [/\bYudhishthira\b/g, "Yudhish-thira"],

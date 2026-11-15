@@ -372,7 +372,7 @@ export function StoryDeck({
         disabled={disabled}
         aria-label={side === "left" ? "Previous card" : "Next card"}
         className={clsx(
-          "absolute top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white text-2xl font-black shadow-lg transition hover:scale-110 disabled:opacity-0 sm:size-14",
+          "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white text-2xl font-black shadow-lg transition hover:scale-110 disabled:opacity-0 sm:size-14",
           side === "left" ? "-left-4 bg-[var(--card-control)] text-[var(--card-chip-ink)] sm:-left-7" : "-right-4 bg-[#f59e2c] text-white sm:-right-7"
         )}
       >
@@ -439,7 +439,7 @@ export function StoryDeck({
               >
                 <VillageSilhouette />
                 {/* The words fit the card; only an unusually long card (a game or picture) scrolls inside it. */}
-                <FitBox className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pb-10 pt-16 sm:px-12 sm:pt-8 lg:px-14">
+                <FitBox className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-8 pb-10 pt-16 sm:px-12 sm:pt-8 lg:px-14">
                   <div className="my-auto">
                   {card.body.type !== "cover" && card.body.type !== "end" && (
                     <div className="mb-2">
