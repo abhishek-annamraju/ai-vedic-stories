@@ -47,7 +47,7 @@ Wikisource (both blocked from the build sandbox) — never fill them in from mem
 
 ## My story bag (saving progress)
 
-`/me` — a child picks a unique one-word story name like “Laddoo” (checked live; Grandpa suggests only free names, adding a small number once a word is taken) . To
+`/me` — a child picks a unique one-word story name like “Laddoo” (checked live; Grandpa suggests only free names, adding a small number once a word is taken). To
 open the bag on another device they just type that name — no code or password. Their lotuses merge with the device's and
 every new one is saved. Real first names (common Indian and English ones) are refused, so the name never identifies a child.
 
