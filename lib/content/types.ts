@@ -48,7 +48,8 @@ export interface RiddlePage extends StoryPageBase {
 export interface LadderPage extends StoryPageBase {
   kind: "ladder";
   intro: RichText;
-  steps: { n: number; who: "vandin" | "ashtavakra"; said: string }[];
+  /** `more`: Grandpa explaining who or what the numbered things are, shown on "Who are they?". */
+  steps: { n: number; who: "vandin" | "ashtavakra"; said: string; more?: string }[];
   ending: RichText;
 }
 

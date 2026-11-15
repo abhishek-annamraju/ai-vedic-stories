@@ -33,7 +33,7 @@ He continues:
 - See the Self in all beings and all beings in the Self. Free of "I" and "mine", be happy.
 - The world rises in you **like waves rise in the sea**. You are That. Don't worry.
 - **"Have faith, my child, have faith."** Don't be confused about this. You are knowledge itself, the Lord, beyond nature.
-- The body, made of nature's qualities, **comes, stays a while and goes**. The Self neither comes nor goes. So why grieve over the body?
+- The body, made of nature's three qualities (calm, restless and dull), **comes, stays a while and goes**. The Self neither comes nor goes. So why grieve over the body?
 - Let the body last until the end of time, or let it fall today. **What do you gain, and what do you lose?** You are pure awareness.
 - **You are the gold. The world is the bracelets.** Whatever you see, you alone appear in it, just as bracelets, armlets and anklets are nothing but gold.
 - Give up the distinctions "I am this" and "I am not that". See everything as your own Self, and be happy.
@@ -246,7 +246,7 @@ Then, in a series of quiet questions, he says that for one resting in the Self, 
 - Where is **dreaming, deep sleep or waking**? Where is the fourth state beyond them? Where is fear?
 - Where is **far or near**, inside or outside, gross or subtle?
 - Where is **life or death**? Where is the world or the worldly? Where is dissolution? Where is samadhi?
-- The final verse: enough of talk about the goals of life, enough of yoga, enough of knowledge. **I rest in the Self.**
+- The final verse: enough of talk about the goals of life (doing right, wealth, pleasure and freedom), enough of yoga, enough of knowledge. **I rest in the Self.**
 
 ### Key verses (paraphrase)
 - **19.1:** With the tweezers of true knowledge, I have pulled out the painful thorn of endless opinions from the depths of my heart.
@@ -282,7 +282,7 @@ The final chapter. Janaka's last words. The conversation that began with three q
 
 ### Overview
 Janaka continues the "Where is…?" questions, going even further than in Chapter 19. For me, in my own nature:
-- Where are the **elements**? Where is the body? Where are the senses and the mind? Where is emptiness, or despair?
+- Where are the **elements** (earth, water, fire, air and space)? Where is the body? Where are the senses and the mind? Where is emptiness, or despair?
 - Where are the **scriptures**? Where is self-knowledge? Where is the mind free of objects? Where is contentment or desirelessness?
 - Where is **knowledge or ignorance**? Where is "I", "this" or "mine"? Where is bondage or liberation?
 - Where are **actions**, liberation-while-living, or liberation-after-death?

@@ -83,7 +83,7 @@ describe("stories", () => {
     const texts: string[] = [];
     for (const p of STORIES.flatMap((s) => s.pages)) {
       if (p.kind === "riddle") p.riddles.forEach((r) => texts.push(r.question, ...r.answer.map((a) => a.replace(/^- /, ""))));
-      if (p.kind === "ladder") p.steps.forEach((s) => texts.push(s.said));
+      if (p.kind === "ladder") p.steps.forEach((s) => texts.push(s.said, ...(s.more ? [s.more] : [])));
       if (p.kind === "lights") {
         p.lights.forEach((l) => texts.push(l.ask, l.answer));
         texts.push(p.finalAsk, p.finalAnswer, ...(p.after ?? []));
@@ -96,6 +96,8 @@ describe("stories", () => {
   it("climbs the counting debate from 1 to 12 (thirteen is told on the next page)", () => {
     const ladder = STORIES.flatMap((s) => s.pages).find((p) => p.kind === "ladder");
     expect(ladder && ladder.kind === "ladder" && ladder.steps.map((s) => s.n)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
+    // Grandpa explains every step: which five rivers, which seven sages…
+    expect(ladder && ladder.kind === "ladder" && ladder.steps.every((s) => s.more)).toBe(true);
   });
 
   it("never uses the caste slur (uses leather-workers / cobblers instead)", () => {

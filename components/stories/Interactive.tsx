@@ -41,14 +41,26 @@ export function Riddle({ page }: { page: RiddlePage }) {
   );
 }
 
+/** "**Five senses:** seeing… **Five rivers:** Jhelum…" → one line per group. */
+const groupsOf = (text: string) => text.split(/(?=\*\*[^*]+:\*\*)/).map((t) => t.trim()).filter(Boolean);
+
+const OUTLINE_BUTTON =
+  "min-h-11 rounded-full border-2 border-[color:var(--card-accent)] px-4 font-display font-bold text-[color:var(--card-accent)] transition hover:bg-saffron-soft/30 focus-visible:outline-3 focus-visible:outline-offset-2";
+
 export function Ladder({ page }: { page: LadderPage }) {
   const [step, setStep] = useState(0);
+  const [explained, setExplained] = useState(0);
   const reduce = useReducedMotion();
   const current = page.steps[step - 1];
   const finished = step === page.steps.length;
+  // While Grandpa explains a step, the number grid steps aside so the card never needs to scroll.
+  const explaining = !!current?.more && explained === step;
   return (
     <div>
-      <RichText blocks={page.intro} />
+      {/* Once climbing starts the "tap each step" hint has done its job; the room goes to Grandpa's explanations. */}
+      {step === 0 && <RichText blocks={page.intro} />}
+      {!explaining && (
+        <>
       <ol className="mt-4 grid grid-cols-6 gap-1.5 sm:grid-cols-12" aria-label={`Counting ladder from 1 to ${page.steps.length}`}>
         {page.steps.map((s, i) => {
           const reached = i < step;
@@ -75,10 +87,15 @@ export function Ladder({ page }: { page: LadderPage }) {
           );
         })}
       </ol>
+      {/* The colour key is only needed while climbing. */}
+      {!finished && (
       <p className="mt-2 flex gap-4 text-sm font-bold text-muted">
         <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-river" />Bandi</span>
         <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-saffron" />Ashtavakra</span>
       </p>
+      )}
+        </>
+      )}
       <div className="mt-3 min-h-28" aria-live="polite">
         <AnimatePresence mode="wait">
           {current && (
@@ -98,9 +115,37 @@ export function Ladder({ page }: { page: LadderPage }) {
             </motion.div>
           )}
         </AnimatePresence>
-        {finished && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 flex items-center gap-3 rounded-2xl bg-leaf-soft p-4 font-bold">
-            <Grandpa mood="yay" size={64} decorative />
+        {current?.more &&
+          (explaining ? (
+            <motion.div
+              key={`more-${step}`}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-2 flex items-start gap-3 rounded-2xl border-2 border-dashed border-saffron/60 p-3"
+            >
+              <Grandpa mood="magnifier" size={56} decorative />
+              <div>
+                <p className="text-sm font-extrabold uppercase tracking-wider text-muted">Grandpa explains</p>
+                <ul className="mt-1 space-y-1 text-base leading-snug">
+                  {groupsOf(current.more).map((g) => (
+                    <li key={g}>
+                      <Inline text={g} />
+                    </li>
+                  ))}
+                </ul>
+                <button onClick={() => setExplained(0)} className={`mt-2 ${OUTLINE_BUTTON}`}>
+                  {finished ? "← Back to the steps" : `← Back to the steps (${step + 1} is next)`}
+                </button>
+              </div>
+            </motion.div>
+          ) : (
+            <button onClick={() => setExplained(step)} className={`mt-2 ${OUTLINE_BUTTON}`}>
+              🔍 Who are they?
+            </button>
+          ))}
+        {finished && !explaining && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-2 flex items-center gap-3 rounded-2xl bg-leaf-soft p-3 font-bold">
+            <Grandpa mood="yay" size={48} decorative />
             <RichText blocks={page.ending} />
           </motion.div>
         )}

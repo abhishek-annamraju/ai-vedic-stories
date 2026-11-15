@@ -22,7 +22,7 @@ Ashtavakra doesn't define bondage as a chain, a sin or a place. He describes it 
 
 - **Bondage** is when the mind **wants** something, **grieves** over something, **rejects** something, **holds on** to something, or is **pleased or angry** about something.
 - **Freedom** is when the mind does **none** of these: it doesn't crave, grieve, reject or cling, and isn't pleased or angry.
-- **Bondage** is when the mind is **stuck** to any of the senses: what it sees, hears, tastes and so on.
+- **Bondage** is when the mind is **stuck** to any of the senses: what it sees, hears, smells, tastes or touches.
 - **Freedom** is when it is not stuck.
 
 The last verse sums it up: **"When there is 'I', there is bondage. When there is no 'I', there is freedom."** So don't grab, and don't push away.

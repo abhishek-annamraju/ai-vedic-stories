@@ -271,8 +271,8 @@ function FitBox({ children, className }: { children: ReactNode; className?: stri
     const fit = () => {
       let z = 1;
       el.style.zoom = "1";
-      while (el.scrollHeight > el.clientHeight + 2 && z > 0.7) {
-        z = Math.max(0.7, z - 0.05);
+      while (el.scrollHeight > el.clientHeight + 2 && z > 0.6) {
+        z = Math.max(0.6, z - 0.05);
         el.style.zoom = String(z);
       }
     };
