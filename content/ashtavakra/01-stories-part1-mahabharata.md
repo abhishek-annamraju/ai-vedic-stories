@@ -20,11 +20,11 @@ Each story has these fields, which map directly to `stories.ts`:
 
 ### Page 1 — The teacher's favourite student
 
-Long ago, in a forest hermitage, there lived a famous teacher named **Uddalaka**. Students came from far away to learn the Vedas from him: the sacred hymns that were memorised and chanted, syllable by syllable, and passed from teacher to student for generations.
+Long ago, in a forest hermitage, lived a famous teacher named **Uddalaka**. Students came from far away to learn the Vedas from him. The Vedas were sacred hymns. They were memorised and chanted, syllable by syllable. Teachers passed them to students, for generations and generations.
 
-Among his students was a young man named **Kahoda** (in some books, Kahola). He was not the cleverest student, but he was the most devoted. He fetched water, gathered firewood, looked after the sacred fire, and served his teacher day after day, year after year, without complaint.
+Among his students was a young man named **Kahoda** (in some books, Kahola). He was not the cleverest student. But he was the most devoted. He fetched water. ~Slosh, slosh.~ He gathered firewood. He looked after the sacred fire. Day after day, year after year, he served his teacher without a single grumble.
 
-Uddalaka noticed. A teacher always notices which students are faithful. Before Kahoda had even finished his studies, Uddalaka taught him everything he knew. And as a sign of his love, he gave Kahoda his own daughter, **Sujata**, in marriage.
+Uddalaka noticed. A teacher always notices which students are faithful. Kahoda had not even finished his studies. Yet Uddalaka taught him everything he knew. And as a sign of his love, he gave Kahoda his own daughter, **Sujata**, in marriage.
 
 Kahoda became a teacher himself, with students of his own. Life in the hermitage was simple and good.
 
@@ -32,33 +32,33 @@ Kahoda became a teacher himself, with students of his own. Life in the hermitage
 
 After some time, Sujata was expecting a baby.
 
-Kahoda had a habit of sitting up late into the night, reciting the Vedas with his students. The hymns had to be chanted perfectly: the right syllables, the right rhythm, the right tone. A teacher's whole reputation rested on this.
+Kahoda liked to sit up late into the night. He recited the Vedas with his students. The hymns had to be chanted perfectly. The right syllables. The right rhythm. The right tone. A teacher's whole reputation rested on it.
 
-Sujata often sat nearby, listening. And the baby inside her listened too.
+Sujata often sat nearby, listening. And the baby inside her? He listened too.
 
-One night, as Kahoda chanted on and on, a small, clear voice spoke from inside Sujata's womb:
+One night, Kahoda chanted on, and on, and on. Then a small, clear voice piped up from inside Sujata's womb:
 
-"Father, you have been studying all night. But you are not reciting it correctly."
+"Father," said the tiny voice, "you have been studying all night. But you are not reciting it correctly."
 
-The room went silent. The students stared. Their teacher, the man whose chanting they were supposed to copy, had just been corrected. And not by an elder or a rival scholar, but by a child who had not yet been born.
+The room went silent. ~Gasp!~ The students stared. Their own teacher had just been corrected! He was the man whose chanting they were supposed to copy. And who corrected him? Not an elder. Not a rival scholar. A child who had not yet been born!
 
 ### Page 3 — The curse
 
-A wiser man might have laughed in wonder, or asked, "Show me where I went wrong." But Kahoda felt only one thing in that moment: shame. His pride was hurt in front of his students, and hurt pride turns quickly into anger.
+A wiser man might have laughed in wonder. He might have asked, "Show me where I went wrong." But Kahoda felt only one thing in that moment: shame. His pride was hurt in front of his students. And hurt pride turns quickly into anger.
 
-"You speak like this even before you are born?" he said. "Then you will be born **bent in eight places**."
+"~Hmph!~ You speak like this even before you are born?" Kahoda thundered. "Then you will be born **bent in eight places**."
 
-Words spoken in anger can't be taken back. When the baby was born, his body was twisted in eight places: his knees, his hands, his feet, his chest, his neck. His family named him **Ashtavakra**. In Sanskrit, *ashta* means eight and *vakra* means bent. His name would always remind him of that night.
+Words spoken in anger can't be taken back. When the baby was born, his body was twisted in eight places. His knees, his hands, his feet, his chest, his neck. His family named him **Ashtavakra**. In Sanskrit, *ashta* means eight and *vakra* means bent. His name would always remind him of that night.
 
 ### Page 4 — The father who did not come home
 
-The family was poor. Kahoda decided to go to the court of **King Janaka** of Mithila, a king famous for honouring scholars and rewarding them with wealth.
+The family was poor. So Kahoda decided to go to the court of **King Janaka** of Mithila. Janaka was famous for honouring scholars. He rewarded them with wealth.
 
-But at Janaka's court lived a terrifying debater named **Bandi** (also called Vandin). Bandi had a cruel rule: whoever lost a debate to him would be **thrown into the water and drowned**. Scholar after scholar had gone up against him, and none had come back.
+But at Janaka's court lived a terrifying debater named **Bandi** (also called Vandin). ~Gulp.~ Bandi had a cruel rule. Whoever lost a debate to him would be **thrown into the water and drowned**. Scholar after scholar had gone up against him. Not one had come back.
 
 Kahoda debated Bandi. And Kahoda lost.
 
-When the news reached the hermitage, Sujata was heartbroken. But her father Uddalaka made a decision: "Do not tell the child." He wanted the boy to grow up without the weight of grief. So Ashtavakra grew up believing that his grandfather Uddalaka was his father. (What happened next, when the secret came out, is the next story.)
+When the news reached the hermitage, Sujata was heartbroken. ~Sniff.~ But her father Uddalaka made a decision. "Do not tell the child," he said softly. He wanted the boy to grow up without the weight of grief. So Ashtavakra grew up believing that his grandfather Uddalaka was his father. (What happened next, when the secret came out, is the next story.)
 
 ### Reflection
 
@@ -89,37 +89,37 @@ When the news reached the hermitage, Sujata was heartbroken. But her father Udda
 
 ### Page 1 — Two boys in the hermitage
 
-Ashtavakra grew up in his grandfather's hermitage. Uddalaka had a son of his own, **Svetaketu**, who was about the same age as Ashtavakra. Svetaketu was really Ashtavakra's uncle, but the two boys grew up like brothers. They studied together, played together, and sat at the same teacher's feet.
+Ashtavakra grew up in his grandfather's hermitage. Uddalaka had a son of his own, **Svetaketu**, about the same age as Ashtavakra. So Svetaketu was really Ashtavakra's uncle! But the two boys grew up like brothers. They studied together and played together. They sat at the same teacher's feet.
 
-Ashtavakra's body was bent, and he walked with difficulty. But his mind was astonishing. He learned quickly and deeply, and everyone in the hermitage knew he was special.
+Ashtavakra's body was bent, and he walked with difficulty. But his mind was astonishing! He learned quickly and deeply. Everyone in the hermitage knew he was special.
 
 He believed Uddalaka was his father. Nobody told him otherwise.
 
 ### Page 2 — The lap
 
-When Ashtavakra was about **twelve years old**, something small happened that changed everything.
+When Ashtavakra was about **twelve years old**, something small happened. And it changed everything.
 
-He was sitting happily on Uddalaka's lap, the way a child sits with his father. Svetaketu came along, maybe jealous or maybe just being a boy, and pulled him off.
+He was sitting happily on Uddalaka's lap, the way a child sits with his father. Along came Svetaketu. Maybe he was jealous. Maybe he was just being a boy. ~Yank!~ He pulled Ashtavakra off.
 
-"Get down!" Svetaketu said. "**This is not your father's lap.**"
+"~Hmph!~ Get down!" Svetaketu snapped. "**This is not your father's lap.**"
 
 Children's words can cut deeper than they know. Ashtavakra was stunned. Not my father? Then who is?
 
 ### Page 3 — The truth
 
-He ran home to his mother, Sujata, crying. "Mother, where is my father?"
+He ran home to his mother, Sujata, crying. ~Sniff, sniff.~ "Mother," he sobbed, "where is my father?"
 
-Sujata could no longer keep the secret. Frightened and grieving, she told him everything. His real father was Kahoda. He had gone to King Janaka's court to earn wealth for the family, had lost a debate to the scholar Bandi, and had been drowned. That was why he had never come home.
+Sujata could no longer keep the secret. Frightened and grieving, she told him everything, softly. His real father was Kahoda. He had gone to King Janaka's court to earn wealth for the family. There he lost a debate to the scholar Bandi. And he was drowned. That was why he had never come home.
 
 ### Page 4 — A decision in the night
 
-A twelve-year-old might have cried himself to sleep, or grown up full of fear of Bandi. Ashtavakra did neither.
+A twelve-year-old might have cried himself to sleep. Or grown up full of fear of Bandi. Ashtavakra did neither.
 
-That same night, he went to Svetaketu. Instead of a quarrel, he offered a plan:
+That same night, he went to Svetaketu. No quarrel. Instead, he whispered a plan:
 
-"Let us go to King Janaka's great sacrifice. I hear wonderful scholars gather there. We will hear their debates, we will learn, and we will be fed sweet food."
+"Let us go to King Janaka's great sacrifice. I hear wonderful scholars gather there. We will hear their debates. We will learn. And we will be fed sweet food. ~Mmm!~"
 
-The two boys set out together for **Mithila**. Ashtavakra didn't say it out loud, but both of them knew why he was really going: to face the man who had taken his father.
+The two boys set out together for **Mithila**. Ashtavakra didn't say it out loud. But both of them knew why he was really going. He would face the man who had taken his father.
 
 ### Reflection
 
@@ -148,19 +148,19 @@ The two boys set out together for **Mithila**. Ashtavakra didn't say it out loud
 
 ### Page 1 — Who should step aside?
 
-On the road to Janaka's sacrifice, the two boys met the king's own procession. Guards came ahead of the royal chariot, shouting at people to clear the road.
+On the road to Janaka's sacrifice, the two boys met the king's own procession. Guards came ahead of the royal chariot. "Clear the road! Clear the road!" they bellowed.
 
 Ashtavakra did not move.
 
-He said, in effect: the road belongs first to the blind, to women, to those carrying loads, and to the king. But when a learned brahmin, a person of knowledge, is on the road, even the king should make way for him.
+He said, in a clear, steady voice, something like this. The road belongs first to the blind, to women, to those carrying loads, and to the king. But a learned brahmin is a person of knowledge. When he is on the road, even the king should make way for him.
 
-The king heard this and was struck. Instead of being offended, Janaka said: "What this young brahmin says is true. Let him go first. Even a small fire must not be slighted."
+The king heard this and was struck. ~Hmm!~ Was he offended? Not at all. "What this young brahmin says is true," Janaka said. "Let him go first. Even a small fire must not be slighted."
 
 ### Page 2 — The gatekeeper
 
 At the gate of the sacrificial hall, a gatekeeper blocked the way.
 
-"Only learned **elders** may enter here," he said. "Old, white-haired scholars who have studied the Vedas. You are just a boy."
+"~Hmph!~ Only learned **elders** may enter here," the gatekeeper boomed in a deep, gruff voice. "Old, white-haired scholars who have studied the Vedas. You are just a boy."
 
 Ashtavakra replied calmly:
 
@@ -168,7 +168,7 @@ Ashtavakra replied calmly:
 - A tree is not judged by how many knots it has, but by its fruit.
 - A man is not great because of his age, his wealth or his family, but because of his understanding.
 
-The gatekeeper said, "Very well. Prove your learning." Ashtavakra kept answering, wise answer after wise answer, until the gatekeeper could not refuse him any more. He was taken to the king.
+The gatekeeper grunted, "Very well. Prove your learning." So Ashtavakra kept answering. Wise answer after wise answer! At last the gatekeeper could not refuse him any more. ~Phew!~ He was taken to the king.
 
 ### Page 3 — Janaka's riddles
 
@@ -194,9 +194,9 @@ King Janaka wanted to test this unusual boy himself. He asked him riddles, the k
 
 ### Page 4 — The king bows
 
-King Janaka was amazed. "You speak like no ordinary person. You are not a child. I think of you as a fully grown sage."
+King Janaka was amazed. ~Ooooh!~ "You speak like no ordinary person," he said warmly. "You are not a child. I think of you as a fully grown sage."
 
-He opened the way to the great hall, where Bandi was waiting.
+He opened the way to the great hall. And there, Bandi was waiting. ~Gulp.~
 
 ### Reflection
 
@@ -227,17 +227,17 @@ He opened the way to the great hall, where Bandi was waiting.
 
 ### Page 1 — Face to face
 
-The hall was full of scholars, priests and courtiers. On one side stood **Bandi**, the champion who had never lost and who had drowned every scholar he defeated. On the other side stood a twelve-year-old with a bent body: the son of one of those scholars.
+The hall was full of scholars, priests and courtiers. On one side stood **Bandi**. He was the champion who had never lost. He had drowned every scholar he defeated. On the other side stood a twelve-year-old with a bent body. He was the son of one of those scholars.
 
-Ashtavakra spoke first. He named Bandi's cruel rule plainly and set his own condition: "If you lose, then you will go into the water, just as you sent others."
+Ashtavakra spoke first. He named Bandi's cruel rule plainly. Then he set his own condition. "If you lose," he said steadily, "then you will go into the water, just as you sent others."
 
-Bandi agreed. He had never lost. Why would he worry?
+Bandi agreed. ~Hmph!~ He had never lost. Why would he worry?
 
 ### Page 2 — The rules of the game
 
-The debate was a kind of counting contest, in verse. One speaker names things that come in **one**. The other must answer with things that come in **two**. Then back to the first for **three**, and so on, higher and higher. Each answer had to be correct, in proper verse, and full of real knowledge of the Vedas and the world.
+The debate was a kind of counting contest, in verse. One speaker names things that come in **one**. The other must answer with things that come in **two**. Then back to the first for **three**, and so on. Higher and higher! Each answer had to be correct and in proper verse. It had to be full of real knowledge of the Vedas and the world.
 
-Get stuck, and you lose.
+Get stuck, and you lose. ~Gulp!~
 
 ### Page 3 — The numbers climb
 
@@ -260,13 +260,13 @@ The hall held its breath. Back and forth they went, neither one slipping.
 
 ### Page 4 — Thirteen
 
-Then came **thirteen**. Bandi began: "The thirteenth day of the lunar month is the most auspicious. The earth has thirteen islands…"
+Then came **thirteen**. Bandi began grandly: "The thirteenth day of the lunar month is the most auspicious. The earth has thirteen islands…"
 
-And then he **stopped**. Halfway through his verse, the words would not come.
+And then he **stopped**. ~Uh... um...~ Halfway through his verse, the words would not come.
 
-Ashtavakra calmly **finished it for him**, completing thirteen with more examples from the sacred texts.
+Ashtavakra calmly **finished it for him**. He completed thirteen with more examples from the sacred texts.
 
-The hall erupted. The scholars who had feared Bandi for years shouted with joy and surrounded the boy. The champion had been beaten by a child.
+The hall erupted. ~Hooray!~ The scholars who had feared Bandi for years shouted with joy. They surrounded the boy. The champion had been beaten by a child!
 
 ### Reflection
 
@@ -296,33 +296,33 @@ The hall erupted. The scholars who had feared Bandi for years shouted with joy a
 
 ### Page 1 — "Throw him into the water"
 
-The crowd demanded justice. "Bandi has drowned so many. Let him be thrown into the water now!"
+The crowd demanded justice. "Bandi has drowned so many!" they roared. "Let him be thrown into the water now!"
 
-Ashtavakra reminded the king of the agreement: the loser would go into the water, just as Bandi had sent others.
+Ashtavakra reminded the king of the agreement. The loser would go into the water, just as Bandi had sent others.
 
 ### Page 2 — Bandi's secret
 
-Then Bandi spoke, and what he said surprised everyone.
+Then Bandi spoke. And what he said surprised everyone. ~Ooooh!~
 
-"I am the son of **Varuna**, the lord of the waters. My father has been performing a great sacrifice, a ceremony lasting **twelve years**, and he needed learned priests to help. So I defeated the best scholars here and sent them to him through the water. They are not dead. They have been serving at my father's sacrifice. And now the sacrifice is finished."
+"I am the son of **Varuna**, the lord of the waters," Bandi said. "My father has been performing a great sacrifice. It is a ceremony lasting **twelve years**, and he needed learned priests to help. So I defeated the best scholars here. I sent them to him through the water. They are not dead! They have been serving at my father's sacrifice. And now the sacrifice is finished."
 
 ### Page 3 — The return
 
-As Bandi spoke, the scholars who had "drowned" began to rise out of the water, alive and well and honoured for their service. Among them was **Kahoda**, Ashtavakra's father.
+As Bandi spoke, the scholars who had "drowned" began to rise out of the water. ~SPLASH! SPLASH!~ They were alive and well, and honoured for their service. Among them was **Kahoda**, Ashtavakra's father.
 
-Kahoda had not seen his son since before he was born. Now he stood before a boy with a twisted body: the body Kahoda's own curse had given him, and the boy who had just rescued him.
+Kahoda had not seen his son since before he was born. Now he stood before a boy with a twisted body. It was the body Kahoda's own curse had given him. And this was the boy who had just rescued him.
 
-Kahoda said to the gathering that this is why people pray for sons: a son can do what a father could not.
+Kahoda spoke to the gathering, his voice full of feeling. This is why people pray for sons, he said. A son can do what a father could not.
 
-Bandi, his task complete, went down into the sea.
+Bandi's task was complete. Down into the sea he went. ~Sploosh!~
 
 ### Page 4 — The river Samanga
 
-On the way home, father and son came to a river called the **Samanga**.
+On the way home, father and son came to a river. It was called the **Samanga**.
 
-Kahoda said, "Go into this river and bathe."
+Kahoda said gently, "Go into this river and bathe."
 
-Ashtavakra stepped into the water. When he came out, his body was **straight**. The eight bends were gone. The curse spoken in anger was undone by a blessing spoken in love.
+Ashtavakra stepped into the water. ~Splash!~ When he came out, his body was **straight**. The eight bends were gone! The curse spoken in anger was undone by a blessing spoken in love.
 
 From that day, the river was said to cleanse whoever bathed in it.
 
