@@ -32,7 +32,8 @@ interface ProgressState {
 
 type PersistedProgress = Pick<ProgressState, "storiesDone" | "chaptersDone" | "settings">;
 
-const DEFAULT_SETTINGS: Settings = { night: false, calm: false, textSize: "md" };
+// Night is the default: Grandpa tells his stories under the stars.
+const DEFAULT_SETTINGS: Settings = { night: true, calm: false, textSize: "md" };
 
 export const useProgress = create<ProgressState>()(
   persist(
@@ -67,10 +68,14 @@ export const useProgress = create<ProgressState>()(
     {
       name: "vedic-stories-progress",
       // v2: the stories were replaced with the full retellings (new ids), so old story progress is dropped.
-      version: 2,
+      version: 3,
       migrate: (persisted, version) => {
         const state = persisted as PersistedProgress;
-        return version < 2 ? { ...state, storiesDone: [] } : state;
+        let next = state;
+        if (version < 2) next = { ...next, storiesDone: [] };
+        // v3: night became the default look.
+        if (version < 3) next = { ...next, settings: { ...DEFAULT_SETTINGS, ...next.settings, night: true } };
+        return next;
       },
       partialize: ({ storiesDone, chaptersDone, settings }) => ({
         storiesDone,

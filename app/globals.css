@@ -16,6 +16,7 @@
   --lotus-soft: #fde0ea;
   --river: #4fb3d9;
   --river-soft: #d9f1fa;
+  --water: #4fb3d9;
   --gold: #e9b832;
   --sky-top: #bfe8ff;
   --sky-bottom: #fff3d6;
@@ -43,6 +44,7 @@
   --lotus-soft: #47304f;
   --river: #7cd3f2;
   --river-soft: #22406a;
+  --water: #23467e;
   --gold: #ffd25e;
   --sky-top: #0f1433;
   --sky-bottom: #2b2f6b;
@@ -96,14 +98,61 @@ body {
   font-family: var(--font-story-title), Georgia, serif;
 }
 
-/* The parchment story card */
+/* The story card: warm parchment by day, deep navy with gold by night. */
+:root {
+  --card-bg: radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, #fff6e2 60%, #fbeccb 100%);
+  --card-ink: #4a2f1b;
+  --card-muted: #7a5a3a;
+  --card-accent: #946620;
+  --card-gold: #d9a441;
+  --card-drop: #b8571a;
+  --card-chip: #fdebc8;
+  --card-chip-ink: #7a4e1c;
+  --card-border: #ecc98a;
+  --card-rim: #e2b96f;
+  --card-inner: #fffaf0;
+  --card-inner-line: #f3dcae;
+  --card-under: #f3dcae;
+  --card-control: #fffaf0;
+  --card-dot: #e6d8bf;
+  --card-quote-bg: #eaf6fd;
+  --card-quote-border: #9fd0ef;
+  --card-quote-mark: #4fb3d9;
+  --card-answer: #e6f5df;
+  --card-silhouette: #d9b06a;
+  --card-silhouette-opacity: 0.25;
+}
+:root[data-theme="night"] {
+  --card-bg: radial-gradient(120% 90% at 50% 0%, #2a3270 0%, #1f2658 55%, #181e48 100%);
+  --card-ink: #fbefd9;
+  --card-muted: #cbbfe0;
+  --card-accent: #f2b84b;
+  --card-gold: #f2c45a;
+  --card-drop: #ffb347;
+  --card-chip: #2f3874;
+  --card-chip-ink: #ffd27a;
+  --card-border: #e9b84f;
+  --card-rim: #a8802f;
+  --card-inner: #1c2350;
+  --card-inner-line: #3a4385;
+  --card-under: #111636;
+  --card-control: #232a5c;
+  --card-dot: #4a5290;
+  --card-quote-bg: #26306b;
+  --card-quote-border: #5c78c9;
+  --card-quote-mark: #8fb7ff;
+  --card-answer: #1f4a45;
+  --card-silhouette: #0d1233;
+  --card-silhouette-opacity: 0.55;
+}
+
 .parchment {
-  background:
-    radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, #fff6e2 60%, #fbeccb 100%);
-  border: 3px solid #ecc98a;
+  background: var(--card-bg);
+  border: 3px solid var(--card-border);
   border-radius: 2.5rem;
-  box-shadow: 0 2px 0 #e2b96f, 0 24px 50px -22px rgba(122, 78, 30, 0.55), inset 0 0 0 8px #fffaf0, inset 0 0 0 10px #f3dcae;
-  color: #4a2f1b;
+  box-shadow: 0 2px 0 var(--card-rim), 0 24px 50px -22px rgba(0, 0, 0, 0.55), inset 0 0 0 8px var(--card-inner),
+    inset 0 0 0 10px var(--card-inner-line);
+  color: var(--card-ink);
 }
 
 .font-display {

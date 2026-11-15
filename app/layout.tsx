@@ -23,12 +23,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f59e2c",
+  themeColor: "#14193a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${storyTitle.variable} ${storyText.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" data-theme="night"
+      className={`${display.variable} ${body.variable} ${storyTitle.variable} ${storyText.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SETTINGS_INIT }} />
       </head>

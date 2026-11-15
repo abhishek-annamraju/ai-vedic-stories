@@ -132,7 +132,7 @@ export function ForestBackdrop() {
         <Tree x={1380} y={660} s={1.25} delay={-1.5} tone="var(--tree-dark)" />
 
         {/* River */}
-        <path d="M0 790 Q360 740 720 780 T1440 760 V900 H0 Z" fill="var(--river)" opacity="0.85" />
+        <path d="M0 790 Q360 740 720 780 T1440 760 V900 H0 Z" fill="var(--water)" opacity="0.85" />
         <path
           d="M40 820 Q360 790 720 815 T1400 800"
           stroke="#ffffff"

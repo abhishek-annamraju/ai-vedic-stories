@@ -354,7 +354,7 @@ function Todo() {
   return (
     <Frame
       grandpa={doneCount === 0 ? "writing" : doneCount > 3 ? "overwhelmed" : "phew"} notice={doneCount === 0 ? "Tick things off the list. When will it be finished?" : `You finished ${doneCount}… and the list has ${items.length} things on it! It never ends. Find peace while doing.`}>
-      <div className="bg-[#fffdf7] p-4">
+      <div className="bg-surface p-4">
         <p className="font-display text-lg font-extrabold">📝 To do</p>
         <ul className="mt-2 space-y-1.5">
           <AnimatePresence initial={false}>
