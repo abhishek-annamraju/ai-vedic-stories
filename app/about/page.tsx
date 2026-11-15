@@ -48,6 +48,10 @@ export default function AboutPage() {
           a picture to play with, one question and one small thing to try. Reaching “The End” blooms a lotus on the path.
           Nothing is locked, and there are no points, quizzes or streaks.
         </p>
+        <p className="mt-2">
+          <strong>Grandpa’s voice is AI-generated.</strong> “Read to me” plays recordings made once with OpenAI’s
+          text-to-speech, directed to sound like a warm Indian grandfather. No child’s voice or data is ever sent anywhere.
+        </p>
       </section>
 
       <section className="card p-5">

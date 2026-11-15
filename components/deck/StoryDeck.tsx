@@ -13,7 +13,7 @@ import { Inline, RichText } from "@/components/ui/RichText";
 import { ButtonLink } from "@/components/ui/Button";
 import { Riddle, Ladder, Lights } from "@/components/stories/Interactive";
 import { AnalogyVisual } from "@/components/visuals/AnalogyVisual";
-import { useReadAloud } from "@/lib/useReadAloud";
+import { toSpeech, useReadAloud } from "@/lib/useReadAloud";
 
 /* ---------------- decoration ---------------- */
 
@@ -453,7 +453,7 @@ export function StoryDeck({
                     revealed={isRevealed}
                     onReveal={() => {
                       setRevealed([...revealed, index]);
-                      if (card.body.type === "question") speak(card.body.reveal, deck.answerMood);
+                      if (card.body.type === "question") speak(toSpeech([card.body.reveal]), deck.answerMood);
                     }}
                     completed={completed}
                     next={next}

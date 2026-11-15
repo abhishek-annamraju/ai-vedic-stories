@@ -98,6 +98,20 @@ npm run lint && npm run typecheck && npm test && npm run build
 Import the repo into Vercel and set `ANTHROPIC_API_KEY` and `DATABASE_URL` (your Neon connection string) in the
 project’s environment variables. Without them the stories still work; Grandpa naps and progress stays on the device.
 
+## Grandpa's voice
+
+“Read to me” plays recordings of Grandpa — a warm Indian-English grandfather (OpenAI `gpt-4o-mini-tts`, voice
+`ash`), with acting directions that follow his mood on each card and Indian names spelled out for the voice
+(`SAY_LIKE` in `lib/narration.ts`; the screen always shows the real spelling). Clips live in `public/voice/` and
+are listed in `lib/voice-manifest.json`; cards without a recording fall back to the browser's own voice.
+
+After editing stories, record only what changed (needs `OPENAI_API_KEY`, `curl` and `ffmpeg`):
+
+```bash
+npx tsx scripts/voice/export.ts > scripts/voice/narration.json
+node scripts/voice/generate.mjs --prune
+```
+
 ## Stickers
 
 The stickers were cut from the sticker sheets (sheets 6–8 are tile grids: `scripts/sticker-tiles-sheet{6,7,8}.json`;

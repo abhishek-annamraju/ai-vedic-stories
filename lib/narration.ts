@@ -1,0 +1,87 @@
+import type { GrandpaMood } from "@/lib/grandpa";
+import { feelingOf, type Feeling } from "@/lib/grandpa-voice";
+
+/**
+ * Grandpa's recorded voice (OpenAI gpt-4o-mini-tts, generated once by scripts/voice/generate.mjs and served
+ * from public/voice/). Every clip is identified by a hash of exactly what was recorded — voice, acting
+ * directions and words — so changing a story re-records only the cards that changed.
+ */
+
+export const TTS_MODEL = "gpt-4o-mini-tts";
+export const TTS_VOICE = "ash";
+
+const PERSONA = `Accent: a clear, authentic INDIAN English accent — an elderly grandfather from India, not American or British. Syllable-timed Indian rhythm, soft dental "t" and "d", lightly rolled "r", warm rounded vowels, the gentle sing-song lilt of an Indian dadaji telling stories. Pronounce every Indian and Sanskrit name the way an Indian speaker naturally would.
+Voice: a warm, loving Indian grandfather in his seventies telling a story to his grandchildren sitting close at his feet. Every word should hold their complete attention.
+Delivery: spellbinding and intimate, a smile in the voice; lean on the important words, take small pauses before surprises, and change your voice a little for each character who speaks. Never sound like a newsreader, an audiobook narrator or a robot.`;
+
+const MOMENT: Record<Feeling, string> = {
+  warm: "This moment: warm and cosy, gently drawing the children in.",
+  excited: "This moment: joyful and exciting! Brighter and a little quicker, eyes twinkling, celebrate with the children.",
+  wonder: "This moment: a surprise or a marvel. Drop to an awed half-whisper, pause, then let the wonder bloom in your voice.",
+  sad: "This moment: sad or tender. Slow down and soften, with a gentle catch in the voice; comfort the children as you tell it.",
+  calm: "This moment: peaceful and still. Slow, soft and soothing, like the calm after the story's storm.",
+  dramatic: "This moment: dramatic and important. Lower, slower and firmer; let the tension build, and give stern characters a strong voice.",
+  funny: "This moment: funny! Let a chuckle come through, playful and light.",
+  mysterious: "This moment: a secret or a mystery. Hushed and slow, as if sharing something only the children may hear.",
+};
+
+/**
+ * How Grandpa should *say* Indian names (sent to the voice only — the screen always shows the real spelling).
+ * Hyphens split syllables; doubled vowels mark the long "aa"/"ee" sounds.
+ */
+export const SAY_LIKE: [RegExp, string][] = [
+  [/\bAshtavakra\b/g, "Ashtaa-vakra"],
+  [/\bUddalaka\b/g, "Uddaa-laka"],
+  [/\bKahoda\b/g, "Ka-hoda"],
+  [/\bKahola\b/g, "Ka-hola"],
+  [/\bSujata\b/g, "Su-jaata"],
+  [/\bSvetaketu\b/g, "Shvetha-kethu"],
+  [/\bMithila\b/g, "Mithi-laa"],
+  [/\bVandin\b/g, "Vun-dhin"],
+  [/\bBandi\b/g, "Bun-dhi"],
+  [/\bVaruna\b/g, "Varu-naa"],
+  [/\bSamanga\b/g, "Sa-maanga"],
+  [/\bYajnavalkya\b/g, "Yaagya-valkya"],
+  [/\bSulabha\b/g, "Sula-bhaa"],
+  [/\bSuprabha\b/g, "Supra-bhaa"],
+  [/\bVadanya\b/g, "Vadaan-ya"],
+  [/\bDisha\b/g, "Dishaa"],
+  [/\bKubera\b/g, "Ku-bera"],
+  [/\bVyasa\b/g, "Vyaa-sa"],
+  [/\bShuka\b/g, "Shuka"],
+  [/\bYudhishthira\b/g, "Yudhish-thira"],
+  [/\bBhishma\b/g, "Bheeshma"],
+  [/\bApsaras?\b/g, "Apsaraas"],
+  [/\bAshvins\b/g, "Ashvins"],
+  [/\bAdityas\b/g, "Aadityaas"],
+  [/\bVasus\b/g, "Vasus"],
+  [/\bRudras\b/g, "Rudraas"],
+  [/\bKrittika\b/g, "Krittikaa"],
+  [/\bYama\b/g, "Yama"],
+  [/\bVedas\b/g, "Vedaas"],
+  [/\bGita\b/g, "Geetaa"],
+  [/\bMahabharata\b/g, "Mahaa-bhaarata"],
+  [/\bsamsara\b/gi, "samsaara"],
+  [/\bsamadhi\b/gi, "samaadhi"],
+];
+
+export function spokenText(text: string) {
+  return SAY_LIKE.reduce((t, [re, say]) => t.replace(re, say), text);
+}
+
+export function narrationInstructions(mood: GrandpaMood | undefined) {
+  return `${PERSONA}\n${MOMENT[feelingOf(mood)]}`;
+}
+
+/** Small, stable, sync hash (two FNV-1a passes → 16 hex chars). Same result in Node and the browser. */
+export function clipId(text: string, mood: GrandpaMood | undefined) {
+  const s = `${TTS_MODEL}|${TTS_VOICE}|${narrationInstructions(mood)}|${spokenText(text)}`;
+  let a = 0x811c9dc5;
+  let b = 0x01000193 ^ 0x5bd1e995;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    a = Math.imul(a ^ c, 0x01000193);
+    b = Math.imul(b ^ c, 0x5bd1e995) ^ (b >>> 13);
+  }
+  return ((a >>> 0).toString(16).padStart(8, "0") + (b >>> 0).toString(16).padStart(8, "0")).slice(0, 16);
+}
