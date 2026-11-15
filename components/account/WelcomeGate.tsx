@@ -88,8 +88,8 @@ export function WelcomeGate() {
               </button>
             </div>
             <GrandpaSays mood="child-namaste" size={84} tone="saffron" className="mt-2">
-              Namaste, little one! Pick a story name so Grandpa can keep your lotuses safe. Been here before? Open your
-              story bag with your code.
+              Namaste, little one! Pick a story name so Grandpa can keep your lotuses safe. Been here before? Just type
+              your story name.
             </GrandpaSays>
             <AccountForms className="mt-4" />
             <button onClick={dismiss} className="mt-4 min-h-11 w-full rounded-full font-display font-bold text-muted underline hover:text-foreground">

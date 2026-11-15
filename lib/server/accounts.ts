@@ -1,31 +1,10 @@
 import "server-only";
-import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
+import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { ensureTables, getPool } from "./db";
-import { checkName, cleanName, formatCode, nameKey, randomCode, type SavedProgress, type StoryCode } from "@/lib/account";
-
-const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number) => Promise<Buffer>;
+import { checkName, cleanName, nameKey, type SavedProgress } from "@/lib/account";
 
 export const SESSION_COOKIE = "story_bag_session";
-const MAX_FAILS = 5;
-const LOCK_MINUTES = 15;
-
-/* ---------------- codes ---------------- */
-
-export async function hashCode(code: StoryCode): Promise<string> {
-  const salt = randomBytes(16);
-  const hash = await scrypt(formatCode(code), salt, 32);
-  return `${salt.toString("hex")}:${hash.toString("hex")}`;
-}
-
-export async function verifyCode(code: StoryCode, stored: string): Promise<boolean> {
-  const [saltHex, hashHex] = stored.split(":");
-  if (!saltHex || !hashHex) return false;
-  const hash = await scrypt(formatCode(code), Buffer.from(saltHex, "hex"), 32);
-  const want = Buffer.from(hashHex, "hex");
-  return want.length === hash.length && timingSafeEqual(want, hash);
-}
 
 /* ---------------- sessions ---------------- */
 
@@ -69,52 +48,35 @@ export async function isNameTaken(name: string): Promise<boolean> {
   return (r.rowCount ?? 0) > 0;
 }
 
-export type SignUpResult = { ok: true; name: string; code: StoryCode } | { ok: false; reason: string; taken?: boolean };
+export type SignUpResult = { ok: true; name: string } | { ok: false; reason: string; taken?: boolean };
 
 export async function signUp(raw: string): Promise<SignUpResult> {
   const problem = checkName(raw);
   if (problem) return { ok: false, reason: problem };
   await ensureTables();
   const name = cleanName(raw);
-  const code = randomCode();
   // The primary key makes taken names impossible, even if two children try the same name at once.
+  // (code_hash is left empty: story names alone open a story bag.)
   const r = await getPool().query(
-    `insert into story_bag_users (name_key, display_name, code_hash) values ($1, $2, $3) on conflict (name_key) do nothing`,
-    [nameKey(name), name, await hashCode(code)]
+    `insert into story_bag_users (name_key, display_name, code_hash) values ($1, $2, '') on conflict (name_key) do nothing`,
+    [nameKey(name), name]
   );
   if (!r.rowCount) return { ok: false, reason: "Someone already has that name. Try another one!", taken: true };
   await startSession(nameKey(name));
-  return { ok: true, name, code };
+  return { ok: true, name };
 }
 
 export type LogInResult = { ok: true; name: string } | { ok: false; reason: string };
 
-export async function logIn(rawName: string, code: StoryCode): Promise<LogInResult> {
+/** Opens a story bag with just its story name. */
+export async function logIn(rawName: string): Promise<LogInResult> {
   await ensureTables();
   const key = nameKey(rawName);
-  const nope = { ok: false as const, reason: "Hmm, that name and code don’t match. Try again!" };
-  const r = await getPool().query(
-    "select display_name, code_hash, failed_attempts, locked_until from story_bag_users where name_key = $1",
-    [key]
-  );
-  if (!r.rowCount) return nope;
-  const u = r.rows[0];
-  if (u.locked_until && new Date(u.locked_until) > new Date())
-    return { ok: false, reason: `Too many tries! Take a little break and try again in ${LOCK_MINUTES} minutes.` };
-  if (!(await verifyCode(code, u.code_hash))) {
-    const fails = u.failed_attempts + 1;
-    const lock = fails >= MAX_FAILS;
-    await getPool().query(
-      `update story_bag_users set failed_attempts = $2,
-         locked_until = case when $3 then now() + make_interval(mins => $4) else null end
-       where name_key = $1`,
-      [key, lock ? 0 : fails, lock, LOCK_MINUTES]
-    );
-    return nope;
-  }
-  await getPool().query("update story_bag_users set failed_attempts = 0, locked_until = null where name_key = $1", [key]);
+  if (!key) return { ok: false, reason: "Type your story name." };
+  const r = await getPool().query("select display_name from story_bag_users where name_key = $1", [key]);
+  if (!r.rowCount) return { ok: false, reason: "Grandpa can’t find that story name. Check the spelling, or make a new one!" };
   await startSession(key);
-  return { ok: true, name: u.display_name };
+  return { ok: true, name: r.rows[0].display_name };
 }
 
 /* ---------------- progress ---------------- */

@@ -1,74 +1,9 @@
 import { detectPersonalInfo } from "@/lib/safety";
 
 /**
- * Story Bag accounts — made for children: a unique username plus a very simple code the app gives them
- * (a word and a number, like "mango 42"). Pure helpers here are shared by the browser and the server.
+ * Story Bag accounts — made for children: just a unique one-word story name (never a real name). Typing the
+ * name on any device opens that story bag. Pure helpers here are shared by the browser and the server.
  */
-
-/** Easy, friendly words a child can remember (and picture). */
-export const CODE_WORDS = [
-  { word: "mango", emoji: "🥭" },
-  { word: "tiger", emoji: "🐯" },
-  { word: "lotus", emoji: "🪷" },
-  { word: "moon", emoji: "🌙" },
-  { word: "star", emoji: "⭐" },
-  { word: "kite", emoji: "🪁" },
-  { word: "drum", emoji: "🥁" },
-  { word: "parrot", emoji: "🦜" },
-  { word: "peacock", emoji: "🦚" },
-  { word: "banana", emoji: "🍌" },
-  { word: "apple", emoji: "🍎" },
-  { word: "rainbow", emoji: "🌈" },
-  { word: "rocket", emoji: "🚀" },
-  { word: "turtle", emoji: "🐢" },
-  { word: "rabbit", emoji: "🐰" },
-  { word: "monkey", emoji: "🐒" },
-  { word: "elephant", emoji: "🐘" },
-  { word: "flower", emoji: "🌸" },
-  { word: "sun", emoji: "☀️" },
-  { word: "boat", emoji: "⛵" },
-  { word: "bell", emoji: "🔔" },
-  { word: "cake", emoji: "🎂" },
-  { word: "lion", emoji: "🦁" },
-  { word: "panda", emoji: "🐼" },
-  { word: "butterfly", emoji: "🦋" },
-  { word: "cherry", emoji: "🍒" },
-  { word: "candle", emoji: "🕯️" },
-  { word: "fish", emoji: "🐟" },
-  { word: "owl", emoji: "🦉" },
-  { word: "frog", emoji: "🐸" },
-] as const;
-
-export interface StoryCode {
-  word: string;
-  number: number;
-}
-
-export function formatCode(c: StoryCode) {
-  return `${c.word} ${c.number}`;
-}
-
-export function codeEmoji(word: string) {
-  return CODE_WORDS.find((w) => w.word === word)?.emoji ?? "🔑";
-}
-
-/** Reads what a child typed: "Mango 42", "mango42", "MANGO-42", " mango  42 " all work. */
-export function parseCode(input: string): StoryCode | null {
-  const m = input
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, " ")
-    .trim()
-    .match(/^([a-z]+)\s*(\d{1,2})$/);
-  if (!m) return null;
-  const number = Number(m[2]);
-  if (!CODE_WORDS.some((w) => w.word === m[1]) || number < 1 || number > 99) return null;
-  return { word: m[1], number };
-}
-
-export function randomCode(rand: () => number = Math.random): StoryCode {
-  const w = CODE_WORDS[Math.floor(rand() * CODE_WORDS.length)];
-  return { word: w.word, number: 1 + Math.floor(rand() * 99) };
-}
 
 /* ---------------- usernames ---------------- */
 
@@ -95,7 +30,32 @@ export function checkName(raw: string): string | null {
   if (/\d{3,}/.test(name) || detectPersonalInfo(name)) return "That looks like a phone number or secret — pick a fun name instead!";
   if (!/^[A-Za-z]+[0-9]{0,2}$/.test(name)) return "Use one word: just letters (a small number at the end is OK).";
   if (NOT_ALLOWED.test(name)) return "Let’s pick a different name.";
+  if (looksLikeAPersonsName(name)) return "That looks like a real person’s name — pick a fun story name instead!";
   return null;
+}
+
+/**
+ * Common first names (Indian and English) that children might type as their story name. Not exhaustive —
+ * it catches the usual ones; Grandpa's suggestions are always non-human words.
+ */
+const FIRST_NAMES = new Set(
+  `aarav aadhya aahana aaradhya aarya aashi aayush abhay abhinav abhishek aditi aditya advait advik agastya ahaan
+  aisha akash akshay alia amaan amar amit amrita ananya anaya anika anil anirudh anish anjali ankit anna anu anushka
+  anvi arjun arnav arush aryan ashok atharv avni ayaan ayesha bhavya chetan darsh deepa deepak dev devansh dhruv
+  diya divya esha gauri gaurav gita harsh hiya ira ishaan ishan ishani ishita jai janvi jiya kabir kavya kiara krish
+  krishna kriti kunal lakshmi lakshya mahi manav manish meera mira mohan myra naina neha nikhil nisha nitya om pari
+  parth pooja pranav prisha priya rahul raj rajesh ram ravi reyansh rhea ria riya rohan rohit ruhi saanvi sahil sai
+  sakshi samar sameer sana sanjay sara sarah shaurya shiv shivansh shreya shruti siddharth sneha sonia suhana sunita
+  suresh tanvi tara tanya trisha vaani varun ved veer vihaan vikram vivaan yash zara zoya
+  aaron abigail adam alex alexander alice amelia amy andrew anthony ava ben benjamin charlie charlotte chloe daniel
+  david eli elijah ella emily emma ethan evelyn grace hannah harry henry isabella isla jack jacob james jessica john
+  jonathan joseph joshua julia kate katie leo liam lily lucas lucy luke mason matthew maya mia michael noah oliver
+  olivia oscar peter ryan samuel sam sophia sophie thomas william zoe`.split(/\s+/)
+);
+
+export function looksLikeAPersonsName(name: string) {
+  const key = nameKey(name).replace(/\d+$/, "");
+  return FIRST_NAMES.has(key);
 }
 
 /** Cute one-word names Grandpa suggests: sweets, fruits, animals and little things — never people's names. */
@@ -103,11 +63,11 @@ export const NAME_WORDS = [
   "Laddoo", "Jalebi", "Kulfi", "Barfi", "Peda", "Halwa", "Rasgulla", "Samosa", "Pakoda", "Chutney", "Pista", "Kaju",
   "Badam", "Kheer", "Payasam", "Modak", "Murukku", "Chakli", "Idli", "Dosa", "Vada", "Paneer", "Lassi", "Chikki",
   "Mango", "Papaya", "Guava", "Jamun", "Chikoo", "Coconut", "Banana", "Lychee", "Cherry", "Berry", "Melon", "Kiwi",
-  "Peacock", "Parrot", "Sparrow", "Myna", "Cuckoo", "Owl", "Swan", "Duck", "Robin", "Kingfisher", "Hornbill", "Pigeon",
+  "Peacock", "Parrot", "Sparrow", "Myna", "Cuckoo", "Owl", "Swan", "Duck", "Kingfisher", "Hornbill", "Pigeon",
   "Tiger", "Panda", "Koala", "Bunny", "Squirrel", "Elephant", "Monkey", "Deer", "Zebra", "Giraffe", "Turtle", "Dolphin",
   "Otter", "Penguin", "Hippo", "Camel", "Puppy", "Kitten", "Lamb", "Fox", "Bear", "Butterfly", "Ladybug", "Firefly",
-  "Lotus", "Tulip", "Daisy", "Jasmine", "Marigold", "Sunflower", "Pebble", "Acorn", "Clover", "Maple", "Willow", "Banyan",
-  "Rainbow", "Comet", "Rocket", "Kite", "Drum", "Bell", "Lantern", "Diya", "Rangoli", "Bubble", "Button", "Biscuit",
+  "Lotus", "Tulip", "Marigold", "Sunflower", "Pebble", "Acorn", "Clover", "Maple", "Banyan",
+  "Rainbow", "Comet", "Rocket", "Kite", "Drum", "Bell", "Lantern", "Rangoli", "Bubble", "Button", "Biscuit",
   "Cookie", "Cupcake", "Muffin", "Popcorn", "Pickle", "Noodle", "Toffee", "Candy", "Sprinkle", "Snowflake", "Raindrop", "Breeze",
 ] as const;
 

@@ -1,22 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CODE_WORDS, NAME_WORDS, checkName, formatCode, funName, mergeProgress, nameKey, parseCode, progressOnLogin, randomCode, sanitizeProgress } from "./account";
-
-describe("story codes", () => {
-  it("are a simple word and a number from 1 to 99", () => {
-    for (let i = 0; i < 200; i++) {
-      const c = randomCode();
-      expect(CODE_WORDS.map((w) => w.word)).toContain(c.word);
-      expect(c.number).toBeGreaterThanOrEqual(1);
-      expect(c.number).toBeLessThanOrEqual(99);
-      expect(parseCode(formatCode(c))).toEqual(c);
-    }
-  });
-
-  it("understand however a child types them", () => {
-    for (const t of ["mango 42", "Mango 42", "MANGO42", "mango-42", "  mango   42 "]) expect(parseCode(t)).toEqual({ word: "mango", number: 42 });
-    for (const t of ["", "mango", "42", "dragon 4", "mango 0", "mango 100", "mango 4 2x"]) expect(parseCode(t)).toBeNull();
-  });
-});
+import { NAME_WORDS, checkName, funName, looksLikeAPersonsName, mergeProgress, nameKey, progressOnLogin, sanitizeProgress } from "./account";
 
 describe("story names", () => {
   it("treat case as the same name, so nobody can copy an existing one", () => {
@@ -28,6 +11,11 @@ describe("story names", () => {
     for (const ok of ["Laddoo", "Kulfi", "Mango7", "Peacock42"]) expect(checkName(ok), ok).toBeNull();
     for (const bad of ["ab", "x".repeat(15), "7tigers", "Mango123", "kid@mail.com", "Riya9876543210", "admin", "Grandpa", "sexycat", "Lad-doo"])
       expect(checkName(bad), bad).not.toBeNull();
+  });
+
+  it("refuse common real first names, but Grandpa's own suggestions are never people's names", () => {
+    for (const n of ["Riya", "arjun", "AARAV7", "Emma", "Ananya", "Liam"]) expect(checkName(n), n).toMatch(/real person/);
+    for (const w of NAME_WORDS) expect(looksLikeAPersonsName(w), w).toBe(false);
   });
 
   it("suggests only free one-word names", () => {

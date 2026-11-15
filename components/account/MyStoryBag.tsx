@@ -5,17 +5,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import { clsx } from "clsx";
 import { Grandpa, GrandpaSays } from "@/components/grandpa/Grandpa";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { CODE_WORDS, checkName, codeEmoji, funName, type StoryCode } from "@/lib/account";
+import { checkName, funName } from "@/lib/account";
 import { useAccount } from "@/lib/account-store";
 import { useProgress } from "@/lib/progress-store";
 import { syncAfterLogin } from "./AccountSync";
 
 const input = "block min-h-12 w-full rounded-2xl border-2 border-border bg-surface px-4 text-lg font-bold";
 
-function CodeBadge({ code, big }: { code: StoryCode; big?: boolean }) {
+function NameBadge({ name }: { name: string }) {
   return (
-    <span className={clsx("inline-flex items-center gap-2 rounded-3xl border-4 border-saffron bg-saffron-soft font-display font-extrabold", big ? "px-6 py-3 text-4xl" : "px-3 py-1 text-xl")}>
-      <span aria-hidden>{codeEmoji(code.word)}</span> {code.word} {code.number}
+    <span className="inline-flex items-center gap-2 rounded-3xl border-4 border-saffron bg-saffron-soft px-6 py-3 font-display text-4xl font-extrabold">
+      🎒 {name}
     </span>
   );
 }
@@ -39,7 +39,7 @@ function SignUp() {
   const [check, setCheck] = useState<{ name: string; ok: boolean; reason?: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [made, setMade] = useState<{ name: string; code: StoryCode } | null>(null);
+  const [made, setMade] = useState<{ name: string } | null>(null);
   // Lotuses read as a guest on this device before signing up (they come along into the new story bag).
   const guestLotuses = useProgress((st) => (st.owner ? 0 : st.storiesDone.length + st.chaptersDone.length));
 
@@ -73,7 +73,7 @@ function SignUp() {
       setCheck({ name, ok: false, reason: r.body.error });
       return;
     }
-    setMade({ name: r.body.name, code: r.body.code });
+    setMade({ name: r.body.name });
   }
 
   if (made) {
@@ -86,13 +86,13 @@ function SignUp() {
             🪷 {guestLotuses} lotus{guestLotuses === 1 ? "" : "es"} you already earned {guestLotuses === 1 ? "is" : "are"} saved too!
           </p>
         )}
-        <p className="text-lg">Your secret story code is:</p>
-        <CodeBadge code={made.code} big />
+        <p className="text-lg">Your story name is:</p>
+        <NameBadge name={made.name} />
         <GrandpaSays mood="notes" tone="saffron">
-          Ask a grown-up to write it down! You’ll need your name and this code to open your story bag on another device.
+          Remember it! On any phone or computer, just type <strong>{made.name}</strong> to open your story bag.
         </GrandpaSays>
         <Button variant="leaf" onClick={() => syncAfterLogin()}>
-          ✅ I’ve remembered it!
+          ✅ Let’s read!
         </Button>
       </motion.div>
     );
@@ -156,19 +156,16 @@ function SignUp() {
 
 function LogIn() {
   const [name, setName] = useState("");
-  const [word, setWord] = useState<string | null>(null);
-  const [num, setNum] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function go() {
-    if (!word) return;
     setBusy(true);
     setError(null);
     const r = await fetch("/api/account/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, code: `${word} ${num}` }),
+      body: JSON.stringify({ name }),
     })
       .then(async (x) => ({ ok: x.ok, body: await x.json() }))
       .catch(() => null);
@@ -179,51 +176,31 @@ function LogIn() {
   }
 
   return (
-    <div className="space-y-4">
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (name.trim() && !busy) go();
+      }}
+    >
       <label className="block">
         <span className="font-display text-lg font-bold">Your story name</span>
-        <input value={name} onChange={(e) => setName(e.target.value.slice(0, 24))} className={clsx(input, "mt-1")} autoComplete="off" />
-      </label>
-      <fieldset>
-        <legend className="font-display text-lg font-bold">Your code picture</legend>
-        <div className="mt-1 grid grid-cols-6 gap-1.5 sm:grid-cols-10">
-          {CODE_WORDS.map((w) => (
-            <button
-              key={w.word}
-              type="button"
-              onClick={() => setWord(w.word)}
-              aria-pressed={word === w.word}
-              aria-label={w.word}
-              title={w.word}
-              className={clsx("flex aspect-square min-h-11 items-center justify-center rounded-2xl border-2 text-2xl", word === w.word ? "border-saffron bg-saffron-soft" : "border-border bg-surface")}
-            >
-              {w.emoji}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-      <label className="block">
-        <span className="font-display text-lg font-bold">Your code number</span>
         <input
-          value={num}
-          onChange={(e) => setNum(e.target.value.replace(/\D/g, "").slice(0, 2))}
-          inputMode="numeric"
-          className={clsx(input, "mt-1 max-w-32 text-center text-2xl")}
-          placeholder="42"
+          value={name}
+          onChange={(e) => setName(e.target.value.replace(/[^A-Za-z0-9 ]/g, "").slice(0, 24))}
+          className={clsx(input, "mt-1")}
+          placeholder="Laddoo"
+          autoComplete="off"
+          autoCapitalize="words"
         />
       </label>
-      {word && num && (
-        <p className="text-sm font-bold text-muted">
-          Your code: <CodeBadge code={{ word, number: Number(num) }} />
-        </p>
-      )}
       <p aria-live="polite" className="min-h-6 font-bold text-[#c0392b]">
         {error}
       </p>
-      <Button onClick={go} disabled={!name || !word || !num || busy}>
+      <Button type="submit" disabled={!name.trim() || busy}>
         {busy ? "Opening…" : "Open my story bag →"}
       </Button>
-    </div>
+    </form>
   );
 }
 

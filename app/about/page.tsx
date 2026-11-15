@@ -57,10 +57,10 @@ export default function AboutPage() {
       <section className="card p-5">
         <H2 mood="safe-shield">Saving progress: what we store</H2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
-          <li>Children pick a made-up story name and get a simple code like “mango 42”. Please help them keep it safe.</li>
-          <li>We store only that story name, the code (scrambled, so it can’t be read) and which stories are finished.</li>
-          <li>No real names, emails, ages or passwords. Names that look like phone numbers or emails are refused.</li>
-          <li>Too many wrong codes lock the name for 15 minutes.</li>
+          <li>Children pick a made-up, one-word story name like “Laddoo”. Typing that name on any device opens their story bag.</li>
+          <li>We store only that story name and which stories are finished. There are no passwords or codes to forget.</li>
+          <li>No real names, emails, ages or phone numbers: names that look like a real person’s name, a phone number or an email are refused.</li>
+          <li>Anyone who knows a story name can open that story bag, so keep it a little secret, like a family nickname.</li>
         </ul>
       </section>
 

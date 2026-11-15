@@ -47,15 +47,15 @@ Wikisource (both blocked from the build sandbox) — never fill them in from mem
 
 ## My story bag (saving progress)
 
-`/me` — a child picks a unique one-word story name like “Laddoo” (checked live; Grandpa suggests only free names, adding a small number once a word is taken) and
-the app gives them a very simple code: a picture word and a number, like 🥭 **mango 42**. To open the bag on another
-device they type the name, tap the picture and type the number. Their lotuses merge with the device's and every new
-one is saved.
+`/me` — a child picks a unique one-word story name like “Laddoo” (checked live; Grandpa suggests only free names, adding a small number once a word is taken) . To
+open the bag on another device they just type that name — no code or password. Their lotuses merge with the device's and
+every new one is saved. Real first names (common Indian and English ones) are refused, so the name never identifies a child.
 
 - Stored in Postgres (Neon) via `DATABASE_URL`; tables are created automatically (`lib/server/db.ts`).
-- Only the story name, a scrambled (scrypt-hashed) code and the finished stories/chapters. No real names, emails or
+- Only the story name and the finished stories/chapters. No real names, emails or
   passwords. Names that look like phone numbers or emails are refused, and “Make one up for me” suggests fun names.
-- 5 wrong codes lock that name for 15 minutes; sign-up, log-in and name checks are rate-limited per visitor.
+- Anyone who knows a story name can open that bag (it only holds lotuses). Sign-up, log-in and name checks are
+  rate-limited per visitor to stop name guessing.
 - Without `DATABASE_URL` everything still works and progress stays on the device.
 
 ## Ask Grandpa safety

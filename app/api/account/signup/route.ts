@@ -8,6 +8,6 @@ export async function POST(request: Request) {
     const body = await readJson(request);
     const r = await signUp(typeof body?.name === "string" ? body.name : "");
     if (!r.ok) return Response.json({ error: r.reason, taken: r.taken ?? false }, { status: r.taken ? 409 : 400 });
-    return Response.json({ name: r.name, code: r.code });
+    return Response.json({ name: r.name });
   });
 }
