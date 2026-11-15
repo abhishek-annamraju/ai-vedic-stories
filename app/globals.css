@@ -255,6 +255,7 @@ body {
 .sfx {
   display: inline-block;
   font-family: var(--font-display);
+  font-size: 1.12em;
   font-weight: 900;
   letter-spacing: 0.02em;
   color: var(--card-drop);

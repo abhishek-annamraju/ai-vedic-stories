@@ -19,37 +19,37 @@
 
 This story is told inside another story.
 
-After Krishna left the world, the great archer **Arjuna** was given a heavy duty: to lead the women of Krishna's family to safety. On the way, a band of herdsmen attacked them. And Arjuna, who had once defeated whole armies, found that his strength had left him. He could not even string his bow. Many women were carried away.
+After Krishna left the world, the great archer **Arjuna** was given a heavy duty. He had to lead the women of Krishna's family to safety. On the way, a band of herdsmen attacked them. Arjuna had once defeated whole armies. Now he reached for his bow. ~Nnngh!~ He could not even string it. His strength had left him. Many women were carried away.
 
-Arjuna went to the sage **Vyasa** in despair. "How could this happen?"
+Arjuna went to the sage **Vyasa** in despair. "How could this happen?" he asked in a shaking voice.
 
-Vyasa answered with an old story about the sage Ashtavakra.
+Vyasa answered softly, with an old story about the sage Ashtavakra.
 
 ### Page 2 — The sage in the water
 
-Long ago, Ashtavakra stood in water for many years, deep in spiritual practice, repeating the name of the Supreme.
+Long ago, Ashtavakra stood in water for many years. He was deep in spiritual practice, repeating the name of the Supreme.
 
-One day a group of **apsaras**, the heavenly dancers, came by. They saw the sage and began to sing his praises.
+One day a group of **apsaras**, the heavenly dancers, came by. They saw the sage. ~La la laaa!~ They began to sing his praises in sweet, silvery voices.
 
-Ashtavakra was pleased. "Ask for anything," he said.
+Ashtavakra was pleased. "Ask for anything," he said warmly.
 
-Some asked for nothing. But others said, "If you are truly pleased, grant that we may have **the Supreme Lord himself, Vishnu**, as our husband."
+Some asked for nothing. But others said eagerly, "If you are truly pleased, grant us this. May we have **the Supreme Lord himself, Vishnu**, as our husband!"
 
-"So be it," said Ashtavakra.
+"So be it," said Ashtavakra in a deep, kind voice.
 
 ### Page 3 — The laugh
 
-Then the sage came up out of the water. For the first time, the dancers saw his body, bent in eight places.
+Then the sage came up out of the water. ~Splish, splash!~ For the first time, the dancers saw his body, bent in eight places.
 
-Some of them could not help it. **They laughed.**
+Some of them could not help it. ~Tee-hee!~ **They laughed.**
 
-Ashtavakra's face changed. "You laughed at my body. Very well. You will have the Lord as your husband, as I promised. But because of this mockery, you will later fall into the hands of thieves."
+Ashtavakra's face changed. "You laughed at my body," he said in a stern, rumbling voice. "Very well. You will have the Lord as your husband, as I promised. But you mocked me. So later, you will fall into the hands of thieves."
 
-The dancers were horrified. They fell at his feet and begged him. His anger cooled. He softened the curse: after their troubles, they would **return to the world of the gods**.
+The dancers were horrified. ~Gasp!~ They fell at his feet. "Please forgive us!" they begged. His anger cooled. He softened the curse. After their troubles, they would **return to the world of the gods**.
 
 ### Page 4 — The curse comes true
 
-Vyasa told Arjuna: "Those dancers were born on earth as Krishna's wives. The boon came true: they married the Lord. And now the curse has also come true: they were carried off by thieves. It is not your weakness, Arjuna. Everything has its time. When the time of power is over, even the mightiest bow does not bend."
+Vyasa told Arjuna gently, "Those dancers were born on earth as Krishna's wives. The boon came true: they married the Lord. Now the curse has come true too. They were carried off by thieves. It is not your weakness, Arjuna. Everything has its time. When the time of power is over, even the mightiest bow does not bend."
 
 ### Reflection
 
@@ -79,31 +79,31 @@ Vyasa told Arjuna: "Those dancers were born on earth as Krishna's wives. The boo
 
 ### Page 1 — A request for marriage
 
-When Ashtavakra was a young man, he went to a sage named **Vadanya** and asked to marry his daughter, **Suprabha**. Her name means "the radiant one".
+When Ashtavakra was a young man, he went to a sage named **Vadanya**. He asked to marry Vadanya's daughter, **Suprabha**. Her name means "the radiant one".
 
-Vadanya was willing, but he set a condition. "First, travel to the far **North**. Go beyond the Himalayas, beyond the lands of Kubera, the lord of wealth. There you will find an old woman living alone. Meet her, and then come back. If you do this, my daughter is yours."
+Vadanya was willing, but he set a condition. "~Hmm.~ First, travel to the far **North**," he said slowly. "Go beyond the Himalayas, beyond the lands of Kubera, the lord of wealth. There you will find an old woman living alone. Meet her, and then come back. Do this, and my daughter is yours."
 
 ### Page 2 — The long journey
 
-Ashtavakra set out. He crossed mountains and forests. He was welcomed with honour by **Kubera**, the god of wealth, who entertained him with music and dancing for a whole year. But Ashtavakra was not distracted. He kept going north.
+Ashtavakra set out. ~Trudge, trudge, trudge.~ He crossed mountains and forests. **Kubera**, the god of wealth, welcomed him with honour. Kubera entertained him with music and dancing for a whole year. But Ashtavakra was not distracted. He kept going north.
 
-At last he came to a shining golden mansion. Seven beautiful young women came out to greet him. But Ashtavakra asked only, "Where is the old woman?" He sent the young women away. In the mansion he found the one he had come for: a very old woman, wrinkled and bent with age.
+At last he came to a shining golden mansion. Seven beautiful young women came out to greet him. But Ashtavakra asked only one thing: "Where is the old woman?" He sent the young women away. In the mansion he found the one he had come for. She was a very old woman, wrinkled and bent with age.
 
 ### Page 3 — The test
 
 What followed was a test, though Ashtavakra didn't know it.
 
-The old woman acted as though she wanted him to stay with her as her husband. She pleaded with him. She argued that he was free to do as he wished. Night after night she tried to make him forget his promise.
+The old woman acted as though she wanted him to stay as her husband. "Stay with me!" she pleaded in a creaky, quavery voice. She argued that he was free to do as he wished. Night after night she tried to make him forget his promise.
 
-Ashtavakra stayed courteous and kind, but he did not move: "I have given my word. I am promised to Suprabha. I will not break that promise."
+Ashtavakra stayed courteous and kind, but he did not move. "I have given my word," he said, gently but firmly. "I am promised to Suprabha. I will not break that promise."
 
-The test went on. At one point the old woman even appeared young and beautiful. Still Ashtavakra remained steady and respectful. He did not lose his temper, and he did not give in.
+The test went on. ~Shimmer!~ At one point the old woman even appeared young and beautiful. Still Ashtavakra stayed steady and respectful. He did not lose his temper. He did not give in.
 
 ### Page 4 — The blessing
 
-At last the woman revealed who she really was. "I am **Disha**, the goddess of the **Northern direction**. Your future father-in-law asked me to test you, to see whether your heart was steady. You have passed. Go back, marry your bride, and be happy."
+At last the woman revealed who she really was. ~Whoosh!~ "I am **Disha**, the goddess of the **Northern direction**," she said in a bright, ringing voice. "Your future father-in-law asked me to test you. He wanted to see whether your heart was steady. You have passed! Go back, marry your bride, and be happy."
 
-Ashtavakra returned home. Vadanya gladly gave him Suprabha in marriage, and the two lived together in peace.
+Ashtavakra returned home. Vadanya gladly gave him Suprabha in marriage. And the two lived together in peace.
 
 ### Reflection
 
@@ -133,31 +133,31 @@ Ashtavakra returned home. Vadanya gladly gave him Suprabha in marriage, and the 
 
 ### Page 1 — Into the hall
 
-In this much-loved story, King Janaka has called the greatest scholars of the land to a grand assembly. The hall is filled with learned men, each one proud of his knowledge.
+In this much-loved story, King Janaka has called a grand assembly. The greatest scholars of the land have come. The hall is filled with learned men. Each one is proud of his knowledge. ~Ahem! Ahem!~
 
-Then the doors open, and in walks a young man with a body bent in eight places. He moves slowly and awkwardly, one twisted step at a time, all the way down the long hall.
+Then the doors open. ~Creeeak!~ In walks a young man with a body bent in eight places. He moves slowly and awkwardly, one twisted step at a time. He walks all the way down the long hall.
 
-Someone giggles. Then another. Within moments **the whole hall is roaring with laughter**.
+Someone giggles. ~Tee-hee!~ Then another. Within moments **the whole hall is roaring with laughter**. How unkind they are!
 
 ### Page 2 — A louder laugh
 
-And then something strange happens. Ashtavakra starts laughing too, louder than all of them.
+And then something strange happens. Ashtavakra starts laughing too. ~HA HA HA HA!~ He laughs louder than all of them.
 
-The laughter dies away, confused. The king leans forward. "I understand why they are laughing. But why are **you** laughing?"
+The laughter dies away, confused. ~Huh?~ The king leans forward. "I understand why they are laughing," he says, puzzled. "But why are **you** laughing?"
 
 ### Page 3 — The answer
 
-Ashtavakra says:
+Ashtavakra says calmly:
 
-"I came here because I heard this was an assembly of the wisest men in the land. I expected to meet people who could see the truth. But I find that this is an assembly of **leather-workers**: people whose trade is judging skin. They look at this body, at its bends and its shape, and decide what I am. They cannot see the one who lives inside the skin."
+"I heard this was an assembly of the wisest men in the land. So I came. I hoped to meet people who could see the truth. But this is an assembly of **leather-workers**: people whose trade is judging skin. They look at this body, at its bends and its shape. Then they decide what I am. They cannot see the one who lives inside the skin."
 
-He goes on: "When a pot is bent, is the space inside it bent? When a temple is crooked, is the sky inside it crooked? This body is bent. **I** am not."
+He goes on, gently: "When a pot is bent, is the space inside it bent? When a temple is crooked, is the sky inside it crooked? This body is bent. **I** am not."
 
 ### Page 4 — The silence
 
-The hall is completely silent. The scholars look at the floor.
+The hall goes silent. ~Gulp.~ The scholars stare at the floor.
 
-King Janaka rises from his throne. He understands that the one person in this room who truly knows something is the young man everyone was laughing at. He bows to Ashtavakra and asks to become his student.
+King Janaka rises from his throne. He understands something. The one person here who truly knows is the young man everyone laughed at. He bows to Ashtavakra and asks to become his student.
 
 From this meeting, tradition says, came the conversation we now call the **Ashtavakra Gita**.
 
@@ -190,23 +190,23 @@ From this meeting, tradition says, came the conversation we now call the **Ashta
 
 ### Page 1 — A beggar in the night
 
-One afternoon, after a heavy meal, King Janaka lay down in his palace and fell asleep.
+One afternoon, after a heavy meal, King Janaka lay down in his palace. ~Yaaawn.~ Soon he was fast asleep.
 
-He dreamed that an enemy army attacked Mithila. His soldiers were defeated. He lost his throne, his palace, his treasures. He was driven out of his own kingdom with nothing but the clothes he wore.
+He dreamed that an enemy army attacked Mithila. ~Clang! Crash!~ His soldiers were defeated. He lost his throne, his palace, his treasures. He was driven out of his own kingdom with nothing but the clothes he wore.
 
-In the dream he wandered for days through forests and villages, barefoot and starving. Nobody recognised him. Nobody helped him. At last, half-dead with hunger, he came to a place where food was being given to the poor. He held out his hands and received a little rice in a broken bowl.
+In the dream he wandered for days through forests and villages. He was barefoot and starving. Nobody recognised him. Nobody helped him. At last, half-dead with hunger, he came to a place where food was given to the poor. He held out his hands. He received a little rice in a broken bowl.
 
-He lifted it to his mouth, and two bulls fighting in the road crashed into him. The bowl flew from his hands. The rice fell into the dust.
+He lifted it to his mouth. Just then, two bulls fighting in the road crashed into him. ~THUD!~ The bowl flew from his hands. The rice fell into the dust.
 
-The king screamed.
+The king screamed. ~Aaaaah!~
 
 ### Page 2 — Back in the palace
 
-And woke up.
+And woke up. ~Gasp!~
 
-He was lying on his royal bed. Fans were moving the cool air. Servants were rushing towards him: "Your Majesty! Are you all right?"
+He was lying on his royal bed. Fans were moving the cool air. ~Swish, swish.~ Servants rushed towards him. "Your Majesty! Are you all right?" they cried.
 
-Janaka looked around. The palace. The servants. The crown. Everything was exactly as before. Yet the hunger in the dream had been so real. The despair had been so real. And he had believed it completely while it was happening.
+Janaka looked around. The palace. The servants. The crown. Everything was exactly as before. Yet the hunger in the dream had been so real. The despair had been so real. He had believed it completely while it was happening.
 
 ### Page 3 — The question nobody could answer
 
@@ -214,15 +214,15 @@ From that moment Janaka could not rest. He kept asking one question:
 
 "**Is this real, or was that real?**"
 
-He asked his ministers. They said, "Of course the palace is real, Your Majesty. The dream was only a dream." But Janaka replied, "In the dream, the beggar's hunger felt just as real as this palace does now. How do you know this isn't another dream?"
+He asked his ministers. "Of course the palace is real, Your Majesty," they said briskly. "The dream was only a dream." But Janaka replied slowly, "In the dream, the beggar's hunger felt just as real as this palace does now. How do you know this isn't another dream?"
 
-He asked the scholars. They gave long, clever answers. None of them settled his mind.
+He asked the scholars. ~Blah, blah, blah...~ They gave long, clever answers. None of them settled his mind.
 
-The king stopped eating properly. He stopped sleeping well. The whole kingdom worried.
+The king stopped eating properly. He stopped sleeping well. The whole kingdom worried. ~Oh dear, oh dear!~
 
 ### Page 4 — Ashtavakra's answer
 
-Then Ashtavakra arrived and listened to the question. He asked the king a few questions of his own:
+Then Ashtavakra arrived. He listened to the question. Then he asked the king a few questions of his own:
 
 "When you were the beggar in the forest, was this palace there?"
 "No."
@@ -233,9 +233,9 @@ Then Ashtavakra arrived and listened to the question. He asked the king a few qu
 "And now, as the king, are **you** here?"
 "Yes."
 
-Then Ashtavakra said: "**Neither this nor that** is fully real. The dream came and went. This waking world also comes and goes: it disappears every night in deep sleep. But **you**, the one who saw the beggar and now sees the king, were present in both. Only that witness is real."
+Then Ashtavakra said softly, "**Neither this nor that** is fully real. The dream came and went. This waking world also comes and goes. It disappears every night in deep sleep. But **you** were present in both. You saw the beggar, and now you see the king. Only that witness is real."
 
-Janaka was silent for a long time. Then his face became peaceful. His question had not been answered. It had dissolved.
+Janaka was silent for a long time. Then his face became peaceful. ~Ahhh.~ His question had not been answered. It had dissolved.
 
 ### Reflection
 
@@ -265,35 +265,35 @@ Janaka was silent for a long time. Then his face became peaceful. His question h
 
 ### Page 1 — A bold claim in a scripture
 
-King Janaka loved to study the scriptures. One day he read a line that stopped him: a person can realise the Self in **the time it takes to put one foot in a horse's stirrup and swing the other leg over.**
+King Janaka loved to study the scriptures. One day he read a line that stopped him. ~Whoa!~ It said a person can realise the Self in **the time it takes to put one foot in a horse's stirrup and swing the other leg over.**
 
-Janaka was not satisfied with words. "If this is true," he said, "then someone must be able to show it to me."
+Janaka was not satisfied with words. "If this is true," he declared, "then someone must be able to show it to me."
 
-He called his scholars. "Prove it." They gave learned explanations, but none of them could give him the experience. Disappointed, and perhaps angry, the king had them **held in prison** until someone could.
+He called his scholars. "Prove it!" he thundered. They gave learned explanations. But none of them could give him the experience. Disappointed, and perhaps angry, the king had them **held in prison** until someone could. ~Clank!~
 
 ### Page 2 — The young sage arrives
 
-Ashtavakra heard about this. He came to the palace and asked the king to free the scholars. "I will show you," he said.
+Ashtavakra heard about this. He came to the palace and asked the king to free the scholars. "I will show you," he said calmly.
 
-He took Janaka and a horse out of the city, into the quiet of the forest. The king put **one foot in the stirrup**.
+He took Janaka and a horse out of the city, into the quiet of the forest. ~Clip-clop, clip-clop.~ The king put **one foot in the stirrup**.
 
-"Wait," said Ashtavakra. "Before you learn, you must pay the teacher's fee."
+"Wait!" called Ashtavakra. "Before you learn, you must pay the teacher's fee."
 
-"Of course," said Janaka. "Ask for anything. My kingdom, my wealth, it's yours."
+"Of course," said Janaka grandly. "Ask for anything. My kingdom, my wealth, it's yours!"
 
 ### Page 3 — The fee
 
-"The kingdom is not truly yours to give," said Ashtavakra. "I ask for something else. **Give me your body, your mind and everything you call 'mine'.**"
+"The kingdom is not truly yours to give," said Ashtavakra quietly. "I ask for something else. **Give me your body, your mind and everything you call 'mine'.**"
 
-Janaka thought for a moment. Then, sincerely, he said: "I give it."
+~Hmm.~ Janaka thought. Then, sincerely, he said: "I give it."
 
 And Janaka **stopped**. He stood perfectly still, one foot in the stirrup, one foot on the ground.
 
-He couldn't move. If the body was no longer his, who would lift the leg? If the mind was no longer his, who would decide what to think next? The whole machinery of "I want" and "I will" fell silent. He stood there like a statue for hours.
+He couldn't move. If the body was no longer his, who would lift the leg? If the mind was no longer his, who would decide what to think next? The whole machinery of "I want" and "I will" fell silent. ~Shhhh.~ He stood there like a statue for hours.
 
 ### Page 4 — Awakening
 
-When Janaka finally came back to ordinary awareness, he fell at Ashtavakra's feet. Something had changed that would never change back.
+At last, Janaka came back to ordinary awareness. He fell at Ashtavakra's feet. Something had changed that would never change back.
 
 That night, tradition says, Ashtavakra taught him in words what he had just seen without words. That teaching is the **Ashtavakra Gita**.
 
@@ -326,9 +326,9 @@ That night, tradition says, Ashtavakra taught him in words what he had just seen
 
 ### Page 1 — A king who asked questions
 
-Long before the Ashtavakra Gita was written down, King Janaka of Mithila was already famous in the oldest scriptures, the **Upanishads**, as a king who loved truth. His favourite teacher was the great sage **Yajnavalkya**.
+Long before the Ashtavakra Gita was written down, King Janaka of Mithila was already famous. He appears in the oldest scriptures, the **Upanishads**, as a king who loved truth. His favourite teacher was the great sage **Yajnavalkya**.
 
-(Remember that "Janaka" was a family title for the kings of Mithila, so this may not be the same Janaka as in Ashtavakra's story. But tradition loves to connect them, and the teaching is the same.)
+(Remember, "Janaka" was a family title for the kings of Mithila. So this may not be the same Janaka as in Ashtavakra's story. But tradition loves to connect them, and the teaching is the same.)
 
 ### Page 2 — The question
 
@@ -387,23 +387,23 @@ Think of a dream. There is no sun in your bedroom, no lamp, no voice. Yet in the
 
 ### Page 1 — The fire
 
-One day a messenger ran into the court of King Janaka. "Your Majesty! **Mithila is on fire!** The flames are spreading through the city!"
+One day a messenger ran into the court of King Janaka. ~Pant, pant!~ "Your Majesty! **Mithila is on fire!**" he gasped. "The flames are spreading through the city!"
 
-Everyone panicked. Courtiers jumped up. Some rushed to save their belongings.
+Everyone panicked. ~Eeeek!~ Courtiers jumped up. Some rushed to save their belongings.
 
-Janaka remained calm. He said something that people repeated for thousands of years afterwards:
+Janaka stayed calm. Quietly, he said something that people repeated for thousands of years:
 
 "My wealth has no end, and yet **nothing is mine**. If all of Mithila burns, nothing of mine is burned."
 
 ### Page 2 — Did he not care?
 
-Hearing this, you might think Janaka was cold, a king who didn't care about his city. But the Mahabharata does not show him that way. He continued to rule, to protect his people, to perform his duties. He cared **for** the city. He just didn't **cling** to it as "mine".
+Hearing this, you might think Janaka was cold. Didn't he care about his city? ~Hmm?~ But the Mahabharata does not show him that way. He kept ruling, protecting his people and doing his duties. He cared **for** the city. He just didn't **cling** to it as "mine".
 
-The difference is like this. A good nurse cares for every patient with full attention and kindness. But she doesn't think, "This patient belongs to me." Her care is complete, and her peace doesn't depend on owning anyone.
+Here is the difference. A good nurse cares for every patient with full attention and kindness. But she doesn't think, "This patient belongs to me." Her care is complete. And her peace doesn't depend on owning anyone.
 
 ### Page 3 — Why the saying lasted
 
-In the Mahabharata, the wise elder **Bhishma** quotes Janaka's words when teaching King Yudhishthira about letting go, and Yudhishthira remembers them himself. Buddhist and Jain texts tell versions of the same saying. Swami Chinmayananda links it to the Ashtavakra Gita's Chapter 2, where Janaka cries out that **nothing is his — or else everything is.**
+In the Mahabharata, the wise elder **Bhishma** quotes Janaka's words. He uses them to teach King Yudhishthira about letting go. Yudhishthira remembers them himself, too. Buddhist and Jain texts tell versions of the same saying. Swami Chinmayananda links it to the Ashtavakra Gita's Chapter 2. There, Janaka cries out that **nothing is his — or else everything is.**
 
 ### Reflection
 
@@ -433,29 +433,29 @@ In the Mahabharata, the wise elder **Bhishma** quotes Janaka's words when teachi
 
 ### Page 1 — A famous king
 
-Word spread far and wide that King Janaka was **liberated while living**: a king on the outside, but completely free on the inside.
+~Psst, psst!~ Word spread far and wide that King Janaka was **liberated while living**. He was a king on the outside, but completely free on the inside.
 
-A wandering woman sage named **Sulabha** heard about this. She was a yogini of great spiritual power who lived without home or possessions. She wondered: "Is it really true? Or is it just something people say about a powerful king?"
+A wandering woman sage named **Sulabha** heard about this. She was a yogini of great spiritual power. She lived without home or possessions. She wondered, "~Hmm.~ Is it really true? Or is it just something people say about a powerful king?"
 
 She decided to find out for herself.
 
 ### Page 2 — The test
 
-Sulabha came to Janaka's court. Using her yogic power, she entered his mind and looked from the inside to see whether he was truly free.
+Sulabha came to Janaka's court. Using her yogic power, she entered his mind. ~Whoosh!~ She looked from the inside to see whether he was truly free.
 
-Janaka felt it and was offended. He gave a long speech: how dare she enter his mind? Didn't she know who he was? He was a liberated king! He listed his credentials and his teachers, and he questioned who she was and what she was doing there.
+Janaka felt it and was offended. ~Hmph!~ He gave a long speech in a loud, huffy voice. How dare she enter his mind? Didn't she know who he was? He was a liberated king! He listed his credentials and his teachers. He questioned who she was and what she was doing there.
 
 ### Page 3 — Sulabha's calm answer
 
 Sulabha listened quietly. Then she answered, without any anger.
 
-She pointed out that a truly free person would not be so offended. If he really saw that he was not the body or the mind, why was he so upset about what happened in "his" mind? Why so much "I" and "my"?
+She gently pointed out that a truly free person would not be so offended. Did he really see he was not the body or the mind? Then why was he so upset about what happened in "his" mind? Why so much "I" and "my"?
 
-Then she said something beautiful: **our bodies are different, but the Self in me is not different from the Self in you.** So, she asked, who exactly entered whom?
+Then she said something beautiful, very softly: **our bodies are different, but the Self in me is not different from the Self in you.** So, she asked, who exactly entered whom?
 
 ### Page 4 — The king falls silent
 
-Janaka had no answer. He realised that the woman sage had exposed something he hadn't seen in himself: a quiet pride in being "the liberated king".
+Janaka had no answer. ~Gulp.~ He realised the woman sage had exposed something he hadn't seen in himself. It was a quiet pride in being "the liberated king".
 
 The story does not end with a punishment or a quarrel. It ends with silence — the silence of a man who has just been shown the truth.
 
