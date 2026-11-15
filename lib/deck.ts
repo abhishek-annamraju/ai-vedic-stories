@@ -43,7 +43,7 @@ export function storyDeck(story: Story): Deck {
       body: { type: "cover", title: story.title, subtitle: story.subtitle, note: story.sourceBadge },
       mood: "tell-dramatic",
       part: 0,
-      speak: `${story.title}. ${story.subtitle}.`,
+      speak: `Come, sit close, my dear… This is the story of ${story.title}. ${story.subtitle}.`,
     },
   ];
   story.pages.forEach((p, i) => {

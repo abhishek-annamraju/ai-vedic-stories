@@ -341,7 +341,7 @@ export function StoryDeck({
   }, [card, completed, onComplete]);
 
   const { speak } = reader;
-  useEffect(() => speak(card.speak), [card, speak]);
+  useEffect(() => speak(card.speak, card.mood), [card, speak]);
 
   const isRevealed = revealed.includes(index);
   const mood: GrandpaMood = card.body.type === "question" && isRevealed ? deck.answerMood : card.mood;
@@ -451,7 +451,10 @@ export function StoryDeck({
                     card={card}
                     firstOfPart={firstOfPart}
                     revealed={isRevealed}
-                    onReveal={() => setRevealed([...revealed, index])}
+                    onReveal={() => {
+                      setRevealed([...revealed, index]);
+                      if (card.body.type === "question") speak(card.body.reveal, deck.answerMood);
+                    }}
                     completed={completed}
                     next={next}
                   />
