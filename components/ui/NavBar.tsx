@@ -8,6 +8,7 @@ import { Grandpa } from "@/components/grandpa/Grandpa";
 const LINKS = [
   { href: "/", label: "Home", icon: "🏡", match: (p: string) => p === "/" },
   { href: "/ashtavakra", label: "My Path", icon: "🪷", match: (p: string) => p === "/ashtavakra" || p.startsWith("/ashtavakra/stories") || p.startsWith("/ashtavakra/chapters") },
+  { href: "/me", label: "Me", icon: "🎒", match: (p: string) => p.startsWith("/me") },
   { href: "/settings", label: "Settings", icon: "⚙️", match: (p: string) => p.startsWith("/settings") },
 ];
 
@@ -46,7 +47,7 @@ export function NavBar() {
       </header>
       {/* Thumb-friendly tab bar on phones */}
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
-        <ul className="grid grid-cols-3">
+        <ul className="grid grid-cols-4">
           {LINKS.map((l) => {
             const active = l.match(pathname);
             return (

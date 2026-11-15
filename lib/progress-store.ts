@@ -26,6 +26,8 @@ interface ProgressState {
   setSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
   clearCelebration: () => void;
   reset: () => void;
+  /** Replace the finished lists (used when progress is loaded from the child’s account). */
+  setDone: (p: { storiesDone: string[]; chaptersDone: number[] }) => void;
 }
 
 type PersistedProgress = Pick<ProgressState, "storiesDone" | "chaptersDone" | "settings">;
@@ -60,6 +62,7 @@ export const useProgress = create<ProgressState>()(
       setSetting: (key, value) => set({ settings: { ...get().settings, [key]: value } }),
       clearCelebration: () => set({ celebration: null }),
       reset: () => set({ storiesDone: [], chaptersDone: [], celebration: null }),
+      setDone: ({ storiesDone, chaptersDone }) => set({ storiesDone, chaptersDone }),
     }),
     {
       name: "vedic-stories-progress",

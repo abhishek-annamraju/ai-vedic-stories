@@ -45,6 +45,19 @@ word for word.
 (`RICHARDS` in `chapters.ts`). The rest are TODO until the text can be fetched from realization.org or
 Wikisource (both blocked from the build sandbox) — never fill them in from memory.
 
+## My story bag (saving progress)
+
+`/me` — a child picks a unique story name (checked live; “Brave Lotus” and “bravelotus” count as the same name) and
+the app gives them a very simple code: a picture word and a number, like 🥭 **mango 42**. To open the bag on another
+device they type the name, tap the picture and type the number. Their lotuses merge with the device's and every new
+one is saved.
+
+- Stored in Postgres (Neon) via `DATABASE_URL`; tables are created automatically (`lib/server/db.ts`).
+- Only the story name, a scrambled (scrypt-hashed) code and the finished stories/chapters. No real names, emails or
+  passwords. Names that look like phone numbers or emails are refused, and “Make one up for me” suggests fun names.
+- 5 wrong codes lock that name for 15 minutes; sign-up, log-in and name checks are rate-limited per visitor.
+- Without `DATABASE_URL` everything still works and progress stays on the device.
+
 ## Ask Grandpa safety
 
 `app/api/ask-grandpa/route.ts` → `lib/ask-grandpa.ts`, guards in `lib/safety.ts`, tests in `lib/ask-grandpa.test.ts`.
@@ -70,7 +83,7 @@ as the other projects.
 
 ```bash
 npm install
-cp .env.local.example .env.local   # add ANTHROPIC_API_KEY for Ask Grandpa
+cp .env.local.example .env.local   # ANTHROPIC_API_KEY (Ask Grandpa), DATABASE_URL (saving progress)
 npm run dev
 ```
 
@@ -82,8 +95,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Deploying
 
-Import the repo into Vercel (or Netlify / Cloudflare Pages) and set `ANTHROPIC_API_KEY` in the project’s
-environment variables. Everything except Ask Grandpa works without it.
+Import the repo into Vercel and set `ANTHROPIC_API_KEY` and `DATABASE_URL` (your Neon connection string) in the
+project’s environment variables. Without them the stories still work; Grandpa naps and progress stays on the device.
 
 ## Stickers
 

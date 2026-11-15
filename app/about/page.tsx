@@ -51,6 +51,16 @@ export default function AboutPage() {
       </section>
 
       <section className="card p-5">
+        <H2 mood="safe-shield">Saving progress: what we store</H2>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>Children pick a made-up story name and get a simple code like “mango 42”. Please help them keep it safe.</li>
+          <li>We store only that story name, the code (scrambled, so it can’t be read) and which stories are finished.</li>
+          <li>No real names, emails, ages or passwords. Names that look like phone numbers or emails are refused.</li>
+          <li>Too many wrong codes lock the name for 15 minutes.</li>
+        </ul>
+      </section>
+
+      <section className="card p-5">
         <H2 mood="listening">Ask Grandpa: how the chat keeps children safe</H2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>Grandpa only answers questions about the stories, characters and teachings in this app. Anything else gets a fixed, friendly “that’s not in my story bag” reply — the AI’s own words are only shown for story questions.</li>
