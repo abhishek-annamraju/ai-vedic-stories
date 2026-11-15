@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* Day in the gurukul forest — warm, soft, storybook colours. */
+:root {
+  --background: #fff6e4;
+  --surface: #fffdf7;
+  --surface-2: #fdf0d5;
+  --border: #f0d9ad;
+  --foreground: #4a2f1b;
+  --muted: #8a6a4f;
+  --saffron: #f59e2c;
+  --saffron-soft: #ffe7c2;
+  --leaf: #4caf6a;
+  --leaf-soft: #dff3d9;
+  --lotus: #ef7aa1;
+  --lotus-soft: #fde0ea;
+  --river: #4fb3d9;
+  --river-soft: #d9f1fa;
+  --gold: #e9b832;
+  --sky-top: #bfe8ff;
+  --sky-bottom: #fff3d6;
+  --hill-far: #b8e2a8;
+  --hill-near: #8fd18a;
+  --tree: #5cb85c;
+  --tree-dark: #3f9a52;
+  --trunk: #9a6a43;
+  --card-shadow: 0 2px 0 #f0d9ad, 0 14px 30px -16px rgba(122, 78, 30, 0.45);
+}
+
+/* Night in the forest — moonlight and fireflies. Same token names, so every component reskins. */
+:root[data-theme="night"] {
+  --background: #14193a;
+  --surface: #1f2652;
+  --surface-2: #262e60;
+  --border: #39427c;
+  --foreground: #fff1db;
+  --muted: #c3bde0;
+  --saffron: #ffb54d;
+  --saffron-soft: #4a3a3a;
+  --leaf: #7fd99a;
+  --leaf-soft: #233d48;
+  --lotus: #ff9cc0;
+  --lotus-soft: #47304f;
+  --river: #7cd3f2;
+  --river-soft: #22406a;
+  --gold: #ffd25e;
+  --sky-top: #0f1433;
+  --sky-bottom: #2b2f6b;
+  --hill-far: #2a4a5c;
+  --hill-near: #23404c;
+  --tree: #2f6b55;
+  --tree-dark: #24574a;
+  --trunk: #5b4433;
+  --card-shadow: 0 2px 0 #0d1130, 0 14px 30px -16px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-saffron: var(--saffron);
+  --color-saffron-soft: var(--saffron-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-lotus: var(--lotus);
+  --color-lotus-soft: var(--lotus-soft);
+  --color-river: var(--river);
+  --color-river-soft: var(--river-soft);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  font-size: 100%;
+}
+:root[data-text="lg"] {
+  font-size: 112.5%;
+}
+:root[data-text="xl"] {
+  font-size: 125%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+}
+
+/* Storybook card */
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 1.75rem;
+  box-shadow: var(--card-shadow);
+}
+
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 3px;
+  border-radius: 0.75rem;
+}
+
+/* ---------- Continuous forest animation (CSS, so it's cheap and can be paused) ---------- */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes drift {
+  from { transform: translateX(-20vw); }
+  to { transform: translateX(120vw); }
+}
+@keyframes fly {
+  0% { transform: translate(-10vw, 0); }
+  50% { transform: translate(50vw, -30px); }
+  100% { transform: translate(110vw, 10px); }
+}
+@keyframes flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.3); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes flutter {
+  0% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(30px, -20px) rotate(10deg); }
+  50% { transform: translate(60px, 0) rotate(-6deg); }
+  75% { transform: translate(30px, 18px) rotate(8deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes glow-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  50% { transform: translate(14px, -18px); opacity: 1; }
+}
+@keyframes shimmer {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -60; }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes sun-spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.anim-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
+.anim-drift { animation: drift 70s linear infinite; }
+.anim-fly { animation: fly 26s linear infinite; }
+.anim-flap { transform-box: fill-box; transform-origin: 50% 50%; animation: flap 0.5s ease-in-out infinite; }
+.anim-bob { animation: bob 3s ease-in-out infinite; }
+.anim-flutter { animation: flutter 9s ease-in-out infinite; }
+.anim-twinkle { animation: twinkle 3s ease-in-out infinite; }
+.anim-firefly { animation: glow-drift 5s ease-in-out infinite; }
+.anim-shimmer { animation: shimmer 4s linear infinite; }
+.anim-blink { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5s infinite; }
+.anim-spin { transform-box: fill-box; transform-origin: 50% 50%; animation: sun-spin 60s linear infinite; }
+.anim-breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 4s ease-in-out infinite; }
+
+/* Calm mode (set in Settings) and the OS reduce-motion setting both pause the environmental animation.
+   Scoped to the animated classes only — UI motion is handled per-component by Framer Motion. */
+:root[data-calm="true"] :is(.anim-sway, .anim-drift, .anim-fly, .anim-flap, .anim-bob, .anim-flutter, .anim-twinkle, .anim-firefly, .anim-shimmer, .anim-blink, .anim-spin, .anim-breathe) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.anim-sway, .anim-drift, .anim-fly, .anim-flap, .anim-bob, .anim-flutter, .anim-twinkle, .anim-firefly, .anim-shimmer, .anim-blink, .anim-spin, .anim-breathe) {
+    animation: none;
+  }
+}
+
+/* Day/night-only pieces of the scenery */
+.only-night { display: none; }
+:root[data-theme="night"] .only-night { display: inline; }
+:root[data-theme="night"] .only-day { display: none; }

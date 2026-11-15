@@ -1,0 +1,146 @@
+"use client";
+
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { clsx } from "clsx";
+import { JOURNEY, isDone, nextStop, type JourneyStop } from "@/lib/journey";
+import { useProgress } from "@/lib/progress-store";
+import { useHasMounted } from "@/lib/useHasMounted";
+import { Character } from "@/components/characters/Character";
+import { ButtonLink } from "@/components/ui/Button";
+import { STORIES } from "@/lib/content/ashtavakra";
+
+const ROW = 140;
+const OFFSETS = [0, 70, 96, 70, 0, -70, -96, -70];
+
+function Trail({ count }: { count: number }) {
+  const pts = Array.from({ length: count }, (_, i) => [160 + OFFSETS[i % OFFSETS.length], i * ROW + 40] as const);
+  const d = pts.map(([x, y], i) => (i === 0 ? `M${x} ${y}` : `Q${pts[i - 1][0]} ${y - ROW / 2} ${x} ${y}`)).join(" ");
+  return (
+    <svg aria-hidden className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2" width="320" height={count * ROW} viewBox={`0 0 320 ${count * ROW}`}>
+      <path d={d} stroke="var(--border)" strokeWidth="14" fill="none" strokeLinecap="round" />
+      <path d={d} stroke="var(--surface)" strokeWidth="4" strokeDasharray="2 14" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" | "current" | "upcoming" }) {
+  const reduce = useReducedMotion();
+  const big = stop.kind === "chapter" && stop.number === 18;
+  const label = stop.kind === "story" ? `Story ${stop.index + 1}` : `Chapter ${stop.number}`;
+  return (
+    <li className="relative flex justify-center" style={{ height: ROW }}>
+      <div className="relative flex w-40 flex-col items-center" style={{ transform: `translateX(${OFFSETS[i % OFFSETS.length]}px)` }}>
+        {state === "current" && (
+          <div className="absolute -left-14 top-0 z-10" aria-hidden>
+            <Character id="ashtavakra" size={52} decorative />
+          </div>
+        )}
+        <Link
+          href={stop.href}
+          aria-label={`${label}: ${stop.title}${state === "done" ? " (finished)" : state === "current" ? " (up next)" : ""}`}
+          className="group flex flex-col items-center rounded-3xl"
+        >
+          <motion.span
+            whileHover={reduce ? undefined : { scale: 1.08, y: -3 }}
+            whileTap={reduce ? undefined : { scale: 0.95 }}
+            className={clsx(
+              "relative flex items-center justify-center rounded-full border-4 font-display font-extrabold shadow-[0_5px_0_rgba(0,0,0,0.12)]",
+              big ? "size-20 text-2xl" : "size-16 text-xl",
+              state === "done" && "border-leaf bg-leaf-soft",
+              state === "current" && "border-saffron bg-saffron-soft",
+              state === "upcoming" && "border-border bg-surface text-muted"
+            )}
+          >
+            {state === "current" && !reduce && (
+              <motion.span
+                aria-hidden
+                className="absolute inset-0 rounded-full border-4 border-saffron"
+                animate={{ scale: [1, 1.35], opacity: [0.7, 0] }}
+                transition={{ duration: 1.6, repeat: Infinity }}
+              />
+            )}
+            {state === "done" ? <span aria-hidden>🪷</span> : stop.kind === "story" ? <span aria-hidden>📖</span> : stop.number}
+          </motion.span>
+          <span className="mt-1.5 line-clamp-2 rounded-xl bg-surface/90 px-2 text-center font-display text-sm font-bold leading-tight group-hover:underline">
+            {stop.title}
+          </span>
+          {big && <span className="text-xs font-bold text-muted">100 verses!</span>}
+        </Link>
+      </div>
+    </li>
+  );
+}
+
+function Section({ stops, startIndex, states }: { stops: JourneyStop[]; startIndex: number; states: Map<string, "done" | "current" | "upcoming"> }) {
+  return (
+    <div className="relative">
+      <Trail count={stops.length} />
+      <ol className="relative">
+        {stops.map((s, k) => (
+          <Stop key={s.href} stop={s} i={startIndex + k} state={states.get(s.href) ?? "upcoming"} />
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export function JourneyMap() {
+  const mounted = useHasMounted();
+  const storiesDone = useProgress((s) => s.storiesDone);
+  const chaptersDone = useProgress((s) => s.chaptersDone);
+  const sd = mounted ? storiesDone : [];
+  const cd = mounted ? chaptersDone : [];
+  const next = nextStop(sd, cd);
+
+  const states = new Map(
+    JOURNEY.map((s) => [s.href, isDone(s, sd, cd) ? "done" : s.href === next?.href ? "current" : "upcoming"] as const)
+  );
+  const stories = JOURNEY.filter((s) => s.kind === "story");
+  const chapters = JOURNEY.filter((s) => s.kind === "chapter");
+  const groveDone = sd.length === STORIES.length;
+  const bloomed = sd.length + cd.length;
+
+  return (
+    <div>
+      <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-display text-lg font-bold">
+            🪷 {bloomed} of {JOURNEY.length} lotuses bloomed
+          </p>
+          <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-surface-2 sm:w-72" role="progressbar" aria-valuemin={0} aria-valuemax={JOURNEY.length} aria-valuenow={bloomed} aria-label="Path progress">
+            <motion.div className="h-full rounded-full bg-lotus" initial={false} animate={{ width: `${(bloomed / JOURNEY.length) * 100}%` }} />
+          </div>
+          <p className="mt-2 text-sm text-muted">
+            Stories {sd.length}/{stories.length} · Chapters {cd.length}/{chapters.length}
+          </p>
+        </div>
+        {next ? (
+          <ButtonLink href={next.href}>{bloomed === 0 ? "Start the adventure" : "Continue"}: {next.title} →</ButtonLink>
+        ) : (
+          <p className="font-display text-lg font-bold">You walked the whole path! 🎉</p>
+        )}
+      </section>
+
+      <div className="mx-auto mt-10 mb-6 max-w-md rounded-3xl bg-surface/85 px-4 py-3 text-center backdrop-blur-sm">
+        <h2 className="font-display text-2xl font-extrabold">🌳 The Story Grove</h2>
+        <p className="text-muted">Meet Ashtavakra and King Janaka through their adventures.</p>
+      </div>
+      <Section stops={stories} startIndex={0} states={states} />
+
+      <div className={clsx("card mx-auto my-6 max-w-sm p-4 text-center", groveDone && "border-leaf")}>
+        <p className="text-4xl" aria-hidden>⛩️</p>
+        <p className="font-display text-xl font-extrabold">Gate to Gita Hill</p>
+        <p className="text-sm text-muted">
+          {groveDone ? "The gate is open! Now hear what Ashtavakra taught the king." : "Walk the Story Grove first for the best climb — or peek ahead any time."}
+        </p>
+      </div>
+
+      <div className="mx-auto mt-6 mb-6 max-w-md rounded-3xl bg-surface/85 px-4 py-3 text-center backdrop-blur-sm">
+        <h2 className="font-display text-2xl font-extrabold">⛰️ Gita Hill</h2>
+        <p className="text-muted">The 20 chapters of the Ashtavakra Gita — 298 verses.</p>
+      </div>
+      <Section stops={chapters} startIndex={stories.length} states={states} />
+    </div>
+  );
+}
