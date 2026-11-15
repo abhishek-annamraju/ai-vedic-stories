@@ -24,6 +24,8 @@ function CodeBadge({ code, big }: { code: StoryCode; big?: boolean }) {
 
 function SignUp() {
   const [name, setName] = useState("");
+  // Three ready-made fun names to tap, so children don't use their real name.
+  const [ideas, setIdeas] = useState(() => [funName(), funName(), funName()]);
   const [check, setCheck] = useState<{ name: string; ok: boolean; reason?: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -96,10 +98,34 @@ function SignUp() {
       <p id="name-help" aria-live="polite" className={clsx("min-h-6 font-bold", message ? "text-[#c0392b]" : current?.ok ? "text-leaf" : "text-muted")}>
         {message ?? (current?.ok ? "✓ That name is free!" : name ? "Checking…" : "")}
       </p>
+      <div>
+        <p className="font-display font-bold">Or tap a name Grandpa made up for you:</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {ideas.map((idea) => (
+            <button
+              key={idea}
+              type="button"
+              onClick={() => setName(idea)}
+              aria-pressed={name === idea}
+              className={clsx(
+                "min-h-11 rounded-full border-2 px-4 font-display font-bold",
+                name === idea ? "border-saffron bg-saffron-soft" : "border-border bg-surface-2"
+              )}
+            >
+              {idea}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setIdeas([funName(), funName(), funName()])}
+            aria-label="Show me more names"
+            className="min-h-11 rounded-full border-2 border-border bg-surface-2 px-4 font-display font-bold"
+          >
+            🎲 More
+          </button>
+        </div>
+      </div>
       <div className="flex flex-wrap gap-2">
-        <Button variant="soft" onClick={() => setName(funName())}>
-          🎲 Make one up for me
-        </Button>
         <Button onClick={create} disabled={!canCreate}>
           {busy ? "Making…" : "Make my story bag →"}
         </Button>
@@ -190,7 +216,6 @@ export function MyStoryBag() {
   const { status, name } = useAccount();
   const set = useAccount((s) => s.set);
   const lotuses = useProgress((s) => s.storiesDone.length + s.chaptersDone.length);
-  const [tab, setTab] = useState<"new" | "back">("new");
 
   if (status === "loading") return <div className="card mt-6 h-64" aria-busy="true" />;
 
@@ -226,8 +251,15 @@ export function MyStoryBag() {
       </div>
     );
 
+  return <AccountForms className="card mt-6 p-5 sm:p-7" />;
+}
+
+
+/** "I'm new" / "I've been here", used on the Me page and in Grandpa's welcome pop-up. */
+export function AccountForms({ className, start = "new" }: { className?: string; start?: "new" | "back" }) {
+  const [tab, setTab] = useState<"new" | "back">(start);
   return (
-    <div className="card mt-6 p-5 sm:p-7">
+    <div className={className}>
       <div className="mb-5 grid grid-cols-2 gap-2" role="tablist">
         {(
           [

@@ -8,6 +8,7 @@ import { PageTransition } from "@/components/ui/PageTransition";
 import { AskGrandpa } from "@/components/chat/AskGrandpa";
 import { Footer } from "@/components/ui/Footer";
 import { AccountSync } from "@/components/account/AccountSync";
+import { WelcomeGate } from "@/components/account/WelcomeGate";
 import "./globals.css";
 
 const display = Baloo_2({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700", "800"] });
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <Celebration />
         <AskGrandpa />
+        <WelcomeGate />
       </body>
     </html>
   );
