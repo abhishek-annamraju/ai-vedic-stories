@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { STORIES, getStory } from "@/lib/content/ashtavakra";
-import { StoryReader } from "@/components/stories/StoryReader";
+import { TellStory } from "@/components/deck/TellStory";
 import { neighbours } from "@/lib/journey";
 
 export function generateStaticParams() {
@@ -19,5 +19,5 @@ export default async function StoryPage({ params }: PageProps<"/ashtavakra/stori
   if (!story) notFound();
   const { next } = neighbours(`/ashtavakra/stories/${id}`);
   // Keyed so moving to the next story fully resets the reader.
-  return <StoryReader key={id} story={story} next={next} />;
+  return <TellStory key={id} story={story} next={next ? { href: next.href, title: next.title } : undefined} />;
 }

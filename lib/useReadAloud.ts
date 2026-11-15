@@ -2,15 +2,9 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
-const subscribe = () => () => {};
+export { toSpeech } from "./speech";
 
-/** Plain words for the speech engine: drop the light markdown the content uses. */
-export function toSpeech(blocks: string[]): string {
-  return blocks
-    .map((b) => b.replace(/^[->]\s+/, "").replace(/\*\*|\*/g, ""))
-    .join(". ")
-    .replace(/\.\s*\./g, ".");
-}
+const subscribe = () => () => {};
 
 /**
  * "Grandpa reads aloud" using the browser's own speech engine — nothing is sent anywhere. Off by default;

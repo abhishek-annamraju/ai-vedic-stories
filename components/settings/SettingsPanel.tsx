@@ -69,7 +69,7 @@ export function SettingsPanel() {
         <p className="flex items-center gap-2 font-display text-lg font-bold">
           <Grandpa mood={wasReset ? "planting" : confirm ? "worried" : "long-ago"} size={56} decorative /> 🔄 Start my path again
         </p>
-        <p className="text-sm text-muted">Clears your lotuses and quiz score on this device. Your settings stay.</p>
+        <p className="text-sm text-muted">Clears your lotuses on this device. Your settings stay.</p>
         {!confirm ? (
           <Button variant="soft" className="mt-3" onClick={() => setConfirm(true)}>
             Reset progress

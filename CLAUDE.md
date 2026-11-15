@@ -28,16 +28,13 @@ in `lib/content/<collection>/*.ts`. The UI never hard-codes teaching text. New c
 - Say "leather-workers / cobblers", never the caste term. Present historical attitudes as history, not teaching.
 - Don't invent content. Interactive pages copy their text verbatim from the markdown (a test enforces this).
 
-**Storytelling:** a story is a deck of sliding cards — cover → part title → one card per beat (paragraph) → games →
-think → lessons → lotus. Every beat has a hand-picked Grandpa mood (`BEAT_MOODS` in `lib/content/ashtavakra/stories.ts`;
-the build fails if counts don't match). Use the full width on desktop: Grandpa narrating on the left, scene + story
-map on the right. Chapter overviews use the same card idea (`OverviewDeck`).
+**It's a story app, not a learning app.** No quizzes, glossaries, checklists or lesson steps. Everything Grandpa
+tells — stories and Gita chapters — is a deck of parchment cards (`lib/deck.ts` → `components/deck/StoryDeck.tsx`):
+Grandpa under the tree on the left with a thought bubble of the scene, the card on the right, Read to me · dots · Next
+below. One moment per card. Every story beat has a hand-picked Grandpa mood (`BEAT_MOODS` in
+`lib/content/ashtavakra/stories.ts`; the build fails if counts don't match). Reaching "The End" completes the story.
 
-**Learning loop:** stories = cards → think (thinking lamp) → reveal → "what this teaches".
-Chapters = Where are we? → Learn (big idea + key verse) → See it (interactive picture) → Think → Try it.
-Think before reveal. One task per screen. Interactions must teach something.
-
-**Gamification:** a lotus blooms on the journey path only on real completion. No points, coins, streaks or
+**Progress:** a lotus blooms on the path when a story reaches The End. No points, coins, streaks or
 locks. Small celebration for a story/chapter, bigger only for finishing the Story Grove or the whole Gita.
 
 **Motion:** Framer Motion for UI; CSS/SVG classes (`anim-*` in `app/globals.css`) for the living forest.

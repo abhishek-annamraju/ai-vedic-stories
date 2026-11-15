@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { CHAPTERS, getChapter } from "@/lib/content/ashtavakra";
-import { ChapterView } from "@/components/chapters/ChapterView";
+import { TellChapter } from "@/components/deck/TellStory";
 import { neighbours } from "@/lib/journey";
 
 export function generateStaticParams() {
@@ -18,5 +18,5 @@ export default async function ChapterPage({ params }: PageProps<"/ashtavakra/cha
   const chapter = getChapter(Number(n));
   if (!chapter) notFound();
   const { next } = neighbours(`/ashtavakra/chapters/${chapter.number}`);
-  return <ChapterView key={chapter.number} chapter={chapter} next={next} />;
+  return <TellChapter key={chapter.number} chapter={chapter} next={next ? { href: next.href, title: next.title } : undefined} />;
 }

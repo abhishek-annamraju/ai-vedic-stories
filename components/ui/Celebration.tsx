@@ -12,8 +12,6 @@ function copy(m: Milestone): { title: string; body: string; big: boolean; mood: 
       return { title: "A lotus blooms! 🪷", body: `You finished “${m.title}”. It now glows on your path.`, big: false, mood: "delighted" };
     case "chapter":
       return { title: `Chapter ${m.number} learned! 🪷`, body: `“${m.title}” is now a lotus on your path.`, big: false, mood: "proud" };
-    case "quiz":
-      return { title: "Quiz complete! 🌟", body: `You answered ${m.score} of ${m.total} correctly.`, big: false, mood: "cheer" };
     case "grove-complete":
       return {
         title: "You walked the whole Story Grove!",

@@ -8,7 +8,7 @@ import type { GrandpaMood } from "@/lib/grandpa";
 
 const HOW: { mood: GrandpaMood; title: string; text: string }[] = [
   { mood: "big-book", title: "Listen to a story", text: "Grandpa reads it page by page, with pictures." },
-  { mood: "pondering-idea", title: "Light the thinking lamp", text: "Think first — then see what Grandpa says." },
+  { mood: "pondering-idea", title: "Watch Grandpa’s face", text: "He gasps, giggles and cheers with every moment." },
   { mood: "heart-hands", title: "Bloom a lotus", text: "Every story you finish blooms on your path." },
 ];
 

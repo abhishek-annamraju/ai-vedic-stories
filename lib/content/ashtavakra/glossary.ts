@@ -29,17 +29,3 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: "Yajna", iast: "Yajña", meaning: "A sacred fire ceremony — an offering." },
   { term: "Rajarshi", iast: "Rāja-ṛṣi", meaning: "A king who is also a sage — like King Janaka." },
 ];
-
-/** Strips diacritics and case so "atman" finds "Ātman". */
-export function normalize(s: string) {
-  return s
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase();
-}
-
-export function searchGlossary(query: string, terms: GlossaryTerm[] = GLOSSARY) {
-  const q = normalize(query.trim());
-  if (!q) return terms;
-  return terms.filter((t) => normalize(`${t.term} ${t.iast} ${t.meaning}`).includes(q));
-}

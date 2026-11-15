@@ -22,20 +22,11 @@ export default function AshtavakraPath() {
         <JourneyMap />
       </div>
 
-      <nav aria-label="More to explore" className="mt-10 grid gap-3 sm:grid-cols-3">
-        <Link href="/ashtavakra/words" className="card flex flex-col items-center p-4 text-center font-display text-lg font-bold hover:-translate-y-0.5">
-          <Grandpa mood="scroll" size={72} decorative />
-          Wise words
+      <p className="mt-10 text-center">
+        <Link href="/about" className="inline-flex items-center gap-2 rounded-full bg-surface/85 px-4 py-2 font-bold underline backdrop-blur-sm">
+          <Grandpa mood="reading-calm" size={40} decorative /> For grown-ups: where these stories come from
         </Link>
-        <Link href="/ashtavakra/quiz" className="card flex flex-col items-center p-4 text-center font-display text-lg font-bold hover:-translate-y-0.5">
-          <Grandpa mood="eureka" size={72} decorative />
-          Take the quiz
-        </Link>
-        <Link href="/about" className="card flex flex-col items-center p-4 text-center font-display text-lg font-bold hover:-translate-y-0.5">
-          <Grandpa mood="reading-calm" size={72} decorative />
-          For grown-ups
-        </Link>
-      </nav>
+      </p>
     </div>
   );
 }

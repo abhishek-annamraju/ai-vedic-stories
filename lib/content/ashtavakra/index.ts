@@ -2,8 +2,7 @@ import type { Source } from "../types";
 
 export { STORIES, getStory, SOURCE_KIND_LABEL } from "./stories";
 export { CHAPTERS, getChapter, TOTAL_VERSES, VERSE_COUNTS, RICHARDS_TODO, RICHARDS_URL } from "./chapters";
-export { GLOSSARY, searchGlossary } from "./glossary";
-export { QUIZ } from "./quiz";
+export { GLOSSARY } from "./glossary";
 
 export const FREE_TEXTS: Source[] = [
   {

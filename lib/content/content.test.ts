@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CHAPTERS, GLOSSARY, QUIZ, STORIES, TOTAL_VERSES, searchGlossary } from "./ashtavakra";
+import { CHAPTERS, GLOSSARY, STORIES, TOTAL_VERSES } from "./ashtavakra";
 import { RICHARDS } from "./ashtavakra/chapters";
 import { JOURNEY, nextStop, neighbours } from "../journey";
 
@@ -103,20 +103,9 @@ describe("stories", () => {
   });
 });
 
-describe("quiz & glossary", () => {
-  it("every quiz answer index points at a real option, and every story link exists", () => {
-    for (const q of QUIZ) {
-      expect(q.answer).toBeGreaterThanOrEqual(0);
-      expect(q.answer).toBeLessThan(q.options.length);
-      if (q.link) expect(JOURNEY.some((s) => s.href === q.link!.href), q.link.href).toBe(true);
-    }
-  });
-
-  it("glossary search ignores diacritics and case", () => {
-    expect(searchGlossary("atman").map((t) => t.term)).toContain("Atman");
-    expect(searchGlossary("SAMSARA").map((t) => t.iast)).toContain("Saṃsāra");
-    expect(searchGlossary("rajju").length).toBe(1);
-    expect(searchGlossary("").length).toBe(GLOSSARY.length);
+describe("glossary", () => {
+  it("has the words Grandpa uses to explain the stories", () => {
+    expect(GLOSSARY.map((g) => g.term)).toEqual(expect.arrayContaining(["Atman", "Samsara", "Jivanmukta"]));
   });
 });
 

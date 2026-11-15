@@ -9,33 +9,24 @@ who he really is.
 
 ## What's in it
 
-- **Story cards** — every story is told as a deck of cute sliding cards: a cover, a title card per part, then one
-  card per moment with Grandpa's face for that exact moment (worried, gasping, counting 1-2-3, a happy tear…).
-  Swipe, use ← →, or tap Next. On wide screens Grandpa narrates from the left while the scene, who's in it and a
-  story map sit on the right. Optional “Read it to me” uses the browser's own speech engine.
-- **Grandpa** — the storyteller. His 137 stickers (`public/grandpa/`, named moods in `lib/grandpa.ts`) appear
-  wherever the feeling fits: on every story page, reacting inside every chapter picture, in quiz feedback,
-  celebrations, settings, the chat and the time-of-day greeting on the home page. A test makes sure every
-  sticker is used somewhere. Kids can browse them all in **Grandpa’s sticker book** (`/grandpa`).
-- **Ask Grandpa** — a chat that answers ONLY questions about the stories, their characters and teachings (see
-  "Ask Grandpa safety" below).
+A story app — no quizzes, no lessons to tick off. Just Grandpa telling stories.
 
-- **Home** — the forest gurukul and the scroll shelf.
-- **My Path** (`/ashtavakra`) — a winding journey map: the *Story Grove* (13 stories) → the *Gate to Gita Hill* →
-  the 20 chapters (298 verses). A lotus blooms on each stop you finish; the little rishi sits where you're up to.
-- **Stories** — the full retellings, as illustrated pages with source badges. Three pages are interactive:
-  guess Janaka's riddles one at a time, climb the 1→12 counting debate tap by tap, and put out the sun, moon, fire
-  and speech to find "the Self itself is his light". Each story ends with the *thinking lamp* (think before
-  reveal), then "What this teaches" and the version notes.
-- **Chapters** — Where are we? (in one line + where we are in the story) → Learn (overview + every key verse as
-  our plain-English paraphrase, Richards' wording where we have it, Sanskrit IAST on tap) → See it (an interactive
-  picture of the chapter's analogy: cinema screen, gold, sky & smoke, sugar in milk, space in a room, deep sea,
-  monkey & jar, endless to-do list, rented flat, weather, muddy water, child at play, waking from a dream, trying
-  to sleep, clear lake, thorns, after the play) → Think → Try it (the daily practice).
-  Chapters 4 & 6 show an "Editions differ" label.
-- **Wise words** (diacritic-insensitive search), **Quiz**, **Settings** (night forest, calm mode, text size,
-  reset), **For grown-ups** (sources, translation policy, scholarly uncertainties).
-- Progress is stored in the browser (`localStorage`) — no accounts, no backend.
+- **Story cards** — Grandpa sits under the tree with two children listening, a thought bubble above him showing the
+  scene he's imagining. Beside him, the story is told on parchment cards — one moment per card, with a storybook title,
+  a curly divider and a big first letter — and his face changes with every moment (worried, gasping, counting 1-2-3,
+  a happy tear…). Swipe, use ← →, tap the side arrows or Next. Dots show the parts of the story. “Read to me” uses the
+  browser's own speech engine. Reaching *The End* blooms a lotus on the path.
+- **13 stories** — the full retellings. Three cards are little games: Janaka's riddles, the 1→12 counting debate,
+  and putting out the lights to find "the Self itself is his light". Each story ends with one question from Grandpa
+  and the story's moral.
+- **20 Gita chapters** — told the same way: where we are, the big idea, key verses in plain words (Richards' wording
+  where we have it, Sanskrit IAST), a picture to play with (cinema screen, gold, sugar in milk, monkey & jar…), one
+  question and one small thing to try.
+- **Grandpa** — the storyteller, with 137 stickers (`public/grandpa/`, named moods in `lib/grandpa.ts`). A test makes
+  sure every sticker is used somewhere. Kids can browse them all in **Grandpa’s sticker book** (`/grandpa`).
+- **Ask Grandpa** — a chat that answers ONLY questions about the stories and their characters (see below).
+- **My Path** (`/ashtavakra`), **Settings** (night forest, calm mode, text size, reset), **For grown-ups** (sources,
+  translation policy, scholarly uncertainties). Progress lives in the browser (`localStorage`).
 
 ## Content
 

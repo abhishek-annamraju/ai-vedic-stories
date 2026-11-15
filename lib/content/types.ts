@@ -29,6 +29,7 @@ export type CharacterId =
   | "scholar"
   | "beggar"
   | "bhishma"
+  | "listener-girl"
   | "student";
 
 /** Backdrops the illustrated scenes know how to draw. See `components/scene/SceneArt.tsx`. */
@@ -197,17 +198,6 @@ export interface GlossaryTerm {
   term: string;
   iast: string;
   meaning: string;
-}
-
-export interface QuizQuestion {
-  id: string;
-  question: string;
-  options: string[];
-  answer: number;
-  /** Shown after answering — why the right answer is right. */
-  why: string;
-  /** What the question is about, so feedback can point back to a story or chapter. */
-  link?: { label: string; href: string };
 }
 
 export interface Collection {

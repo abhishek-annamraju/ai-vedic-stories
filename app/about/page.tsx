@@ -40,12 +40,13 @@ export default function AboutPage() {
       </GrandpaSays>
 
       <section className="card p-5">
-        <H2 mood="teaching">How this app teaches</H2>
+        <H2 mood="teaching">How the stories are told</H2>
         <p className="mt-2">
-          Each story is told in short illustrated pages, then the child pauses to think (the “thinking lamp”) before seeing a
-          guru’s answer. Each chapter of the Gita moves through five steps: where we are in the conversation → the big idea and a
-          key verse → an interactive picture → a thinking question → a tiny practice to try. A lotus blooms on the path only when
-          a story or chapter is actually finished. Nothing is locked, and there are no points or streaks.
+          Grandpa tells each story as a deck of storybook cards, one moment per card, with his face changing to match the moment
+          and a thought bubble showing the scene he is imagining. Each story ends with one gentle question and the story’s moral.
+          The 20 chapters of the Ashtavakra Gita are told the same way: where we are, the big idea, the key verses in plain words,
+          a picture to play with, one question and one small thing to try. Reaching “The End” blooms a lotus on the path.
+          Nothing is locked, and there are no points, quizzes or streaks.
         </p>
       </section>
 

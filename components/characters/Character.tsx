@@ -246,6 +246,16 @@ export const LOOKS: Record<CharacterId, Look> = {
     beard: "long",
     accessory: "bow",
   },
+  "listener-girl": {
+    name: "A little girl listening",
+    age: "child",
+    skin: "#efbd90",
+    outfit: "#ef7aa1",
+    sash: "#ffd36e",
+    hair: "bun",
+    hairColor: "#3b2416",
+    bindi: true,
+  },
   student: {
     name: "A student",
     age: "child",

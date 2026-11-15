@@ -7,8 +7,7 @@ export type Milestone =
   | { kind: "story"; id: string; title: string }
   | { kind: "chapter"; number: number; title: string }
   | { kind: "grove-complete" }
-  | { kind: "gita-complete" }
-  | { kind: "quiz"; score: number; total: number };
+  | { kind: "gita-complete" };
 
 interface Settings {
   night: boolean;
@@ -19,19 +18,17 @@ interface Settings {
 interface ProgressState {
   storiesDone: string[];
   chaptersDone: number[];
-  quizBest: number | null;
   settings: Settings;
   /** The latest celebration to show; cleared once shown. Not persisted. */
   celebration: Milestone | null;
   completeStory: (id: string, title: string, totalStories: number) => void;
   completeChapter: (n: number, title: string, totalChapters: number) => void;
-  recordQuiz: (score: number, total: number) => void;
   setSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
   clearCelebration: () => void;
   reset: () => void;
 }
 
-type PersistedProgress = Pick<ProgressState, "storiesDone" | "chaptersDone" | "quizBest" | "settings">;
+type PersistedProgress = Pick<ProgressState, "storiesDone" | "chaptersDone" | "settings">;
 
 const DEFAULT_SETTINGS: Settings = { night: false, calm: false, textSize: "md" };
 
@@ -40,7 +37,6 @@ export const useProgress = create<ProgressState>()(
     (set, get) => ({
       storiesDone: [],
       chaptersDone: [],
-      quizBest: null,
       settings: DEFAULT_SETTINGS,
       celebration: null,
       completeStory: (id, title, totalStories) => {
@@ -61,13 +57,9 @@ export const useProgress = create<ProgressState>()(
           celebration: next.length === totalChapters ? { kind: "gita-complete" } : { kind: "chapter", number: n, title },
         });
       },
-      recordQuiz: (score, total) => {
-        const best = get().quizBest;
-        set({ quizBest: best === null ? score : Math.max(best, score), celebration: { kind: "quiz", score, total } });
-      },
       setSetting: (key, value) => set({ settings: { ...get().settings, [key]: value } }),
       clearCelebration: () => set({ celebration: null }),
-      reset: () => set({ storiesDone: [], chaptersDone: [], quizBest: null, celebration: null }),
+      reset: () => set({ storiesDone: [], chaptersDone: [], celebration: null }),
     }),
     {
       name: "vedic-stories-progress",
@@ -77,10 +69,9 @@ export const useProgress = create<ProgressState>()(
         const state = persisted as PersistedProgress;
         return version < 2 ? { ...state, storiesDone: [] } : state;
       },
-      partialize: ({ storiesDone, chaptersDone, quizBest, settings }) => ({
+      partialize: ({ storiesDone, chaptersDone, settings }) => ({
         storiesDone,
         chaptersDone,
-        quizBest,
         settings,
       }),
     }

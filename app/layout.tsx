@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Nunito } from "next/font/google";
+import { Baloo_2, Fraunces, Lora, Nunito } from "next/font/google";
 import { NavBar } from "@/components/ui/NavBar";
 import { ForestBackdrop } from "@/components/scene/ForestBackdrop";
 import { SettingsSync, SETTINGS_INIT } from "@/components/ui/SettingsSync";
@@ -11,6 +11,9 @@ import "./globals.css";
 
 const display = Baloo_2({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700", "800"] });
 const body = Nunito({ variable: "--font-body", subsets: ["latin", "latin-ext"] });
+// Storybook serifs for the parchment story cards.
+const storyTitle = Fraunces({ variable: "--font-story-title", subsets: ["latin"], weight: ["600", "700"] });
+const storyText = Lora({ variable: "--font-story", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: "Grandpa’s Story Bag — Vedic stories for little learners",
@@ -24,7 +27,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${storyTitle.variable} ${storyText.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SETTINGS_INIT }} />
       </head>
