@@ -1,7 +1,7 @@
 # Grandpa’s Story Bag 🎒
 
 Grandpa opens his old cloth bag and pulls out a story. Cute, animated, kid-friendly retellings of Vedic stories
-and teachings, told by a grandpa with 97 faces, in a living forest with rishis, students, swaying trees, birds,
+and teachings, told by a grandpa with over a hundred faces, in a living forest with swaying trees, birds,
 butterflies and (at night) fireflies.
 
 **First scroll: the Ashtavakra Gita.** A boy with eight bends out-thinks a royal court, then teaches King Janaka
@@ -11,18 +11,18 @@ who he really is.
 
 A story app — no quizzes, no lessons to tick off. Just Grandpa telling stories.
 
-- **Story cards** — Grandpa sits under the tree with two children listening, a thought bubble above him showing the
-  scene he's imagining. Beside him, the story is told on parchment cards — one moment per card, with a storybook title,
-  a curly divider and a big first letter — and his face changes with every moment (worried, gasping, counting 1-2-3,
-  a happy tear…). Swipe, use ← →, tap the side arrows or Next. Dots show the parts of the story. “Read to me” uses the
-  browser's own speech engine. Reaching *The End* blooms a lotus on the path.
-- **13 stories** — the full retellings. Three cards are little games: Janaka's riddles, the 1→12 counting debate,
+- **Story cards** — each story fills exactly one screen, with no scrolling: Grandpa, big and high-resolution, on the left
+  (peeking over the card on phones), his face changing with every moment; the story on a parchment card with a
+  storybook title, a curly divider and a big first letter. Long cards shrink their text to fit. Swipe, use ← →, tap the
+  side arrows or Next. Dots show the parts of the story. “Read to me” uses the browser's own speech engine.
+  Reaching *The End* blooms a lotus on the path.
+- **18 stories** — the full retellings (13 from the Mahabharata, Purana and Upanishad, plus 5 more teaching tales about Janaka). Three cards are little games: Janaka's riddles, the 1→12 counting debate,
   and putting out the lights to find "the Self itself is his light". Each story ends with one question from Grandpa
   and the story's moral.
 - **20 Gita chapters** — told the same way: where we are, the big idea, key verses in plain words (Richards' wording
   where we have it, Sanskrit IAST), a picture to play with (cinema screen, gold, sugar in milk, monkey & jar…), one
   question and one small thing to try.
-- **Grandpa** — the storyteller, with 137 stickers (`public/grandpa/`, named moods in `lib/grandpa.ts`). A test makes
+- **Grandpa** — the storyteller, with 137 moods drawn from 118 high-resolution stickers (`public/grandpa/`, `lib/grandpa.ts`). A test makes
   sure every sticker is used somewhere. Kids can browse them all in **Grandpa’s sticker book** (`/grandpa`).
 - **Ask Grandpa** — a chat that answers ONLY questions about the stories and their characters (see below).
 - **My Path** (`/ashtavakra`), **Settings** (night forest, calm mode, text size, reset), **For grown-ups** (sources,

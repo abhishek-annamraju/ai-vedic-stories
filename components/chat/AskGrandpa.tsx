@@ -8,6 +8,7 @@ import { Grandpa } from "@/components/grandpa/Grandpa";
 import { FIXED_REPLIES, type GrandpaReply } from "@/lib/grandpa-replies";
 import { detectPersonalInfo, MAX_QUESTION_LENGTH } from "@/lib/safety";
 import { useChat } from "@/lib/chat-store";
+import { isStoryScreen } from "@/lib/routes";
 import { getChapter, getStory } from "@/lib/content/ashtavakra";
 
 type Msg = { from: "child"; text: string } | ({ from: "grandpa" } & GrandpaReply);
@@ -47,6 +48,7 @@ function useContextLabel(): { label?: string; title?: string } {
 }
 
 export function AskGrandpa() {
+  const pathname = usePathname();
   const { open, setOpen } = useChat();
   const [messages, setMessages] = useState<Msg[]>([{ from: "grandpa", ...WELCOME }]);
   const [draft, setDraft] = useState("");
@@ -131,7 +133,8 @@ export function AskGrandpa() {
         aria-controls="ask-grandpa"
         className={clsx(
           "fixed bottom-20 right-3 z-40 flex items-center gap-1 rounded-full border-2 border-border bg-surface p-1 font-display font-extrabold shadow-lg transition hover:-translate-y-0.5 sm:bottom-6 sm:right-6 sm:pr-4",
-          open && "hidden sm:flex"
+          (open || isStoryScreen(pathname)) && "hidden",
+          open && !isStoryScreen(pathname) && "sm:flex"
         )}
       >
         <Grandpa mood="greeting" size={52} decorative priority />

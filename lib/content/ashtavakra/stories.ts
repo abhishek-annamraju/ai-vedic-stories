@@ -1,188 +1,82 @@
-import type { CharacterId, SceneId, Source, Story, StoryPage } from "../types";
+import type { Source, Story, StoryPage } from "../types";
 import RAW from "./generated/stories.json";
 import type { GrandpaMood } from "../../grandpa";
 import { beatKind, splitBeats } from "../beats";
 
 /**
- * Ashtavakra stories. The words come from content/ashtavakra/0{1,2}-stories-*.md (via
- * `npm run content`); this file only adds the staging — which scene and characters each page shows —
+ * Ashtavakra stories. The words come from content/ashtavakra/*-stories-*.md (via
+ * `npm run content`); this file adds where each story comes from, Grandpa's face for every page and beat,
  * and turns three pages into small interactions (the riddles, the counting ladder, the lights).
  * Interactive pages copy their text from the markdown word for word.
  */
 
 type RawStory = (typeof RAW)[number];
-type Stage = [scene: SceneId, cast: CharacterId[], speaker?: CharacterId];
 
 const GANGULI_132 = { label: "Mahabharata, Vana Parva 132 (Ganguli, public domain)", url: "https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc7411.html" };
 const GANGULI_133 = { label: "Mahabharata, Vana Parva 133 (Ganguli, public domain)", url: "https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc7412.html" };
 const GANGULI_134 = { label: "Mahabharata, Vana Parva 134 (Ganguli, public domain)", url: "https://www.swaveda.com/texts/mahabharata/3134/" };
 
-const STAGING: Record<string, { hero: CharacterId; pages: Stage[]; sources: Source[] }> = {
-  "s01-voice-from-the-womb": {
-    hero: "sujata",
-    pages: [
-      ["ashram", ["uddalaka", "kahoda", "student"]],
-      ["night", ["kahoda", "sujata", "student"], "sujata"],
-      ["ashram", ["kahoda", "sujata"], "kahoda"],
-      ["court", ["kahoda", "vandin"]],
-    ],
-    sources: [GANGULI_132],
-  },
-  "s02-not-your-fathers-lap": {
-    hero: "svetaketu",
-    pages: [
-      ["ashram", ["svetaketu", "ashtavakra"]],
-      ["ashram", ["uddalaka", "ashtavakra", "svetaketu"], "svetaketu"],
-      ["ashram", ["sujata", "ashtavakra"], "ashtavakra"],
-      ["night", ["ashtavakra", "svetaketu"], "ashtavakra"],
-    ],
-    sources: [GANGULI_132],
-  },
-  "s03-boy-at-the-gate": {
-    hero: "gatekeeper",
-    pages: [
-      ["road", ["ashtavakra", "svetaketu", "janaka"], "ashtavakra"],
-      ["gate", ["gatekeeper", "ashtavakra"], "gatekeeper"],
-      ["court", ["janaka", "ashtavakra"], "janaka"],
-      ["court", ["janaka", "ashtavakra"], "janaka"],
-    ],
-    sources: [GANGULI_133],
-  },
-  "s04-the-great-debate": {
-    hero: "vandin",
-    pages: [
-      ["court", ["vandin", "ashtavakra", "janaka"], "ashtavakra"],
-      ["court", ["vandin", "ashtavakra"]],
-      ["court", ["vandin", "ashtavakra"]],
-      ["court", ["scholar", "ashtavakra", "vandin"], "ashtavakra"],
-    ],
-    sources: [GANGULI_134],
-  },
-  "s05-son-of-the-sea": {
-    hero: "kahoda",
-    pages: [
-      ["court", ["scholar", "ashtavakra", "janaka"], "ashtavakra"],
-      ["sea", ["vandin"], "vandin"],
-      ["sea", ["kahoda", "ashtavakra"], "kahoda"],
-      ["river", ["ashtavakra-straight", "kahoda"], "kahoda"],
-    ],
-    sources: [GANGULI_134],
-  },
-  "s06-dancers-who-laughed": {
-    hero: "apsara",
-    pages: [
-      ["night", ["arjuna", "vyasa"], "arjuna"],
-      ["river", ["apsara", "ashtavakra"], "ashtavakra"],
-      ["river", ["apsara", "ashtavakra"], "ashtavakra"],
-      ["night", ["vyasa", "arjuna"], "vyasa"],
-    ],
-    sources: [
+/** Where each story comes from (shown to grown-ups). */
+const SOURCES: Record<string, Source[]> = {
+  "s01-voice-from-the-womb": [GANGULI_132],
+  "s02-not-your-fathers-lap": [GANGULI_132],
+  "s03-boy-at-the-gate": [GANGULI_133],
+  "s04-the-great-debate": [GANGULI_134],
+  "s05-son-of-the-sea": [GANGULI_134],
+  "s06-dancers-who-laughed": [
       {
         label: "Vishnu Purana, Book 5, Chapter 38 (Wilson 1840, public domain)",
         url: "https://www.wisdomlib.org/hinduism/book/vishnu-purana-wilson/d/doc116060.html",
       },
     ],
-  },
-  "s07-test-in-the-north": {
-    hero: "disa",
-    pages: [
-      ["ashram", ["ashtavakra-straight", "vadanya"], "vadanya"],
-      ["north", ["ashtavakra-straight"]],
-      ["north", ["old-woman", "ashtavakra-straight"], "ashtavakra-straight"],
-      ["north", ["disa", "ashtavakra-straight"], "disa"],
-    ],
-    sources: [
+  "s07-test-in-the-north": [
       {
         label: "Mahabharata, Anushasana Parva 19–21 (Ganguli, public domain)",
         url: "https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc826344.html",
       },
     ],
-  },
-  "s08-court-that-laughed": {
-    hero: "scholar",
-    pages: [
-      ["court", ["scholar", "ashtavakra", "student"]],
-      ["court", ["janaka", "ashtavakra"], "janaka"],
-      ["court", ["ashtavakra", "scholar"], "ashtavakra"],
-      ["court", ["janaka", "ashtavakra"], "janaka"],
-    ],
-    sources: [
+  "s08-court-that-laughed": [
       { label: "Osho, Ashtavakra: Mahageeta (Hindi talks, Pune, 1976)" },
       {
         label: "Swami Chinmayananda, Ashtavakra Gita (gentler version)",
         url: "https://www.estudantedavedanta.net/ASHTAVAKRA_GITA_Chinmayananda.pdf",
       },
     ],
-  },
-  "s09-the-kings-dream": {
-    hero: "janaka",
-    pages: [
-      ["night", ["beggar"]],
-      ["court", ["janaka"]],
-      ["court", ["janaka", "scholar"], "janaka"],
-      ["court", ["ashtavakra", "janaka"], "ashtavakra"],
-    ],
-    sources: [
+  "s09-the-kings-dream": [
       {
         label: "Popular retellings, e.g. Sathya Sai, The Eternal Companion (Vol. 4, Issue 4)",
         url: "https://www.sathyasai.org/eternal-companion/volume4/issue4",
       },
     ],
-  },
-  "s10-one-foot-in-the-stirrup": {
-    hero: "ashtavakra",
-    pages: [
-      ["court", ["janaka", "scholar"], "janaka"],
-      ["road", ["ashtavakra", "janaka"], "ashtavakra"],
-      ["road", ["ashtavakra", "janaka"], "ashtavakra"],
-      ["night", ["janaka", "ashtavakra"]],
-    ],
-    sources: [
+  "s10-one-foot-in-the-stirrup": [
       { label: "Ramana Maharshi, Spiritual Stories (Sri Ramanasramam); Suri Nagamma, letter of 24 April 1948" },
       {
         label: "Sadhguru, “The Story of Ashtavakra and Janaka”",
         url: "https://isha.sadhguru.org/en/wisdom/audio/the-story-of-ashtavakra-and-janaka",
       },
     ],
-  },
-  "s11-what-is-your-light": {
-    hero: "yajnavalkya",
-    pages: [
-      ["ashram", ["janaka", "yajnavalkya"]],
-      ["night", ["janaka", "yajnavalkya"], "yajnavalkya"],
-    ],
-    sources: [
+  "s11-what-is-your-light": [
       {
         label: "Brihadaranyaka Upanishad 4.3.1–4.3.7",
         url: "https://www.wisdomlib.org/hinduism/book/the-brihadaranyaka-upanishad/d/doc120049.html",
       },
     ],
-  },
-  "s12-mithila-burning": {
-    hero: "janaka",
-    pages: [
-      ["fire", ["janaka"], "janaka"],
-      ["court", ["janaka"]],
-      ["court", ["bhishma"], "bhishma"],
-    ],
-    sources: [
+  "s12-mithila-burning": [
       { label: "Mahabharata, Shanti Parva 12.17 and 12.218 (Ganguli numbering)" },
       {
         label: "“Politics without Fear: King Janaka and Sovereignty in the Mahabharata”, Religions 13 (2022)",
         url: "https://doi.org/10.3390/rel13100898",
       },
     ],
-  },
-  "s13-sulabha": {
-    hero: "sulabha",
-    pages: [
-      ["road", ["sulabha"]],
-      ["court", ["sulabha", "janaka"], "janaka"],
-      ["court", ["sulabha", "janaka"], "sulabha"],
-      ["court", ["janaka", "sulabha"]],
-    ],
-    sources: [{ label: "Mahabharata, Shanti Parva 320–321 (Ganguli)", url: "https://sacred-texts.com/hin/m12/m12c020.htm" }],
-  },
+  "s13-sulabha": [{ label: "Mahabharata, Shanti Parva 320–321 (Ganguli)", url: "https://sacred-texts.com/hin/m12/m12c020.htm" }],
+  "s14-watching-the-thoughts": [{ label: "A modern teaching tale, putting Ashtavakra Gita 1.4, 1.15, 12.7, 18.33 and 18.41 into story form" }],
+  "s15-shuka-and-the-bowl": [
+    { label: "Shuka's visit to King Janaka: Mahabharata, Shanti Parva, and the Yoga Vasishtha" },
+    { label: "The bowl filled to the brim: a later, popular storytelling detail" },
+  ],
+  "s16-jealous-disciples": [{ label: "A popular expansion of Janaka's saying “If Mithila burns, nothing of mine burns” (Mahabharata, Shanti Parva)" }],
+  "s17-janaka-and-hell": [{ label: "Puranic literature, often cited from the Padma Purana (details vary between retellings)" }],
+  "s18-fire-and-sandal": [{ label: "A popular saying about Janaka from oral and modern retellings; no classical source confirmed" }],
 };
 
 /** Grandpa's feeling on each page, in markdown page order (so a page replaced by an interaction keeps its mood). */
@@ -200,6 +94,11 @@ const GRANDPA_MOODS: Record<string, GrandpaMood[]> = {
   "s11-what-is-your-light": ["long-ago", "lantern", "awe-light"],
   "s12-mithila-burning": ["shocked", "big-love", "scroll"],
   "s13-sulabha": ["wondering", "grumpy", "heart-hands", "shh"],
+  "s14-watching-the-thoughts": ["overwhelmed", "worried", "serene", "meditating-glow"],
+  "s15-shuka-and-the-bowl": ["lotus", "arms-crossed", "magnifier", "king"],
+  "s16-jealous-disciples": ["grumpy", "shocked", "serene", "explain"],
+  "s17-janaka-and-hell": ["quiet-tear", "please", "big-love", "rainbow"],
+  "s18-fire-and-sandal": ["scales", "phew"],
 };
 
 /**
@@ -279,6 +178,34 @@ const BEAT_MOODS: Record<string, GrandpaMood[][]> = {
     ["listening", "scales", "hug-world"],
     ["oh", "shh"],
   ],
+  "s14-watching-the-thoughts": [
+    ["meditating", "shh", "oops", "overwhelmed", "yawn"],
+    ["please", "worried", "warm-laugh", "gears"],
+    ["hiker", "laugh", "bright-idea", "teaching"],
+    ["meditating", "daydream", "wink-point", "chuckle", "meditating-glow", "happy-tear", "approve"],
+  ],
+  "s15-shuka-and-the-bowl": [
+    ["lotus", "attention", "king", "puzzled", "hiker"],
+    ["arms-crossed", "jazz-hands", "binoculars"],
+    ["skeptical", "oh", "magnifier", "trophy", "wink-point", "chuckle"],
+    ["content-glow", "king", "teaching", "namaste"],
+  ],
+  "s16-jealous-disciples": [
+    ["teaching", "king", "grumpy"],
+    ["shh", "shocked", "oops", "meditating"],
+    ["gasp", "worried", "serene"],
+    ["phew", "explain"],
+  ],
+  "s17-janaka-and-hell": [
+    ["quiet-tear", "worried"],
+    ["surprised", "wondering", "heart-hands", "please"],
+    ["attention", "arms-crossed", "big-love"],
+    ["rainbow"],
+  ],
+  "s18-fire-and-sandal": [
+    ["attention", "scales", "explain"],
+    ["phew", "serene"],
+  ],
 };
 
 /** Pages rebuilt as interactions. Text is copied verbatim from the markdown page it replaces. */
@@ -287,9 +214,6 @@ const INTERACTIVE: Record<string, Record<number, StoryPage | null>> = {
     2: {
       kind: "riddle",
       title: "Janaka’s riddles",
-      scene: "court",
-      cast: ["janaka", "ashtavakra"],
-      speaker: "janaka",
       intro: [
         "King Janaka wanted to test this unusual boy himself. He asked him riddles, the kind that hide a deep truth behind simple words.",
       ],
@@ -328,8 +252,6 @@ const INTERACTIVE: Record<string, Record<number, StoryPage | null>> = {
     2: {
       kind: "ladder",
       title: "The numbers climb",
-      scene: "court",
-      cast: ["vandin", "ashtavakra"],
       intro: ["Here is how it went, simplified. Tap each step to climb the numbers with them!"],
       steps: [
         { n: 1, who: "vandin", said: "There is one fire, though it burns in many forms. One sun lights the whole world. One Indra rules the gods. One Yama rules the dead." },
@@ -352,9 +274,6 @@ const INTERACTIVE: Record<string, Record<number, StoryPage | null>> = {
     1: {
       kind: "lights",
       title: "The question",
-      scene: "night",
-      cast: ["janaka", "yajnavalkya"],
-      speaker: "yajnavalkya",
       intro: ["One day Janaka asked Yajnavalkya a simple-sounding question. Tap each light to hear the next question and answer."],
       lights: [
         {
@@ -385,8 +304,8 @@ const INTERACTIVE: Record<string, Record<number, StoryPage | null>> = {
 };
 
 function build(raw: RawStory): Story {
-  const stage = STAGING[raw.id];
-  if (!stage) throw new Error(`No staging for story ${raw.id}`);
+  const sources = SOURCES[raw.id];
+  if (!sources) throw new Error(`No sources for story ${raw.id}`);
   const overrides = INTERACTIVE[raw.id] ?? {};
   const pages: StoryPage[] = [];
   const moods = GRANDPA_MOODS[raw.id];
@@ -397,13 +316,12 @@ function build(raw: RawStory): Story {
       if (o) pages.push({ ...o, grandpa: moods[i] });
       return;
     }
-    const [scene, cast, speaker] = stage.pages[i] ?? stage.pages[stage.pages.length - 1];
     const chunks = splitBeats(p.body);
     const beatMoods = BEAT_MOODS[raw.id]?.[i] ?? [];
     if (beatMoods.length !== chunks.length)
       throw new Error(`${raw.id} page ${i + 1}: ${chunks.length} beats but ${beatMoods.length} moods`);
     const beats = chunks.map((blocks, b) => ({ blocks, mood: beatMoods[b], kind: beatKind(blocks) }));
-    pages.push({ kind: "text", title: p.title, body: p.body, beats, scene, cast, speaker, grandpa: moods[i] });
+    pages.push({ kind: "text", title: p.title, body: p.body, beats, grandpa: moods[i] });
   });
   return {
     id: raw.id,
@@ -412,12 +330,11 @@ function build(raw: RawStory): Story {
     sourceKind: raw.sourceKind as Story["sourceKind"],
     sourceBadge: raw.sourceBadge,
     readingTime: raw.readingTime,
-    hero: stage.hero,
     pages,
     reflection: raw.reflection,
     teaches: raw.teaches,
     versionNotes: raw.versionNotes,
-    sources: stage.sources,
+    sources,
   };
 }
 

@@ -3,9 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
-import type { CharacterId, VisualSpec } from "@/lib/content/types";
+import type { VisualSpec } from "@/lib/content/types";
 import { Button } from "@/components/ui/Button";
-import { Character } from "@/components/characters/Character";
 import { Grandpa } from "@/components/grandpa/Grandpa";
 import type { GrandpaMood } from "@/lib/grandpa";
 
@@ -387,7 +386,7 @@ function Weather() {
   const s = SKIES[sky];
   return (
     <Frame
-      grandpa={complain ? "sad-tear" : sky === 0 ? "laugh" : "umbrella"}
+      grandpa={complain ? "sad-tear" : sky === 0 ? "wink-point" : "approve"}
       notice={complain ? "“Why me? It shouldn’t rain!” — the rain didn’t stop. Only the misery got added." : sky === 0 ? "Change the weather. Then try complaining about it." : "The weather happens. You can carry an umbrella — and stay at peace."}
       controls={
         <>
@@ -405,8 +404,7 @@ function Weather() {
       <div className="relative flex h-52 items-end justify-center gap-6 p-4 transition-colors" style={{ background: s.bg }}>
         <span aria-hidden className="absolute right-6 top-4 text-6xl">{s.emoji}</span>
         <div className="flex flex-col items-center">
-          <span aria-hidden className="text-4xl">{sky > 0 ? "☂️" : ""}</span>
-          <Character id="student" size={80} decorative />
+          <Grandpa mood={complain ? "grumpy" : sky > 0 ? "umbrella" : "laugh"} size={120} />
           <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{complain ? "😣 + 😣 misery" : "😌 at peace"}</span>
         </div>
       </div>
@@ -439,31 +437,26 @@ function Mud() {
 }
 
 /* ---------- Ch 13 · A child at play ---------- */
-function Happily({ who, actions }: { who: CharacterId; actions: { label: string; emoji: string }[] }) {
+function Happily({ actions }: { actions: { label: string; mood: GrandpaMood }[] }) {
   const [i, setI] = useState<number | null>(null);
   const a = i === null ? null : actions[i];
   return (
     <Frame
-      grandpa={a ? "silly" : "delighted"}
+      grandpa={a ? "silly" : "attention"}
       notice={a ? `${a.label} — happily. No “Am I doing enough?” Just this.` : "Pick what the child does next. Watch what stays the same."}
       controls={actions.map((x, k) => (
         <Button key={x.label} variant={k === i ? "primary" : "soft"} aria-pressed={k === i} onClick={() => setI(k)}>
-          {x.emoji} {x.label}
+          {x.label}
         </Button>
       ))}
     >
-      <div className="flex h-52 items-end justify-center gap-4 bg-[#e8f6dc] p-4">
+      <div className="flex h-52 flex-col items-center justify-end bg-[#e8f6dc] p-4">
         <AnimatePresence mode="wait">
-          {a && (
-            <motion.span key={a.label} aria-hidden initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="mb-16 text-6xl">
-              {a.emoji}
-            </motion.span>
-          )}
+          <motion.div key={a?.label ?? "start"} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>
+            <Grandpa mood={a ? a.mood : "delighted"} size={130} />
+          </motion.div>
         </AnimatePresence>
-        <div className="flex flex-col items-center">
-          <Character id={who} size={86} decorative />
-          <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">Happy ✓</span>
-        </div>
+        <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{a ? `${a.label} — happy ✓` : "Happy ✓"}</span>
       </div>
     </Frame>
   );
@@ -492,7 +485,7 @@ function Dream() {
           )}
         </AnimatePresence>
         <div className="flex flex-col items-center">
-          <Character id="janaka" size={86} decorative />
+          <Grandpa mood={awake ? "wake-up" : "starry-night"} size={130} />
           <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{awake ? "The dreamer: awake ✓" : "Zzz…"}</span>
         </div>
       </div>
@@ -598,10 +591,10 @@ function Thorns({ labels }: { labels: string[] }) {
 }
 
 /* ---------- Ch 20 · After the play ---------- */
-const ROLES: { role: string; id: CharacterId }[] = [
-  { role: "the king", id: "janaka" },
-  { role: "the beggar", id: "beggar" },
-  { role: "the sage", id: "uddalaka" },
+const ROLES: { role: string; mood: GrandpaMood }[] = [
+  { role: "the king", mood: "king" },
+  { role: "the beggar", mood: "please" },
+  { role: "the sage", mood: "meditating" },
 ];
 function Play() {
   const [i, setI] = useState(0);
@@ -625,7 +618,7 @@ function Play() {
       <div className={clsx("relative flex h-56 items-end justify-center p-4", curtain ? "bg-[#fff6e0]" : "bg-[#3a2140]")}>
         {!curtain && <div aria-hidden className="absolute inset-x-0 top-0 h-6 bg-[#b9465a]" />}
         <div className="flex flex-col items-center">
-          <Character id={curtain ? "student" : r.id} size={90} decorative />
+          <Grandpa mood={curtain ? "namaste" : r.mood} size={130} />
           <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{curtain ? "The actor, as themselves ✓" : `Playing ${r.role}`}</span>
         </div>
       </div>
@@ -656,7 +649,7 @@ export function AnalogyVisual({ spec }: { spec: VisualSpec }) {
     case "mud":
       return <Mud />;
     case "happily":
-      return <Happily who={spec.who} actions={spec.actions} />;
+      return <Happily actions={spec.actions} />;
     case "dream":
       return <Dream />;
     case "sleep":

@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ForestBackdrop />
         <SettingsSync />
         <NavBar />
-        <main id="main" className="flex-1 pb-6">
+        <main id="main" className="flex-1">
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />

@@ -1,15 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { clsx } from "clsx";
-import type { Card, Deck, Imagined } from "@/lib/deck";
+import type { Card, Deck } from "@/lib/deck";
 import type { GrandpaMood } from "@/lib/grandpa";
 import { Narrator } from "@/components/grandpa/Narrator";
+import { useChat } from "@/lib/chat-store";
 import { Grandpa } from "@/components/grandpa/Grandpa";
-import { SceneArt } from "@/components/scene/SceneArt";
-import { Character } from "@/components/characters/Character";
 import { Inline, RichText } from "@/components/ui/RichText";
 import { ButtonLink } from "@/components/ui/Button";
 import { Riddle, Ladder, Lights } from "@/components/stories/Interactive";
@@ -68,35 +67,6 @@ function Sparkles() {
   );
 }
 
-/** What Grandpa is imagining, in a thought bubble. */
-function ThoughtBubble({ imagine, className, tail = true }: { imagine: Imagined; className?: string; tail?: boolean }) {
-  const reduce = useReducedMotion();
-  const key = `${imagine.scene}-${imagine.cast.join("-")}`;
-  return (
-    <div className={clsx("relative", className)}>
-      <div className="relative overflow-hidden rounded-[2.75rem] border-4 border-white bg-white shadow-[0_12px_30px_-12px_rgba(0,0,0,0.35)]">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
-            key={key}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.08 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <SceneArt scene={imagine.scene} cast={imagine.cast} speaker={imagine.speaker} className="h-full min-h-full rounded-none border-0" />
-          </motion.div>
-        </AnimatePresence>
-      </div>
-      {tail && (
-        <>
-          <span aria-hidden className="absolute -bottom-5 left-10 size-6 rounded-full border-4 border-white bg-white shadow" />
-          <span aria-hidden className="absolute -bottom-10 left-5 size-3.5 rounded-full border-2 border-white bg-white shadow" />
-        </>
-      )}
-    </div>
-  );
-}
-
 /* ---------------- the card faces ---------------- */
 
 function PartLabel({ deck, card }: { deck: Deck; card: Card }) {
@@ -121,8 +91,8 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
   next?: { href: string; title: string };
 }) {
   const b = card.body;
-  const title = <h2 className="text-center font-story-title text-2xl font-bold leading-tight sm:text-[2rem]">{deck.parts[card.part]}</h2>;
-  const prose = "font-story text-lg leading-relaxed sm:text-[1.35rem] lg:text-[1.45rem]";
+  const title = <h2 className="text-center font-story-title text-2xl font-bold leading-tight sm:text-[2rem] xl:text-[2.4rem]">{deck.parts[card.part]}</h2>;
+  const prose = "font-story text-lg leading-relaxed sm:text-[1.4rem] lg:text-[1.65rem] xl:text-[1.8rem]";
 
   switch (b.type) {
     case "cover":
@@ -289,6 +259,36 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
   }
 }
 
+/**
+ * Holds a card's words and shrinks them (CSS zoom) until they fit the card, so nothing scrolls. Re-fits when
+ * the card's size or contents change. Games and pictures that still don't fit at 70% scroll inside the card.
+ */
+function FitBox({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      let z = 1;
+      el.style.zoom = "1";
+      while (el.scrollHeight > el.clientHeight + 2 && z > 0.7) {
+        z = Math.max(0.7, z - 0.05);
+        el.style.zoom = String(z);
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}
+
 /* ---------------- the deck ---------------- */
 
 export function StoryDeck({
@@ -332,13 +332,6 @@ export function StoryDeck({
   const { speak } = reader;
   useEffect(() => speak(card.speak), [card, speak]);
 
-  // Keep the card's top in view on small screens.
-  const stageRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const top = stageRef.current?.getBoundingClientRect().top;
-    if (top !== undefined && top < 72) window.scrollBy({ top: top - 96, behavior: reduce ? "auto" : "smooth" });
-  }, [index, reduce]);
-
   const isRevealed = revealed.includes(index);
   const mood: GrandpaMood = card.body.type === "question" && isRevealed ? deck.answerMood : card.mood;
   const firstOfPart = index === 0 || deck.cards[index - 1].part !== card.part || deck.cards[index - 1].body.type === "cover";
@@ -377,35 +370,39 @@ export function StoryDeck({
     );
   };
 
-  return (
-    <section aria-label={deck.title} className="mx-auto max-w-[96rem] overflow-x-clip px-4 pb-6 pt-3 sm:px-8">
-      <Link href="/ashtavakra" className="inline-flex min-h-11 items-center rounded-full bg-surface/85 px-3 font-bold text-muted backdrop-blur-sm hover:text-foreground">
-        ← All stories
-      </Link>
+  const [chatOpen, setChatOpen] = [useChat((st) => st.open), useChat((st) => st.setOpen)];
 
-      <div className="mt-2 grid items-center gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-10">
-        {/* Grandpa under the tree, imagining the story, with the children listening */}
-        <div className="relative hidden h-[34rem] lg:block" aria-hidden>
-          <ThoughtBubble imagine={card.imagine} className="absolute right-0 top-0 h-52 w-[22rem] xl:w-[26rem]" />
-          <div className="absolute bottom-6 left-0 right-0 h-16 rounded-[50%] bg-[repeating-linear-gradient(90deg,#e9a36b_0_14px,#f3c48d_14px_28px,#d9774f_28px_34px)] opacity-80" />
-          <div className="absolute bottom-10 left-2">
-            <Narrator mood={mood} size={300} />
-          </div>
-          <div className="absolute bottom-8 right-6 flex items-end gap-1">
-            <Character id="student" size={92} decorative />
-            <Character id="listener-girl" size={92} decorative />
-          </div>
+  return (
+    // Exactly one screen tall: header (4rem) above, and on phones the tab bar (3.5rem) below. Nothing scrolls.
+    <section
+      aria-label={deck.title}
+      className="mx-auto flex h-[calc(100dvh-4rem-3.5rem-env(safe-area-inset-bottom))] max-w-[100rem] flex-col overflow-hidden px-3 pb-2 pt-2 sm:h-[calc(100dvh-4rem)] sm:px-8 sm:pb-5"
+    >
+      <div className="flex shrink-0 items-center justify-between gap-2">
+        <Link href="/ashtavakra" className="inline-flex min-h-11 items-center rounded-full bg-surface/85 px-3 font-bold text-muted backdrop-blur-sm hover:text-foreground">
+          ← All stories
+        </Link>
+        <button
+          onClick={() => setChatOpen(!chatOpen)}
+          className="inline-flex min-h-11 items-center gap-1 rounded-full bg-surface/85 py-1 pl-1 pr-3 font-display font-extrabold backdrop-blur-sm"
+        >
+          <Grandpa mood="greeting" size={36} decorative /> Ask Grandpa
+        </button>
+      </div>
+
+      <div className="mt-2 grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-10">
+        {/* Grandpa, big and clear, reacting to every card */}
+        <div className="relative hidden min-h-0 items-end justify-center lg:flex" aria-hidden>
+          <div className="absolute bottom-2 h-14 w-[85%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(122,78,30,0.28),transparent)]" />
+          <Narrator mood={mood} size={300} className="max-h-full" />
         </div>
 
         {/* The story card */}
-        <div className="min-w-0">
-          {/* phones: what Grandpa is imagining, then Grandpa peeking over the card */}
-          <ThoughtBubble imagine={card.imagine} tail={false} className="mx-auto h-36 max-w-md sm:h-44 lg:hidden" />
-
-          <div ref={stageRef} className="relative mt-12 lg:mt-0" style={{ perspective: 1600 }}>
-            <div aria-hidden className="absolute inset-x-4 -bottom-3 top-4 rotate-[1.2deg] rounded-[2.5rem] bg-[#f3dcae]/80" />
-            <div className="absolute -top-12 left-3 z-10 lg:hidden" aria-hidden>
-              <Narrator mood={mood} size={84} />
+        <div className="flex min-h-0 min-w-0 flex-col">
+          <div className="relative min-h-0 flex-1" style={{ perspective: 1600 }}>
+            <div aria-hidden className="absolute inset-x-4 -bottom-2 top-3 rotate-[1.2deg] rounded-[2.5rem] bg-[#f3dcae]/80" />
+            <div className="absolute -top-1 left-1 z-10 lg:hidden" aria-hidden>
+              <Narrator mood={mood} size={92} />
             </div>
             {arrow("left")}
             {arrow("right")}
@@ -425,31 +422,36 @@ export function StoryDeck({
                 aria-live="polite"
                 aria-roledescription="story card"
                 className={clsx(
-                  "parchment relative flex min-h-[24rem] touch-pan-y flex-col justify-center overflow-hidden px-6 pb-24 pt-10 sm:px-14 lg:min-h-[30rem]",
+                  "parchment absolute inset-0 flex touch-pan-y flex-col overflow-hidden",
                   !interactive && "cursor-grab active:cursor-grabbing"
                 )}
               >
-                {card.body.type !== "cover" && card.body.type !== "end" && (
-                  <div className="mb-3">
-                    <PartLabel deck={deck} card={card} />
-                  </div>
-                )}
-                <CardFace
-                  deck={deck}
-                  card={card}
-                  firstOfPart={firstOfPart}
-                  revealed={isRevealed}
-                  onReveal={() => setRevealed([...revealed, index])}
-                  completed={completed}
-                  next={next}
-                />
                 <VillageSilhouette />
+                {/* The words fit the card; only an unusually long card (a game or picture) scrolls inside it. */}
+                <FitBox className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pb-10 pt-16 sm:px-12 sm:pt-8 lg:px-14">
+                  <div className="my-auto">
+                  {card.body.type !== "cover" && card.body.type !== "end" && (
+                    <div className="mb-2">
+                      <PartLabel deck={deck} card={card} />
+                    </div>
+                  )}
+                  <CardFace
+                    deck={deck}
+                    card={card}
+                    firstOfPart={firstOfPart}
+                    revealed={isRevealed}
+                    onReveal={() => setRevealed([...revealed, index])}
+                    completed={completed}
+                    next={next}
+                  />
+                  </div>
+                </FitBox>
               </motion.article>
             </AnimatePresence>
           </div>
 
           {/* Read to me · dots · Next */}
-          <div className="mt-8 flex items-center justify-between gap-3">
+          <div className="mt-4 flex shrink-0 items-center justify-between gap-2 sm:mt-5">
             {reader.supported ? (
               <button
                 onClick={() => reader.setOn(!reader.on)}

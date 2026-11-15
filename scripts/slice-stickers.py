@@ -128,10 +128,53 @@ def main():
                 img.save(f"{out}/s{si}-{i:02d}.webp", "WEBP", quality=88, method=6)
             print(path, "->", len(boxes), "stickers (measured boxes)")
             continue
-        cols, rows = map(int, grid.split("x"))
+        every = "k" in grid
+        checker = "c" in grid
+        cols, rows = map(int, grid.rstrip("ck").split("x"))
+        if checker:
+            # A fake "transparent" checkerboard baked into the image: clear light greys and whites from the edges.
+            im = remove_white_bg(np.array(Image.open(path).convert("RGBA")), light=True)
         H, W = im.shape[:2]
         cw, ch = W / cols, H / rows
         comps, lab = components(im[..., 3] > 40)
+        if every:
+            # Always one sticker per cell (keeps numbering stable). A cell keeps every shape centred in it,
+            # whole; a big merged shape (stickers that touch) is kept only where it crosses this cell,
+            # trimmed 8% past the cell edge. Tiny specks (checkerboard leftovers) are dropped.
+            areas = sorted(c[4] for c in comps if c[4] > 4000)
+            big = 2.5 * (areas[len(areas) // 2] if areas else 1)
+            speck = 600 if checker else 30
+            i = 0
+            for r in range(rows):
+                for col in range(cols):
+                    i += 1
+                    cx0, cy0, cx1, cy1 = col * cw, r * ch, (col + 1) * cw, (r + 1) * ch
+                    own = [
+                        c for c in comps
+                        if speck < c[4] <= big
+                        and int(((c[0] + c[2]) / 2) // cw) == col
+                        and int(((c[1] + c[3]) / 2) // ch) == r
+                    ]
+                    merged = [
+                        c for c in comps
+                        if c[4] > big and c[0] < cx1 and c[2] > cx0 and int(((c[1] + c[3]) / 2) // ch) == r
+                    ]
+                    tx0, tx1 = int(cx0 - 0.08 * cw), int(cx1 + 0.08 * cw)
+                    ty0, ty1 = int(cy0 - 0.08 * ch), int(cy1 + 0.08 * ch)
+                    boxes = [c[:4] for c in own] + [[max(c[0], tx0), max(c[1], ty0), min(c[2], tx1), min(c[3], ty1)] for c in merged]
+                    if not boxes:
+                        boxes = [[int(cx0), int(cy0), int(cx1), int(cy1)]]
+                    x0 = max(0, min(b[0] for b in boxes)); y0 = max(0, min(b[1] for b in boxes))
+                    x1 = min(W, max(b[2] for b in boxes)); y1 = min(H, max(b[3] for b in boxes))
+                    crop = im[y0:y1, x0:x1].copy()
+                    keep = np.isin(lab[y0:y1, x0:x1], [c[5] for c in own + merged])
+                    crop[..., 3] = np.where(keep, crop[..., 3], 0)
+                    img = Image.fromarray(crop)
+                    if img.getbbox():
+                        img = img.crop(img.getbbox())
+                    img.save(f"{out}/s{si}-{i:02d}.webp", "WEBP", quality=92, method=6)
+            print(path, "->", i, "stickers (every cell)")
+            continue
         cells = {}
         for c in comps:
             if c[4] <= 30:

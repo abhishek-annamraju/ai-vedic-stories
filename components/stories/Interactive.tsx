@@ -4,7 +4,6 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { LadderPage, LightsPage, RiddlePage } from "@/lib/content/types";
 import { Button } from "@/components/ui/Button";
-import { Character } from "@/components/characters/Character";
 import { Inline, RichText } from "@/components/ui/RichText";
 import { Grandpa } from "@/components/grandpa/Grandpa";
 
@@ -89,7 +88,9 @@ export function Ladder({ page }: { page: LadderPage }) {
               animate={{ opacity: 1, x: 0 }}
               className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3"
             >
-              <Character id={current.who} size={56} decorative bob={false} />
+              <span aria-hidden className={`flex size-12 shrink-0 items-center justify-center rounded-full font-display text-xl font-extrabold ${current.who === "ashtavakra" ? "bg-saffron text-[#3a2210]" : "bg-river text-white"}`}>
+                {current.n}
+              </span>
               <p className="text-lg">
                 <strong className="font-display text-2xl">{current.n}</strong>{" "}
                 <strong>({current.who === "vandin" ? "Bandi" : "Ashtavakra"}):</strong> {current.said}

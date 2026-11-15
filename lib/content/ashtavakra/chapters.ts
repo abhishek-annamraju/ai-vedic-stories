@@ -70,12 +70,11 @@ const VISUALS: Record<number, VisualSpec> = {
   12: { kind: "mud" },
   13: {
     kind: "happily",
-    who: "student",
     actions: [
-      { label: "Playing", emoji: "🪁" },
-      { label: "Eating", emoji: "🍚" },
-      { label: "Sleeping", emoji: "😴" },
-      { label: "Helping", emoji: "🧺" },
+      { label: "Playing", mood: "kite" },
+      { label: "Eating", mood: "chef" },
+      { label: "Sleeping", mood: "sleeping" },
+      { label: "Helping", mood: "watering" },
     ],
   },
   14: { kind: "dream" },

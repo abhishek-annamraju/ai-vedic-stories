@@ -5,12 +5,17 @@ import type { GrandpaMood } from "../grandpa";
  * Splits a page's paragraphs into story beats — one card each. A line ending in ":" keeps its list with it,
  * and consecutive list items stay together.
  */
+const SHORT = 70;
+const isLine = (s: string) => /^["“]/.test(s.replace(/^\*+/, "")) || /^\w+ (paused|laughed)\b/.test(s);
+
 export function splitBeats(body: RichText): RichText[] {
   const beats: RichText[] = [];
   for (const b of body) {
     const prev = beats[beats.length - 1];
     const last = prev?.[prev.length - 1];
     if (b.startsWith("- ") && last && (last.endsWith(":") || last.startsWith("- "))) prev.push(b);
+    // A quick back-and-forth ("And who is trying?" / "I am.") stays together as one conversation card.
+    else if (prev && last && last.length < SHORT && b.length < SHORT && isLine(last) && isLine(b) && prev.join("").length < 260) prev.push(b);
     else beats.push([b]);
   }
   return beats;

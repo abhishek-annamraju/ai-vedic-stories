@@ -14,14 +14,11 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("Grandpa stickers", () => {
-  it("registers every sticker file: all 97 from the first three sheets plus the 40 picked from sheets 6–8", () => {
+  it("every mood points at a real high-resolution sticker, and every sticker file is used", () => {
     const files = readdirSync(join(ROOT, "public/grandpa")).filter((f) => f.endsWith(".webp")).sort();
-    expect(files).toHaveLength(137);
-    expect(files.filter((f) => /^s[678]-/.test(f))).toHaveLength(40);
-    expect(Object.values(GRANDPA).map((g) => g.src.replace("/grandpa/", "")).sort()).toEqual(files);
-    expect(files.filter((f) => f.startsWith("s1-"))).toHaveLength(24);
-    expect(files.filter((f) => f.startsWith("s2-"))).toHaveLength(38);
-    expect(files.filter((f) => f.startsWith("s3-"))).toHaveLength(35);
+    const srcs = new Set(Object.values(GRANDPA).map((g) => g.src.replace("/grandpa/", "")));
+    expect([...srcs].sort()).toEqual(files);
+    for (const f of files) expect(f).toMatch(/^h1[567]-\d\d\.webp$/);
   });
 
   it("uses every single mood somewhere in the app (not counting the sticker book)", () => {

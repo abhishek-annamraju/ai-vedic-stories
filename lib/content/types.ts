@@ -7,44 +7,6 @@ import type { GrandpaMood } from "../grandpa";
  * stories and chapters can be added without touching the UI.
  */
 
-/** Characters the illustrated scenes know how to draw. See `components/characters/Character.tsx`. */
-export type CharacterId =
-  | "ashtavakra"
-  | "ashtavakra-straight"
-  | "janaka"
-  | "uddalaka"
-  | "kahoda"
-  | "sujata"
-  | "svetaketu"
-  | "vandin"
-  | "gatekeeper"
-  | "apsara"
-  | "vyasa"
-  | "arjuna"
-  | "old-woman"
-  | "disa"
-  | "sulabha"
-  | "yajnavalkya"
-  | "vadanya"
-  | "scholar"
-  | "beggar"
-  | "bhishma"
-  | "listener-girl"
-  | "student";
-
-/** Backdrops the illustrated scenes know how to draw. See `components/scene/SceneArt.tsx`. */
-export type SceneId =
-  | "ashram"
-  | "road"
-  | "gate"
-  | "court"
-  | "sea"
-  | "river"
-  | "sky"
-  | "north"
-  | "night"
-  | "fire";
-
 export type SourceKind = "mahabharata" | "purana" | "upanishad" | "later-tradition";
 
 /**
@@ -58,10 +20,6 @@ export interface StoryPageBase {
   title: string;
   /** How Grandpa feels telling this page — one of the moods in lib/grandpa.ts. */
   grandpa?: GrandpaMood;
-  scene: SceneId;
-  cast: CharacterId[];
-  /** Who is talking on this page, if anyone — drawn with a speech bubble. */
-  speaker?: CharacterId;
 }
 
 /** One moment of a story, shown as one sliding card with Grandpa's face for that moment. */
@@ -124,8 +82,6 @@ export interface Story {
   /** Short human label for where the story comes from, e.g. "From the Mahabharata · Vana Parva 132". */
   sourceBadge: string;
   readingTime: string;
-  /** The character shown for this story on the journey map. */
-  hero: CharacterId;
   pages: StoryPage[];
   reflection: Reflection;
   teaches: string[];
@@ -166,7 +122,7 @@ export type VisualSpec =
   | { kind: "todo" }
   | { kind: "weather" }
   | { kind: "mud" }
-  | { kind: "happily"; who: CharacterId; actions: { label: string; emoji: string }[] }
+  | { kind: "happily"; actions: { label: string; mood: GrandpaMood }[] }
   | { kind: "dream" }
   | { kind: "sleep" }
   | { kind: "lake" }

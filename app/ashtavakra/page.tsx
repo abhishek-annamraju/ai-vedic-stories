@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { JourneyMap } from "@/components/journey/JourneyMap";
-import { Character } from "@/components/characters/Character";
 import { Grandpa } from "@/components/grandpa/Grandpa";
 
 export const metadata = { title: "Ashtavakra Gita — Grandpa’s Story Bag" };
@@ -9,7 +8,7 @@ export default function AshtavakraPath() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6">
       <header className="card flex items-center gap-4 p-5">
-        <Character id="ashtavakra" size={84} decorative />
+        <Grandpa mood="read-with-kids" size={110} decorative />
         <div>
           <h1 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">The Ashtavakra Gita</h1>
           <p className="mt-1 text-muted">

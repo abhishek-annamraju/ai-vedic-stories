@@ -8,7 +8,8 @@ Apply these automatically to any UI/UX or content work in this repo.
 warm storybook forest — rishis, students, trees, rivers, lotuses — told by Grandpa, never like a dashboard.
 
 **Grandpa:** the narrator. Use his stickers (`<Grandpa mood=…>` / `<GrandpaSays>`, moods in `lib/grandpa.ts`) where
-the feeling matches the moment. Every one of the 137 moods must stay in use (a test enforces this).
+the feeling matches the moment. Every one of the 137 moods must stay in use, and every mood must point at a high-resolution sticker (tests enforce this).
+No other figures: no cartoon cast or scene drawings — just Grandpa (and the children in his stickers).
 
 **Ask Grandpa (chat):** story questions only — anything else gets the fixed replies in `lib/grandpa-replies.ts`, never
 model text. Personal details are blocked before sending (`lib/safety.ts`, client and server). Never log questions,
@@ -30,8 +31,8 @@ in `lib/content/<collection>/*.ts`. The UI never hard-codes teaching text. New c
 
 **It's a story app, not a learning app.** No quizzes, glossaries, checklists or lesson steps. Everything Grandpa
 tells — stories and Gita chapters — is a deck of parchment cards (`lib/deck.ts` → `components/deck/StoryDeck.tsx`):
-Grandpa under the tree on the left with a thought bubble of the scene, the card on the right, Read to me · dots · Next
-below. One moment per card. Every story beat has a hand-picked Grandpa mood (`BEAT_MOODS` in
+Grandpa big on the left, the card on the right, Read to me · dots · Next below. A story screen is exactly one screen
+tall — never a page scroll (cards shrink their text to fit). One moment per card. Every story beat has a hand-picked Grandpa mood (`BEAT_MOODS` in
 `lib/content/ashtavakra/stories.ts`; the build fails if counts don't match). Reaching "The End" completes the story.
 
 **Progress:** a lotus blooms on the path when a story reaches The End. No points, coins, streaks or

@@ -60,13 +60,13 @@ describe("Ashtavakra Gita chapters", () => {
 });
 
 describe("stories", () => {
-  it("has the 13 stories in order", () => {
-    expect(STORIES.map((s) => s.id.slice(0, 3))).toEqual(Array.from({ length: 13 }, (_, i) => `s${String(i + 1).padStart(2, "0")}`));
+  it("has the 18 stories in order", () => {
+    expect(STORIES.map((s) => s.id.slice(0, 3))).toEqual(Array.from({ length: 18 }, (_, i) => `s${String(i + 1).padStart(2, "0")}`));
   });
 
   it("labels every later-tradition story with the required badge", () => {
     for (const s of STORIES.filter((s) => s.sourceKind === "later-tradition")) {
-      expect(s.sourceBadge).toBe("Later teaching tale — not in the Mahabharata");
+      expect(s.sourceBadge).toMatch(/^Later teaching tale — (not in the Mahabharata|based on an older story)$/);
     }
   });
 

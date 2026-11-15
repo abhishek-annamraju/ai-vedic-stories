@@ -6,7 +6,6 @@ import { clsx } from "clsx";
 import { JOURNEY, isDone, nextStop, type JourneyStop } from "@/lib/journey";
 import { useProgress } from "@/lib/progress-store";
 import { useHasMounted } from "@/lib/useHasMounted";
-import { Character } from "@/components/characters/Character";
 import { ButtonLink } from "@/components/ui/Button";
 import { STORIES } from "@/lib/content/ashtavakra";
 import { Grandpa } from "@/components/grandpa/Grandpa";
@@ -34,7 +33,7 @@ function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" 
       <div className="relative flex w-40 flex-col items-center" style={{ transform: `translateX(calc(${OFFSETS[i % OFFSETS.length]}px * var(--trail-k)))` }}>
         {state === "current" && (
           <div className="absolute -left-14 top-0 z-10" aria-hidden>
-            <Character id="ashtavakra" size={52} decorative />
+            <Grandpa mood="point-with-kid" size={60} decorative />
           </div>
         )}
         <Link
