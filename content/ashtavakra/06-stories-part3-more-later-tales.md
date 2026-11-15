@@ -17,63 +17,63 @@
 
 ### Page 1 — The king who could not sit still
 
-After meeting Ashtavakra, King Janaka wanted more than anything to know the peace his teacher spoke of. So every morning, before the business of the kingdom began, he sat down to meditate.
+After meeting Ashtavakra, King Janaka wanted one thing above all. He wanted the peace his teacher spoke of. So every morning, before the kingdom's business began, he sat down to meditate.
 
-He closed his eyes, straightened his back, and told his mind: *"Be quiet."*
+He closed his eyes. He straightened his back. Then he told his mind firmly: *"Be quiet."*
 
 His mind did not listen.
 
-Thoughts came pouring in. A dispute between two villages. A minister he didn't trust. Taxes. A border problem. The queen's birthday. A song he had heard the day before. A memory from childhood. Then a thought about the thoughts: *"Why can't I stop thinking? A real king should be able to rule his own mind!"*
+Thoughts came pouring in. ~Whoosh!~ A dispute between two villages. A minister he didn't trust. Taxes. A border problem. The queen's birthday. A song he had heard the day before. A memory from childhood. Then came a thought about the thoughts. ~Argh!~ *"Why can't I stop thinking? A real king should be able to rule his own mind!"*
 
-The harder he tried to push the thoughts away, the more of them came. After an hour he opened his eyes more tired than when he had started.
+The harder he pushed the thoughts away, the more of them came. After an hour he opened his eyes. ~Sigh...~ He was more tired than when he had started.
 
 ### Page 2 — The confession
 
-Day after day it went the same way. At last, embarrassed, Janaka went to Ashtavakra.
+Day after day it went the same way. At last, red-faced and embarrassed, Janaka went to Ashtavakra.
 
-"Master, I rule a whole kingdom. Thousands of people obey me. But I cannot make my own mind obey me for even a few minutes. When I sit to meditate, the thoughts are like a crowd shouting in the palace courtyard. I push them out, and they come back louder. What am I doing wrong?"
+"~Sigh.~ Master," he said in a small voice, "I rule a whole kingdom. Thousands of people obey me. But my own mind won't obey me for even a few minutes! When I sit to meditate, my thoughts are like a crowd shouting in the palace courtyard. I push them out. They come back louder. What am I doing wrong?"
 
-Ashtavakra smiled. "Tell me, King, what are you trying to do when you sit?"
+Ashtavakra smiled kindly. "Tell me, King. What are you trying to do when you sit?"
 
-"I am trying to stop my thoughts."
+"I am trying to stop my thoughts," Janaka grumbled.
 
-"And who is trying?"
+"And who is trying?" the sage asked softly.
 
-Janaka paused. "I am."
+Janaka paused. ~Hmm.~ "I am."
 
 "And who is it that notices the thoughts coming?"
 
-"…I am."
+"…I am," Janaka whispered.
 
 ### Page 3 — The river
 
-Ashtavakra took the king to the bank of a river. The water was rushing past, carrying leaves, branches and foam.
+Ashtavakra took the king to the bank of a river. ~Rush, rush, gurgle!~ The water raced past, carrying leaves, branches and foam.
 
-"Stop the river," he said.
+"Stop the river," Ashtavakra said simply.
 
-Janaka laughed. "Nobody can stop a river."
+Janaka laughed. "~Ha ha!~ Nobody can stop a river!"
 
 "Then what can you do?"
 
-Janaka thought for a moment. "I can… sit on the bank and watch it."
+Janaka thought for a moment. ~Hmmm.~ "I can… sit on the bank and watch it."
 
-"Exactly," said Ashtavakra. "Your thoughts are like this river. You have been standing **in** the water, trying to push it back with your hands. Of course you are exhausted. Of course you are soaked. Come out. **Sit on the bank.** Let the river flow. You are not the river. You are the one who sees it."
+"Exactly!" said Ashtavakra, his eyes twinkling. "Your thoughts are like this river. You have been standing **in** the water. You have been pushing it back with your hands. ~Splish, splash!~ Of course you are exhausted. Of course you are soaked! Come out. **Sit on the bank.** Let the river flow. You are not the river. You are the one who sees it."
 
 ### Page 4 — Sitting on the bank
 
-The next morning, Janaka sat again. This time he did not command his mind to be quiet.
+The next morning, Janaka sat again. This time he did not order his mind to be quiet.
 
 A thought came: the village dispute. He did not fight it. He did not follow it. He simply noticed: *"Ah, a thought."* And it floated past like a leaf on the water.
 
 Another thought came: the minister. *"A thought."* It drifted away too.
 
-Then: *"Am I doing this right?"* He smiled. *"Also a thought."*
+Then: *"Am I doing this right?"* He chuckled softly. ~Heh.~ *"Also a thought."*
 
-Slowly, without any force, something changed. The thoughts did not disappear completely. But there was **space** around them, and a stillness behind them that had been there all along. It was the stillness of the one who watches. The thoughts came and went. **The watcher did not come and go.**
+Slowly, without any force, something changed. The thoughts did not disappear completely. But now there was **space** around them. Behind them was a stillness that had been there all along. It was the stillness of the one who watches. The thoughts came and went. **The watcher did not come and go.**
 
-When Janaka returned to Ashtavakra, he said only: "I was never the river."
+When Janaka returned to Ashtavakra, he said only one thing, very softly: "I was never the river."
 
-Ashtavakra nodded. "Now you understand why I said to rest as the witness. And why I said that **straining** for stillness is itself a kind of bondage."
+Ashtavakra nodded gently. "Now you understand why I said to rest as the witness. And why I said that **straining** for stillness is itself a kind of bondage."
 
 ### Reflection
 
@@ -106,45 +106,45 @@ Ashtavakra nodded. "Now you understand why I said to rest as the witness. And wh
 
 ### Page 1 — The young monk
 
-The great sage **Vyasa**, who composed the Mahabharata, had a son named **Shuka**. From childhood Shuka was unlike anyone else: pure, detached, uninterested in wealth or comfort. He wanted only the highest truth.
+The great sage **Vyasa**, who composed the Mahabharata, had a son named **Shuka**. From childhood Shuka was unlike anyone else. He was pure and detached. He cared nothing for wealth or comfort. He wanted only the highest truth.
 
 When Shuka had learned all that his father could teach, Vyasa said something surprising:
 
 "Go to **King Janaka** of Mithila. He will complete your learning."
 
-Shuka was puzzled. A king? A man who lives in a palace, wears jewels, has a family and rules a kingdom? What could such a man teach a renunciate monk about freedom?
+Shuka was puzzled. ~Huh?~ A king? A man who lives in a palace and wears jewels? A man with a family, who rules a kingdom? What could such a man teach a renunciate monk about freedom?
 
-But he obeyed his father and walked to Mithila.
+But he obeyed his father. ~Step, step, step...~ He walked all the way to Mithila.
 
 ### Page 2 — Kept waiting
 
-When Shuka arrived at the palace gates, the guards did not let him in. For three days he sat at the gate, ignored. Shuka didn't mind. He sat calmly, untroubled.
+Shuka arrived at the palace gates. "Halt!" the guards boomed in deep, gruff voices. They did not let him in. For three days he sat at the gate, ignored. Shuka didn't mind. He sat calmly, untroubled.
 
-Then he was brought inside, into a world of luxury: beautiful gardens, music, dancers, perfumes, fine food, attendants serving him with every comfort. Again Shuka didn't mind. He remained exactly as calm as he had been at the gate.
+Then he was brought inside, into a world of luxury. ~Ooooh!~ Beautiful gardens. Music and dancers. Perfumes and fine food. Attendants served him with every comfort. Again Shuka didn't mind. He stayed exactly as calm as he had been at the gate.
 
-Janaka had been watching. Shuka had passed the first test: he was not disturbed by neglect or by luxury.
+Janaka had been watching quietly. Shuka had passed the first test: he was not disturbed by neglect or by luxury.
 
 ### Page 3 — The bowl
 
 Then Janaka gave him a strange task.
 
-He handed Shuka a bowl filled to the very brim with oil. "Carry this bowl through every room of my palace, through the gardens and the halls, and bring it back to me. **Do not spill a single drop.**"
+He handed Shuka a bowl filled to the very brim with oil. "Carry this bowl through every room of my palace," he said. "Through the gardens and the halls. Then bring it back to me. **Do not spill a single drop.**"
 
-Shuka set off, his eyes fixed on the trembling surface of the oil. He walked through halls full of music, past dancers, past treasure rooms glittering with gold, past gardens full of flowers and birdsong. Courtiers laughed and talked around him.
+Shuka set off. ~Wobble, wobble...~ His eyes stayed fixed on the trembling surface of the oil. He walked through halls full of music. He passed dancers, and treasure rooms glittering with gold. He passed gardens full of flowers and birdsong. Courtiers laughed and chattered all around him.
 
-He returned and handed the bowl back to Janaka. Not a drop had been spilled.
+At last he came back and handed the bowl to Janaka. Not one drop had been spilled!
 
-"Tell me," said Janaka, "what did you see in my palace? What music did you hear? Which dancers did you like best?"
+"Tell me," said Janaka with a twinkle, "what did you see in my palace? What music did you hear? Which dancers did you like best?"
 
-Shuka said honestly: "I saw nothing. I heard nothing. My whole attention was on the oil."
+Shuka blinked. ~Um...~ "I saw nothing," he said honestly. "I heard nothing. My whole attention was on the oil."
 
 ### Page 4 — The lesson
 
 Janaka smiled.
 
-"That is how I live," he said. "I walk through this palace every day. I hear the music and see the treasure. I deal with ministers, wars, taxes, my family. But my attention rests on the Self, the way yours rested on the oil. The world goes on all around me, and I do not spill a drop.
+"That is how I live," he said softly. "I walk through this palace every day. I hear the music and see the treasure. I deal with ministers, wars, taxes, my family. But my attention rests on the Self, the way yours rested on the oil. The world goes on all around me. And I do not spill a drop.
 
-"You thought a person must run away from the world to be free. You can be free right in the middle of it, if your attention rests in the right place."
+"You thought a person must run away from the world to be free. But you can be free right in the middle of it, if your attention rests in the right place."
 
 Shuka bowed. His learning was complete.
 
@@ -178,35 +178,35 @@ Shuka bowed. His learning was complete.
 
 ### Page 1 — Grumbling in the ashram
 
-A great teacher had many students in his hermitage. They were monks: they had left their homes and families and owned almost nothing, just a loincloth, a water pot and a walking stick each.
+A great teacher had many students in his hermitage. They were monks. They had left their homes and families, and owned almost nothing. Each had just a loincloth, a water pot and a walking stick.
 
-One of the teacher's students, though, was **King Janaka**. He came to the classes wearing royal clothes, with servants waiting outside. And the teacher seemed to love him more than anyone. He always waited for Janaka before beginning a lesson, and he gave him special attention.
+One of the teacher's students, though, was **King Janaka**. He came to the classes wearing royal clothes, with servants waiting outside. And the teacher seemed to love him more than anyone. He always waited for Janaka before beginning a lesson. He gave him special attention.
 
-The monks began to grumble. "We gave up everything. He gave up nothing. He still lives in a palace with gold and servants. Why does our teacher favour **him**?"
+The monks began to grumble. "~Hmph!~ We gave up everything," they muttered. "He gave up nothing! He still lives in a palace with gold and servants. Why does our teacher favour **him**?"
 
 ### Page 2 — The fire
 
-The teacher heard the grumbling, and said nothing. One day, while he was teaching, a messenger came running (some say the teacher himself created the illusion with his power):
+The teacher heard the grumbling, and said nothing. Then one day, in the middle of a lesson, a messenger came running. ~Pant, pant, pant!~ (Some say the teacher himself created the illusion with his power.)
 
-"**Fire! Fire! The hermitage is burning!**"
+"**Fire! Fire! The hermitage is burning!**" he shrieked.
 
-Instantly the monks leapt up and ran. One ran to save his loincloth drying on a branch. One ran to save his water pot. One ran for his walking stick. In a moment the hall was nearly empty.
+Instantly the monks leapt up and ran. ~Whoosh!~ One ran to save his loincloth drying on a branch. One ran to save his water pot. One ran for his walking stick. ~Clatter, clatter!~ In a moment the hall was nearly empty.
 
 Only one student stayed sitting quietly, still listening for the teacher's next words: King Janaka.
 
 ### Page 3 — Then the city
 
-A little later another messenger came: "**Mithila is burning!** The king's palace is on fire!"
+A little later, another messenger burst in, gasping. "**Mithila is burning!** The king's palace is on fire!"
 
-Everyone looked at Janaka. His entire kingdom, his wealth, his palace, all burning.
+Everyone looked at Janaka. ~Gasp!~ His entire kingdom, his wealth, his palace, all burning!
 
-Janaka said calmly: "If Mithila burns, nothing of mine burns." And he turned back to the teacher, waiting for the lesson to continue.
+Janaka said calmly and quietly: "If Mithila burns, nothing of mine burns." Then he turned back to the teacher. He waited for the lesson to continue.
 
 ### Page 4 — The teacher explains
 
-There was no fire. When the monks came back, embarrassed, the teacher spoke gently:
+There was no fire at all. The monks crept back in, red-faced. ~Ahem...~ The teacher spoke gently:
 
-"You think freedom is about how much you own. It isn't. It is about how much you **cling**. You own only a loincloth, yet you ran to save it. Janaka owns a kingdom, yet he did not move when he heard it was burning. That is why I give him special attention. He is the most ready to listen."
+"You think freedom is about how much you own. It isn't. It is about how much you **cling**. You own only a loincloth, yet you ran to save it. Janaka owns a kingdom. Yet he did not move when he heard it was burning. That is why I give him special attention. He is the most ready to listen."
 
 ### Reflection
 
@@ -236,31 +236,31 @@ There was no fire. When the monks came back, embarrassed, the teacher spoke gent
 
 ### Page 1 — The road to heaven
 
-After a long life of good rule, King Janaka died. Because of his goodness, he was to be taken to heaven.
+After a long life of good rule, King Janaka died. Because he was so good, he was to be taken to heaven.
 
-But on the way, the messenger of Yama, the lord of death, led him along a path that passed **through the regions of hell**, where beings suffered for their wrong deeds.
+But on the way, the messenger of Yama, the lord of death, led him along a different path. It passed **through the regions of hell**, where beings suffered for their wrong deeds.
 
 ### Page 2 — Relief
 
-As Janaka walked through, something remarkable happened. The suffering beings around him suddenly felt **relief**. The burning cooled. The pain eased. The cries became quieter.
+As Janaka walked through, something remarkable happened. The suffering beings around him suddenly felt **relief**. ~Ahhh...~ The burning cooled. The pain eased. The cries became quieter.
 
-"What is happening?" Janaka asked.
+"What is happening?" Janaka asked in wonder.
 
-The messenger explained: "Your goodness is so great that even the breeze that touches your body brings relief to these beings. While you are here, their suffering lessens."
+The messenger explained in a hushed voice. "Your goodness is so great that even the breeze touching your body brings these beings relief. While you are here, their suffering lessens."
 
-The suffering beings called out: "Please, great king, stay a little longer! When you are near us, our pain goes away."
+The suffering beings called out weakly. "~Sniff...~ Please, great king, stay a little longer! When you are near us, our pain goes away."
 
 ### Page 3 — The choice
 
-The messenger said: "Come, King. Your place is in heaven. Let us go."
+The messenger said firmly, "Come, King. Your place is in heaven. Let us go."
 
 Janaka did not move.
 
-"If my staying here eases their suffering," he said, "then I will stay. What good is heaven to me if I know these beings are crying out for relief? I would rather stay here and help them than enjoy heaven alone."
+"If my staying here eases their suffering," he said quietly, "then I will stay. What good is heaven to me, if I know these beings are crying out for relief? I would rather stay here and help them than enjoy heaven alone."
 
 ### Page 4 — The release
 
-The gods were so moved by Janaka's compassion that, in the story, they offered him a gift. Janaka asked for only one thing: that the suffering beings around him be released. The gift was given, and the beings were freed. Only then did Janaka go on to heaven.
+In the story, the gods were deeply moved by Janaka's compassion. So they offered him a gift. Janaka asked for only one thing. He asked that the suffering beings around him be released. The gift was given, and the beings were freed. Only then did Janaka go on to heaven.
 
 ### Reflection
 
@@ -294,11 +294,11 @@ People in Mithila used to say this about their king:
 
 "Put **one hand of Janaka in fire**, and anoint **the other with cool sandalwood paste**. His mind will be the same for both."
 
-This doesn't mean Janaka could feel no pain. The body feels heat as heat and coolness as coolness. It means that his **inner peace** didn't swing up and down with what happened to the body. Pleasure didn't make him grasp. Pain didn't make him panic.
+This doesn't mean Janaka could feel no pain. The body feels heat as heat. ~Ouch!~ And it feels coolness as coolness. ~Ahhh.~ The saying means that his **inner peace** didn't swing up and down with what happened to the body. Pleasure didn't make him grasp. Pain didn't make him panic.
 
 ### Page 2 — What evenness looks like
 
-Imagine two people stuck in the same traffic jam. Both are late. Both feel the frustration. One shouts, honks and spends the whole day upset. The other notices the frustration, takes a breath, and lets it pass. The traffic is the same. The heat of the moment is the same. What's different is what happens **inside**.
+Imagine two people stuck in the same traffic jam. ~Honk! Honk!~ Both are late. Both feel the frustration. One shouts and honks, and stays upset the whole day. ~Grrrr!~ The other notices the frustration. He takes a slow breath, and lets it pass. ~Hoooo...~ The traffic is the same. The heat of the moment is the same. What's different is what happens **inside**.
 
 That inner steadiness is what the saying about Janaka points to. The Gita calls it being **the same in pleasure and pain** (5.4, 18.99).
 
