@@ -8,7 +8,7 @@ Apply these automatically to any UI/UX or content work in this repo.
 warm storybook forest — rishis, students, trees, rivers, lotuses — told by Grandpa, never like a dashboard.
 
 **Grandpa:** the narrator. Use his stickers (`<Grandpa mood=…>` / `<GrandpaSays>`, moods in `lib/grandpa.ts`) where
-the feeling matches the moment. Every one of the 97 moods must stay in use (a test enforces this).
+the feeling matches the moment. Every one of the 137 moods must stay in use (a test enforces this).
 
 **Ask Grandpa (chat):** story questions only — anything else gets the fixed replies in `lib/grandpa-replies.ts`, never
 model text. Personal details are blocked before sending (`lib/safety.ts`, client and server). Never log questions,
@@ -28,7 +28,12 @@ in `lib/content/<collection>/*.ts`. The UI never hard-codes teaching text. New c
 - Say "leather-workers / cobblers", never the caste term. Present historical attitudes as history, not teaching.
 - Don't invent content. Interactive pages copy their text verbatim from the markdown (a test enforces this).
 
-**Learning loop:** stories = illustrated pages → think (thinking lamp) → reveal → "what this teaches".
+**Storytelling:** a story is a deck of sliding cards — cover → part title → one card per beat (paragraph) → games →
+think → lessons → lotus. Every beat has a hand-picked Grandpa mood (`BEAT_MOODS` in `lib/content/ashtavakra/stories.ts`;
+the build fails if counts don't match). Use the full width on desktop: Grandpa narrating on the left, scene + story
+map on the right. Chapter overviews use the same card idea (`OverviewDeck`).
+
+**Learning loop:** stories = cards → think (thinking lamp) → reveal → "what this teaches".
 Chapters = Where are we? → Learn (big idea + key verse) → See it (interactive picture) → Think → Try it.
 Think before reveal. One task per screen. Interactions must teach something.
 

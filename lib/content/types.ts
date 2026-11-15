@@ -63,9 +63,19 @@ export interface StoryPageBase {
   speaker?: CharacterId;
 }
 
+/** One moment of a story, shown as one sliding card with Grandpa's face for that moment. */
+export interface Beat {
+  /** RichText blocks for this card (a paragraph, or a lead-in line plus its list). */
+  blocks: RichText;
+  mood: GrandpaMood;
+  /** "dialogue" when the card is mainly someone speaking, "callout" for prompts like "Pause and guess". */
+  kind: "narration" | "dialogue" | "callout";
+}
+
 export interface TextPage extends StoryPageBase {
   kind: "text";
   body: RichText;
+  beats: Beat[];
 }
 
 /** Riddles the child tries to answer in their head before revealing, one at a time. */

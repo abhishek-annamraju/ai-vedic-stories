@@ -17,13 +17,14 @@ import numpy as np
 from PIL import Image
 
 
-def remove_white_bg(rgba):
+def remove_white_bg(rgba, light=False):
     a = rgba.copy()
     rgb = a[..., :3].astype(int)
     mn = rgb.min(-1)
     sat = rgb.max(-1) - mn
     h, w = mn.shape
-    cand = (mn >= 236) & (sat <= 14)
+    # Tiles have a faint grey rim at their rounded corners, so the tile mode also clears light greys.
+    cand = (mn >= (222 if light else 236)) & (sat <= 14)
     bg = np.zeros((h, w), bool)
     q = deque()
     for x in range(w):
@@ -95,6 +96,24 @@ def main():
         im = np.array(Image.open(path).convert("RGBA"))
         if (im[..., 3] < 10).mean() < 0.05:
             im = remove_white_bg(im)
+        if grid.endswith(".json") and "tiles" in json.load(open(grid)):
+            # Sheets of rounded tiles: crop inside each tile, then clear that tile's own white background.
+            t = json.load(open(grid))["tiles"]
+            cols, rows = t["cols"], t["rows"]
+            raw = np.array(Image.open(path).convert("RGBA"))
+            i = 0
+            for y0, y1 in rows:
+                for c in range(len(cols) - 1):
+                    i += 1
+                    inset = 7
+                    crop = raw[y0 + inset : y1 - inset, cols[c] + inset : cols[c + 1] - inset].copy()
+                    crop = remove_white_bg(crop, light=True)
+                    img = Image.fromarray(crop)
+                    img = img.crop(img.getbbox())
+                    img.thumbnail((320, 320), Image.LANCZOS)
+                    img.save(f"{out}/s{si}-{i:02d}.webp", "WEBP", quality=88, method=6)
+            print(path, "->", i, "stickers (tiles)")
+            continue
         if grid.endswith(".json"):
             # Hand-measured boxes for sheets that don't sit on a regular grid.
             boxes = json.load(open(grid))["boxes"]

@@ -1,0 +1,160 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import type { LadderPage, LightsPage, RiddlePage } from "@/lib/content/types";
+import { Button } from "@/components/ui/Button";
+import { Character } from "@/components/characters/Character";
+import { Inline, RichText } from "@/components/ui/RichText";
+import { Grandpa } from "@/components/grandpa/Grandpa";
+
+/** The three story pages that are small games: guess the riddles, climb the counting ladder, put out the lights. */
+/* ---------- interactive page kinds ---------- */
+
+export function Riddle({ page }: { page: RiddlePage }) {
+  const [shown, setShown] = useState<number[]>([]);
+  return (
+    <div className="space-y-5">
+      {page.intro && <RichText blocks={page.intro} />}
+      {page.riddles.map((r, i) => {
+        const open = shown.includes(i);
+        // One riddle at a time: the next appears once the previous answer is revealed.
+        if (i > 0 && !shown.includes(i - 1)) return null;
+        return (
+          <section key={r.label} className="rounded-3xl border-2 border-border bg-surface-2 p-4">
+            <p className="text-sm font-extrabold uppercase tracking-wider text-muted">{r.label}</p>
+            <p className="mt-1 font-display text-xl font-bold leading-snug sm:text-2xl">“{r.question}”</p>
+            {!open ? (
+              <div className="mt-3">
+                <p className="mb-2 font-bold text-muted">Pause and guess before you read on.</p>
+                <Button onClick={() => setShown([...shown, i])}>🤔 I have a guess — show me!</Button>
+              </div>
+            ) : (
+              <motion.div aria-live="polite" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 flex items-start gap-3 rounded-2xl bg-leaf-soft p-4">
+                <Grandpa mood="eureka" size={56} decorative />
+                <RichText blocks={r.answer} />
+              </motion.div>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+export function Ladder({ page }: { page: LadderPage }) {
+  const [step, setStep] = useState(0);
+  const reduce = useReducedMotion();
+  const current = page.steps[step - 1];
+  const finished = step === page.steps.length;
+  return (
+    <div>
+      <RichText blocks={page.intro} />
+      <ol className="mt-4 grid grid-cols-6 gap-1.5 sm:grid-cols-12" aria-label={`Counting ladder from 1 to ${page.steps.length}`}>
+        {page.steps.map((s, i) => {
+          const reached = i < step;
+          const isNext = i === step;
+          return (
+            <li key={s.n}>
+              <button
+                disabled={!isNext}
+                onClick={() => setStep(step + 1)}
+                aria-label={`Step ${s.n}${reached ? ", climbed" : isNext ? ", tap to climb" : ""}`}
+                className={`flex aspect-square w-full min-h-11 items-center justify-center rounded-xl border-2 font-display text-lg font-extrabold transition ${
+                  reached
+                    ? s.who === "ashtavakra"
+                      ? "border-saffron bg-saffron text-[#3a2210]"
+                      : "border-river bg-river text-white"
+                    : isNext
+                      ? "animate-pulse border-saffron bg-surface"
+                      : "border-border bg-surface-2 text-muted"
+                }`}
+              >
+                {s.n}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-2 flex gap-4 text-sm font-bold text-muted">
+        <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-river" />Bandi</span>
+        <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-saffron" />Ashtavakra</span>
+      </p>
+      <div className="mt-3 min-h-28" aria-live="polite">
+        <AnimatePresence mode="wait">
+          {current && (
+            <motion.div
+              key={step}
+              initial={reduce ? false : { opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3"
+            >
+              <Character id={current.who} size={56} decorative bob={false} />
+              <p className="text-lg">
+                <strong className="font-display text-2xl">{current.n}</strong>{" "}
+                <strong>({current.who === "vandin" ? "Bandi" : "Ashtavakra"}):</strong> {current.said}
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {finished && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 flex items-center gap-3 rounded-2xl bg-leaf-soft p-4 font-bold">
+            <Grandpa mood="yay" size={64} decorative />
+            <RichText blocks={page.ending} />
+          </motion.div>
+        )}
+        {step === 0 && <p className="text-muted">Tap the glowing step 1 to begin.</p>}
+      </div>
+    </div>
+  );
+}
+
+export function Lights({ page }: { page: LightsPage }) {
+  const [out, setOut] = useState(0);
+  const [final, setFinal] = useState(false);
+  const all = out === page.lights.length;
+  return (
+    <div>
+      <RichText blocks={page.intro} />
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {page.lights.map((l, i) => (
+          <li key={l.label}>
+            <button
+              disabled={i !== out}
+              onClick={() => setOut(out + 1)}
+              className={`flex min-h-14 items-center gap-2 rounded-2xl border-2 px-4 font-bold transition ${
+                i < out ? "border-border bg-surface-2 opacity-60" : i === out ? "border-saffron bg-saffron-soft" : "border-border bg-surface"
+              }`}
+              aria-label={`${l.label}${i < out ? " (asked)" : i === out ? ": tap to ask" : ""}`}
+            >
+              <span aria-hidden className={`text-2xl ${i < out - 1 ? "grayscale" : ""}`}>{l.emoji}</span> {l.label}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div aria-live="polite" className="mt-4 space-y-3">
+        {page.lights.slice(0, out).map((l) => (
+          <motion.div key={l.label} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-1 rounded-2xl bg-surface-2 p-3 text-lg">
+            <p><strong>Janaka:</strong> <Inline text={l.ask} /></p>
+            <p><strong>Yajnavalkya:</strong> <Inline text={l.answer} /></p>
+          </motion.div>
+        ))}
+        {all && (
+          <div className="space-y-3 rounded-2xl bg-[#2b2f6b] p-4 text-[#fff4c9]">
+            <p className="text-lg"><strong>Janaka:</strong> <Inline text={page.finalAsk} /></p>
+            {!final ? (
+              <Button onClick={() => setFinal(true)}>✨ What is left? Think, then tap</Button>
+            ) : (
+              <motion.p initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="font-display text-xl font-bold">
+                <span aria-hidden className="mr-2 drop-shadow-[0_0_12px_#ffe48a]">✨</span>
+                <strong>Yajnavalkya:</strong> <Inline text={page.finalAnswer} />
+              </motion.p>
+            )}
+          </div>
+        )}
+        {final && page.after && <RichText blocks={page.after} />}
+      </div>
+    </div>
+  );
+}
+

@@ -26,7 +26,7 @@ const FRIENDLY: { match: RegExp; reply: GrandpaReply }[] = [
 
 const WELCOME: GrandpaReply = {
   kind: "story",
-  mood: "namaste-wink",
+  mood: "child-namaste",
   text: "Namaste, little one! Ask me anything about Ashtavakra, King Janaka and their stories.",
 };
 

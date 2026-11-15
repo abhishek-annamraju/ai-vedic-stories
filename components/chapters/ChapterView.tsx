@@ -13,9 +13,16 @@ import { ThinkingLamp } from "@/components/ui/ThinkingLamp";
 import { Button, ButtonLink, Pill } from "@/components/ui/Button";
 import { Inline, RichText } from "@/components/ui/RichText";
 import { Grandpa } from "@/components/grandpa/Grandpa";
+import { Narrator } from "@/components/grandpa/Narrator";
+import { OverviewDeck, overviewCards } from "./OverviewDeck";
+import type { GrandpaMood } from "@/lib/grandpa";
+import { AskGrandpaButton } from "@/components/chat/AskGrandpaButton";
 import { useProgress } from "@/lib/progress-store";
 import { useHasMounted } from "@/lib/useHasMounted";
 import type { JourneyStop } from "@/lib/journey";
+
+/** Wrap in quotes unless the line is already a quotation. */
+const quoted = (t: string) => (/^["“]/.test(t) ? t : `“${t}”`);
 
 const STEPS = [
   { key: "context", label: "Where are we?", icon: "🌳" },
@@ -136,9 +143,22 @@ export function ChapterView({ chapter, next }: { chapter: Chapter; next: Journey
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
   const canNext = step !== 3 || thought;
+  const [idea, setIdea] = useState(0);
+  const ideas = overviewCards(chapter.overview);
+  const railMood: GrandpaMood =
+    step === 0 ? "explain" : step === 1 ? ideas[idea]?.mood ?? "teaching" : step === 2 ? "painter" : step === 3 ? (thought ? "idea" : "wondering") : mounted && done ? "proud" : "meditating";
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-6">
+    <article className="mx-auto max-w-[90rem] px-4 py-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)_19rem] lg:gap-8 xl:grid-cols-[18rem_minmax(0,1fr)_22rem]">
+      <aside className="hidden lg:block">
+        <div className="sticky top-24 flex flex-col items-center gap-3">
+          <Narrator mood={railMood} size={240} />
+          <p className="rounded-2xl rounded-tl-sm border-2 border-border bg-surface px-4 py-3 text-center font-display text-lg font-bold leading-snug">
+            <Inline text={quoted(chapter.inOneLine)} />
+          </p>
+        </div>
+      </aside>
+      <div className="min-w-0">
       <Link href="/ashtavakra" className="inline-flex min-h-11 items-center font-bold text-muted hover:text-foreground">
         ← Back to my path
       </Link>
@@ -196,7 +216,7 @@ export function ChapterView({ chapter, next }: { chapter: Chapter; next: Journey
                 </div>
               </div>
               <p className="mt-4 rounded-2xl bg-saffron-soft p-4 font-display text-xl font-bold leading-snug">
-                <span className="sr-only">In one line: </span>“<Inline text={chapter.inOneLine} />”
+                <span className="sr-only">In one line: </span><Inline text={quoted(chapter.inOneLine)} />
               </p>
               <h2 className="mt-5 flex items-center gap-2 font-display text-xl font-extrabold">
                 <Grandpa mood="geography" size={52} decorative /> Where we are in the story
@@ -218,13 +238,15 @@ export function ChapterView({ chapter, next }: { chapter: Chapter; next: Journey
                 <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold">
                   <Grandpa mood="reading" size={60} decorative /> The big idea
                 </h2>
-                <RichText blocks={chapter.overview} className="mt-2" />
+                <div className="mt-3">
+                  <OverviewDeck overview={chapter.overview} index={idea} onIndex={(i) => setIdea(Math.max(0, Math.min(ideas.length - 1, i)))} />
+                </div>
               </div>
               <VerseCards chapter={chapter} />
               {chapter.commentatorNotes.length > 0 && (
                 <details className="rounded-2xl bg-surface-2 p-4">
                   <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-bold">
-                    <Grandpa mood="big-book" size={44} decorative /> What teachers say
+                    <Grandpa mood="notes" size={44} decorative /> What teachers say
                   </summary>
                   <RichText blocks={chapter.commentatorNotes} size="base" className="mt-2" />
                 </details>
@@ -303,6 +325,45 @@ export function ChapterView({ chapter, next }: { chapter: Chapter; next: Journey
           </Button>
         )}
       </nav>
+      </div>
+
+      <aside className="hidden lg:block">
+        <div className="sticky top-24 space-y-4">
+          <div className="card p-4">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-muted">This chapter</p>
+            <div className="mt-2 flex items-end justify-center gap-1 rounded-2xl bg-leaf-soft p-2">
+              <Character id={listenerId} size={70} decorative />
+              <Character id={speakerId} size={84} decorative />
+            </div>
+            <ul className="mt-3 space-y-1 text-sm font-bold">
+              <li>🗣️ {chapter.speaker} speaks{chapter.editionsDiffer && " (editions differ)"}</li>
+              <li>📜 {chapter.verseCount} verses · {chapter.keyVerses.length} key verses here</li>
+              {chapter.altTitles.length > 0 && <li className="text-muted">Also called: {chapter.altTitles.join(" · ")}</li>}
+            </ul>
+          </div>
+          <nav aria-label="Lesson path" className="card p-4">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-muted">Your lesson path</p>
+            <ol className="mt-2 space-y-1">
+              {STEPS.map((s, i) => (
+                <li key={s.key}>
+                  <button
+                    onClick={() => (i <= step || done ? go(i) : undefined)}
+                    disabled={!(i <= step || done)}
+                    aria-current={i === step ? "step" : undefined}
+                    className={clsx("flex min-h-11 w-full items-center gap-2 rounded-xl px-2 text-left font-bold disabled:opacity-50", i === step ? "bg-saffron-soft" : "hover:bg-surface-2")}
+                  >
+                    <span aria-hidden>{i < step ? "✅" : s.icon}</span> {s.label}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className="card flex flex-col items-center gap-2 p-4 text-center">
+            <p className="text-sm font-bold text-muted">Stuck on something?</p>
+            <AskGrandpaButton />
+          </div>
+        </div>
+      </aside>
     </article>
   );
 }

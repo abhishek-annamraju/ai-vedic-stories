@@ -9,7 +9,11 @@ who he really is.
 
 ## What's in it
 
-- **Grandpa** — the storyteller. His 97 stickers (`public/grandpa/`, named moods in `lib/grandpa.ts`) appear
+- **Story cards** — every story is told as a deck of cute sliding cards: a cover, a title card per part, then one
+  card per moment with Grandpa's face for that exact moment (worried, gasping, counting 1-2-3, a happy tear…).
+  Swipe, use ← →, or tap Next. On wide screens Grandpa narrates from the left while the scene, who's in it and a
+  story map sit on the right. Optional “Read it to me” uses the browser's own speech engine.
+- **Grandpa** — the storyteller. His 137 stickers (`public/grandpa/`, named moods in `lib/grandpa.ts`) appear
   wherever the feeling fits: on every story page, reacting inside every chapter picture, in quiz feedback,
   celebrations, settings, the chat and the time-of-day greeting on the home page. A test makes sure every
   sticker is used somewhere. Kids can browse them all in **Grandpa’s sticker book** (`/grandpa`).
@@ -92,7 +96,8 @@ environment variables. Everything except Ask Grandpa works without it.
 
 ## Stickers
 
-The stickers were cut from three sticker sheets with `scripts/slice-stickers.py` using hand-measured boxes
+The stickers were cut from the sticker sheets (sheets 6–8 are tile grids: `scripts/sticker-tiles-sheet{6,7,8}.json`;
+only the 40 new faces were kept) with `scripts/slice-stickers.py` using hand-measured boxes
 (`scripts/sticker-boxes-sheet{1,2,3}.json`), with white backgrounds removed:
 
 ```bash

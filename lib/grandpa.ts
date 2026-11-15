@@ -1,6 +1,6 @@
 /**
  * Grandpa — the storyteller of Grandpa's Story Bag. Every sticker (public/grandpa/*.webp, cut from the
- * three sticker sheets by scripts/slice-stickers.py) gets a named mood here. A test checks that every
+ * sticker sheets by scripts/slice-stickers.py) gets a named mood here. A test checks that every
  * file is registered and that every mood is used somewhere in the app.
  */
 export const GRANDPA = {
@@ -101,6 +101,47 @@ export const GRANDPA = {
   "geography": { src: "/grandpa/s3-33.webp", label: "Grandpa at his globe" },
   "telescope": { src: "/grandpa/s3-34.webp", label: "Grandpa looking through a telescope" },
   "bye": { src: "/grandpa/s3-35.webp", label: "Grandpa waving goodbye" },
+  // Second set (sheets 6–8): story-telling faces.
+  "tell-dramatic": { src: "/grandpa/s8-01.webp", label: "Grandpa telling a story dramatically" },
+  "surprised": { src: "/grandpa/s8-02.webp", label: "Grandpa surprised, hands up" },
+  "oops": { src: "/grandpa/s8-03.webp", label: "Grandpa saying oops" },
+  "drama-cape": { src: "/grandpa/s8-04.webp", label: "Grandpa acting out a fierce scene in a cape" },
+  "courage": { src: "/grandpa/s8-05.webp", label: "Grandpa with a sword and shield" },
+  "quiet-tear": { src: "/grandpa/s8-06.webp", label: "Grandpa shedding a quiet tear" },
+  "king": { src: "/grandpa/s8-07.webp", label: "Grandpa dressed as a king" },
+  "hug-child": { src: "/grandpa/s8-08.webp", label: "Grandpa hugging a child" },
+  "comfort-child": { src: "/grandpa/s8-11.webp", label: "Grandpa comforting a sleepy child" },
+  "skeptical": { src: "/grandpa/s8-12.webp", label: "Grandpa looking unsure" },
+  "explain": { src: "/grandpa/s8-14.webp", label: "Grandpa explaining gently" },
+  "gears": { src: "/grandpa/s8-17.webp", label: "Grandpa thinking hard" },
+  "oh": { src: "/grandpa/s8-20.webp", label: "Grandpa going oh!" },
+  "map": { src: "/grandpa/s8-21.webp", label: "Grandpa with an old map" },
+  "approve": { src: "/grandpa/s8-22.webp", label: "Grandpa nodding with a thumbs up" },
+  "scales": { src: "/grandpa/s8-23.webp", label: "Grandpa holding the scales of fairness" },
+  "arms-crossed": { src: "/grandpa/s8-25.webp", label: "Grandpa content with arms folded" },
+  "lotus": { src: "/grandpa/s8-26.webp", label: "Grandpa with a lotus flower" },
+  "read-with-kids": { src: "/grandpa/s8-29.webp", label: "Grandpa reading to two children" },
+  "child-namaste": { src: "/grandpa/s8-30.webp", label: "Grandpa and a child saying namaste" },
+  "please": { src: "/grandpa/s8-32.webp", label: "Grandpa saying please" },
+  "kid-surprise": { src: "/grandpa/s8-33.webp", label: "Grandpa and a boy surprised" },
+  "jazz-hands": { src: "/grandpa/s8-34.webp", label: "Grandpa wiggling his fingers excitedly" },
+  "counting": { src: "/grandpa/s8-35.webp", label: "Grandpa counting 1, 2, 3" },
+  "party-horn": { src: "/grandpa/s8-37.webp", label: "Grandpa blowing a party horn" },
+  "kite": { src: "/grandpa/s8-41.webp", label: "Grandpa flying a kite" },
+  "sparkler": { src: "/grandpa/s8-42.webp", label: "Grandpa holding a sparkler" },
+  "rain-cloud": { src: "/grandpa/s8-47.webp", label: "Grandpa under a rain cloud" },
+  "rainbow": { src: "/grandpa/s8-48.webp", label: "Grandpa under a rainbow" },
+  "starry-night": { src: "/grandpa/s8-49.webp", label: "Grandpa asleep under the stars" },
+  "heart-eyes": { src: "/grandpa/s7-05.webp", label: "Grandpa with heart eyes" },
+  "bright-idea": { src: "/grandpa/s7-14.webp", label: "Grandpa with a big bright idea" },
+  "yawn": { src: "/grandpa/s7-29.webp", label: "Grandpa yawning" },
+  "dream-mountains": { src: "/grandpa/s7-30.webp", label: "Grandpa dreaming of faraway mountains" },
+  "notes": { src: "/grandpa/s7-36.webp", label: "Grandpa taking notes" },
+  "safe-shield": { src: "/grandpa/s7-41.webp", label: "Grandpa with a safety shield" },
+  "trophy": { src: "/grandpa/s7-42.webp", label: "Grandpa holding a trophy" },
+  "point-with-kid": { src: "/grandpa/s6-31.webp", label: "Grandpa pointing something out to a child" },
+  "wake-up": { src: "/grandpa/s6-46.webp", label: "Grandpa waking up with a stretch" },
+  "armchair": { src: "/grandpa/s6-48.webp", label: "Grandpa resting in his armchair" },
 } as const;
 
 export type GrandpaMood = keyof typeof GRANDPA;

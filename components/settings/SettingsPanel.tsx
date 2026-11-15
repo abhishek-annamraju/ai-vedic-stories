@@ -43,7 +43,7 @@ export function SettingsPanel() {
     <div className="mt-6 space-y-4">
       <section className="card divide-y-2 divide-border px-5">
         <Toggle label="🌙 Night forest" hint="Moonlight, stars and fireflies." on={settings.night} mood={settings.night ? "campfire" : "umbrella"} onChange={(v) => setSetting("night", v)} />
-        <Toggle label="🍃 Calm mode" hint="Stops the trees, birds and clouds from moving." on={settings.calm} mood={settings.calm ? "meditating-glow" : "music"} onChange={(v) => setSetting("calm", v)} />
+        <Toggle label="🍃 Calm mode" hint="Stops the trees, birds and clouds from moving." on={settings.calm} mood={settings.calm ? "meditating-glow" : "armchair"} onChange={(v) => setSetting("calm", v)} />
         <div className="py-4">
           <p className="flex items-center gap-2 font-display text-lg font-bold">
             <Grandpa mood="binoculars" size={56} decorative /> 🔤 Text size

@@ -1,6 +1,7 @@
 import type { CharacterId, SceneId, Source, Story, StoryPage } from "../types";
 import RAW from "./generated/stories.json";
 import type { GrandpaMood } from "../../grandpa";
+import { beatKind, splitBeats } from "../beats";
 
 /**
  * Ashtavakra stories. The words come from content/ashtavakra/0{1,2}-stories-*.md (via
@@ -189,7 +190,7 @@ const GRANDPA_MOODS: Record<string, GrandpaMood[]> = {
   "s01-voice-from-the-womb": ["reading-calm", "gasp", "shocked", "sad-tear"],
   "s02-not-your-fathers-lap": ["reading", "worried", "moved", "brave"],
   "s03-boy-at-the-gate": ["wink-point", "attention", "puzzled", "starstruck"],
-  "s04-the-great-debate": ["brave", "teaching", "music", "hero"],
+  "s04-the-great-debate": ["brave", "teaching", "counting", "hero"],
   "s05-son-of-the-sea": ["attention", "magic", "happy-tear", "delighted"],
   "s06-dancers-who-laughed": ["worried", "meditating", "shocked", "hourglass"],
   "s07-test-in-the-north": ["big-love", "cosy-scarf", "brave", "party"],
@@ -199,6 +200,85 @@ const GRANDPA_MOODS: Record<string, GrandpaMood[]> = {
   "s11-what-is-your-light": ["long-ago", "lantern", "awe-light"],
   "s12-mithila-burning": ["shocked", "big-love", "scroll"],
   "s13-sulabha": ["wondering", "grumpy", "heart-hands", "shh"],
+};
+
+/**
+ * Grandpa's face for every beat (card) of every text page: BEAT_MOODS[story][page][beat]. Pages that are
+ * interactive are empty arrays. The build fails if a page's count doesn't match its beats.
+ */
+const BEAT_MOODS: Record<string, GrandpaMood[][]> = {
+  "s01-voice-from-the-womb": [
+    ["long-ago", "approve", "big-love", "content-glow"],
+    ["heart-eyes", "campfire", "comfort-child", "attention", "oh", "shocked"],
+    ["worried", "drama-cape", "sad-tear"],
+    ["map", "gasp", "quiet-tear", "comfort-child"],
+  ],
+  "s02-not-your-fathers-lap": [
+    ["read-with-kids", "bright-idea", "shh"],
+    ["attention", "hug-child", "oops", "quiet-tear"],
+    ["sad-tear", "moved"],
+    ["courage", "explain", "point-with-kid", "hiker"],
+  ],
+  "s03-boy-at-the-gate": [
+    ["king", "arms-crossed", "scales", "approve"],
+    ["skeptical", "grumpy", "teaching", "starstruck"],
+    [],
+    ["surprised", "worried"],
+  ],
+  "s04-the-great-debate": [
+    ["drama-cape", "courage", "wink-point"],
+    ["counting", "gasp"],
+    [],
+    ["tell-dramatic", "oh", "sparkler", "trophy"],
+  ],
+  "s05-son-of-the-sea": [
+    ["scales", "explain"],
+    ["surprised", "magic"],
+    ["jazz-hands", "happy-tear", "hug-child", "bye"],
+    ["hiker", "point-with-kid", "rainbow", "lotus"],
+  ],
+  "s06-dancers-who-laughed": [
+    ["tell-dramatic", "rain-cloud", "worried", "storybook"],
+    ["meditating", "music", "heart-hands", "please", "approve"],
+    ["gasp", "oops", "grumpy", "hopeful"],
+    ["hourglass"],
+  ],
+  "s07-test-in-the-north": [
+    ["heart-eyes", "map"],
+    ["dream-mountains", "arms-crossed"],
+    ["shh", "worried", "courage", "safe-shield"],
+    ["awe-light", "party-horn"],
+  ],
+  "s08-court-that-laughed": [
+    ["king", "worried", "grumpy"],
+    ["laugh", "wondering"],
+    ["attention", "teaching", "temple-dream"],
+    ["shh", "namaste", "story-magic"],
+  ],
+  "s09-the-kings-dream": [
+    ["yawn", "shocked", "sad-tear", "oops", "gasp"],
+    ["wake-up", "king", "puzzled"],
+    ["gears", "overwhelmed", "wondering", "shrug", "worried"],
+    ["listening", "explain", "bright-idea", "serene"],
+  ],
+  "s10-one-foot-in-the-stirrup": [
+    ["reading", "skeptical", "grumpy"],
+    ["brave", "hiker", "attention", "king"],
+    ["explain", "namaste", "shh", "meditating-glow"],
+    ["happy-tear", "starry-night"],
+  ],
+  "s11-what-is-your-light": [["king", "wink-point"], [], []],
+  "s12-mithila-burning": [
+    ["shocked", "overwhelmed", "serene", "content-glow"],
+    ["skeptical", "big-love"],
+    ["scroll"],
+  ],
+  "s13-sulabha": [
+    ["king", "wondering", "magnifier"],
+    ["magic", "drama-cape"],
+    ["listening", "scales", "hug-world"],
+    ["oh", "shh"],
+  ],
 };
 
 /** Pages rebuilt as interactions. Text is copied verbatim from the markdown page it replaces. */
@@ -318,7 +398,12 @@ function build(raw: RawStory): Story {
       return;
     }
     const [scene, cast, speaker] = stage.pages[i] ?? stage.pages[stage.pages.length - 1];
-    pages.push({ kind: "text", title: p.title, body: p.body, scene, cast, speaker, grandpa: moods[i] });
+    const chunks = splitBeats(p.body);
+    const beatMoods = BEAT_MOODS[raw.id]?.[i] ?? [];
+    if (beatMoods.length !== chunks.length)
+      throw new Error(`${raw.id} page ${i + 1}: ${chunks.length} beats but ${beatMoods.length} moods`);
+    const beats = chunks.map((blocks, b) => ({ blocks, mood: beatMoods[b], kind: beatKind(blocks) }));
+    pages.push({ kind: "text", title: p.title, body: p.body, beats, scene, cast, speaker, grandpa: moods[i] });
   });
   return {
     id: raw.id,

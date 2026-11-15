@@ -18,7 +18,10 @@ export function ThinkingLamp({
   reveal,
   revealMood = "teaching",
   onRevealed,
+  bare = false,
 }: {
+  /** Drop the card frame when the lamp already sits inside a card. */
+  bare?: boolean;
   question: string;
   reveal: string;
   /** Grandpa's face when he gives the answer. */
@@ -36,7 +39,7 @@ export function ThinkingLamp({
   }, [phase]);
 
   return (
-    <section aria-labelledby="think-q" className="card p-5 sm:p-6">
+    <section aria-labelledby="think-q" className={bare ? "" : "card p-5 sm:p-6"}>
       <div className="flex items-start gap-3">
         <Grandpa
           mood={phase === "idle" ? "wondering" : phase === "thinking" ? "pondering-idea" : "idea"}

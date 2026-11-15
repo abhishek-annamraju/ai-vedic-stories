@@ -1,0 +1,45 @@
+{
+ "_comment": "Tile edges for sticker sheet 6: 7 columns x 7 rows of rounded tiles (label column, if any, is skipped).",
+ "tiles": {
+  "cols": [
+   169,
+   328,
+   484,
+   645,
+   805,
+   950,
+   1097,
+   1243
+  ],
+  "rows": [
+   [
+    23,
+    190
+   ],
+   [
+    207,
+    366
+   ],
+   [
+    382,
+    548
+   ],
+   [
+    565,
+    729
+   ],
+   [
+    747,
+    902
+   ],
+   [
+    918,
+    1077
+   ],
+   [
+    1092,
+    1249
+   ]
+  ]
+ }
+}

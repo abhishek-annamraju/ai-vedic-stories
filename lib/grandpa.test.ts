@@ -14,9 +14,10 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("Grandpa stickers", () => {
-  it("registers every sticker cut from the three sheets (24 + 38 + 35)", () => {
+  it("registers every sticker file: all 97 from the first three sheets plus the 40 picked from sheets 6–8", () => {
     const files = readdirSync(join(ROOT, "public/grandpa")).filter((f) => f.endsWith(".webp")).sort();
-    expect(files).toHaveLength(97);
+    expect(files).toHaveLength(137);
+    expect(files.filter((f) => /^s[678]-/.test(f))).toHaveLength(40);
     expect(Object.values(GRANDPA).map((g) => g.src.replace("/grandpa/", "")).sort()).toEqual(files);
     expect(files.filter((f) => f.startsWith("s1-"))).toHaveLength(24);
     expect(files.filter((f) => f.startsWith("s2-"))).toHaveLength(38);
