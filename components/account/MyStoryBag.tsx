@@ -24,8 +24,18 @@ function CodeBadge({ code, big }: { code: StoryCode; big?: boolean }) {
 
 function SignUp() {
   const [name, setName] = useState("");
-  // Three ready-made fun names to tap, so children don't use their real name.
-  const [ideas, setIdeas] = useState(() => [funName(), funName(), funName()]);
+  // Three ready-made one-word names to tap (ones nobody has yet), so children don't use their real name.
+  const [ideas, setIdeas] = useState<string[]>(() => [funName(), funName(), funName()]);
+  const moreIdeas = async () => {
+    const r = await fetch("/api/account/suggest")
+      .then((x) => x.json())
+      .catch(() => null);
+    setIdeas(Array.isArray(r?.names) && r.names.length ? r.names : [funName(), funName(), funName()]);
+  };
+  useEffect(() => {
+    const t = setTimeout(moreIdeas, 0);
+    return () => clearTimeout(t);
+  }, []);
   const [check, setCheck] = useState<{ name: string; ok: boolean; reason?: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -92,12 +102,12 @@ function SignUp() {
     <div className="space-y-4">
       <label className="block">
         <span className="font-display text-lg font-bold">Pick a story name</span>
-        <span className="block text-sm text-muted">Use a fun name — not your real name!</span>
+        <span className="block text-sm text-muted">Just one word — and not your real name!</span>
         <input
           value={name}
-          onChange={(e) => setName(e.target.value.slice(0, 24))}
+          onChange={(e) => setName(e.target.value.replace(/[^A-Za-z0-9]/g, "").slice(0, 14))}
           className={clsx(input, "mt-1")}
-          placeholder="Brave Lotus 7"
+          placeholder="Laddoo"
           autoComplete="off"
           aria-describedby="name-help"
         />
@@ -106,7 +116,7 @@ function SignUp() {
         {message ?? (current?.ok ? "✓ That name is free!" : name ? "Checking…" : "")}
       </p>
       <div>
-        <p className="font-display font-bold">Or tap a name Grandpa made up for you:</p>
+        <p className="font-display font-bold">Or tap a name Grandpa picked for you:</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {ideas.map((idea) => (
             <button
@@ -124,7 +134,7 @@ function SignUp() {
           ))}
           <button
             type="button"
-            onClick={() => setIdeas([funName(), funName(), funName()])}
+            onClick={moreIdeas}
             aria-label="Show me more names"
             className="min-h-11 rounded-full border-2 border-border bg-surface-2 px-4 font-display font-bold"
           >

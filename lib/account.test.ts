@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CODE_WORDS, checkName, formatCode, funName, mergeProgress, nameKey, parseCode, progressOnLogin, randomCode, sanitizeProgress } from "./account";
+import { CODE_WORDS, NAME_WORDS, checkName, formatCode, funName, mergeProgress, nameKey, parseCode, progressOnLogin, randomCode, sanitizeProgress } from "./account";
 
 describe("story codes", () => {
   it("are a simple word and a number from 1 to 99", () => {
@@ -19,16 +19,24 @@ describe("story codes", () => {
 });
 
 describe("story names", () => {
-  it("treat case and spaces as the same name, so nobody can copy an existing one", () => {
-    expect(nameKey("Brave Lotus")).toBe(nameKey("bravelotus"));
-    expect(nameKey("BRAVE  LOTUS")).toBe(nameKey("brave lotus"));
+  it("treat case as the same name, so nobody can copy an existing one", () => {
+    expect(nameKey("Laddoo")).toBe(nameKey("laddoo"));
+    expect(nameKey("LADDOO7")).toBe(nameKey("laddoo7"));
   });
 
-  it("accept fun names and reject short, odd or personal ones", () => {
-    expect(checkName("Brave Lotus 7")).toBeNull();
-    expect(checkName(funName())).toBeNull();
-    for (const bad of ["ab", "x".repeat(21), "7 tigers", "kid@mail.com", "Riya 9876543210", "call 98765", "admin", "Grandpa", "sexy cat"])
+  it("are one easy word (a small number at the end is OK)", () => {
+    for (const ok of ["Laddoo", "Kulfi", "Mango7", "Peacock42"]) expect(checkName(ok), ok).toBeNull();
+    for (const bad of ["ab", "x".repeat(15), "7tigers", "Mango123", "kid@mail.com", "Riya9876543210", "admin", "Grandpa", "sexycat", "Lad-doo"])
       expect(checkName(bad), bad).not.toBeNull();
+  });
+
+  it("suggests only free one-word names", () => {
+    for (let i = 0; i < 100; i++) expect(checkName(funName())).toBeNull();
+    // With every plain word taken, Grandpa adds a small number instead.
+    const allTaken = new Set(NAME_WORDS.map((w) => nameKey(w)));
+    const n = funName(Math.random, allTaken);
+    expect(n).toMatch(/^[A-Za-z]+\d{1,2}$/);
+    expect(allTaken.has(nameKey(n))).toBe(false);
   });
 });
 

@@ -47,7 +47,7 @@ Wikisource (both blocked from the build sandbox) — never fill them in from mem
 
 ## My story bag (saving progress)
 
-`/me` — a child picks a unique story name (checked live; “Brave Lotus” and “bravelotus” count as the same name) and
+`/me` — a child picks a unique one-word story name like “Laddoo” (checked live; Grandpa suggests only free names, adding a small number once a word is taken) and
 the app gives them a very simple code: a picture word and a number, like 🥭 **mango 42**. To open the bag on another
 device they type the name, tap the picture and type the number. Their lotuses merge with the device's and every new
 one is saved.

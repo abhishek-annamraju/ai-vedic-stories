@@ -73,39 +73,55 @@ export function randomCode(rand: () => number = Math.random): StoryCode {
 /* ---------------- usernames ---------------- */
 
 export const NAME_MIN = 3;
-export const NAME_MAX = 20;
+export const NAME_MAX = 14;
 
-/** How a name is compared: case and spacing don't matter, so "Brave Lotus" and "bravelotus" are the same name. */
+/** How a name is compared: case doesn't matter, so "Laddoo" and "laddoo" are the same name. */
 export function nameKey(name: string) {
   return name.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+/** Names are one word: no spaces. */
 export function cleanName(name: string) {
-  return name.replace(/\s+/g, " ").trim();
+  return name.replace(/\s+/g, "").trim();
 }
 
-const NOT_ALLOWED = /\b(admin|grandpa|moderator|teacher|official)\b|f+u+c+k|s+h+i+t|b+i+t+c+h|sex|porn/i;
+const NOT_ALLOWED = /^(admin|grandpa|moderator|teacher|official)|f+u+c+k|s+h+i+t|b+i+t+c+h|sex|porn/i;
 
 /** Returns a friendly reason the name can't be used, or null if it's fine. */
 export function checkName(raw: string): string | null {
   const name = cleanName(raw);
   if (name.length < NAME_MIN) return `Make it at least ${NAME_MIN} letters long.`;
   if (name.length > NAME_MAX) return `Keep it to ${NAME_MAX} letters or fewer.`;
-  if (!/^[A-Za-z][A-Za-z0-9 ]*$/.test(name)) return "Use only letters, numbers and spaces, starting with a letter.";
-  if (nameKey(name).length < NAME_MIN) return `Make it at least ${NAME_MIN} letters long.`;
-  if (/\d{4,}/.test(name) || detectPersonalInfo(name)) return "That looks like a phone number or secret — pick a fun name instead!";
+  if (/\d{3,}/.test(name) || detectPersonalInfo(name)) return "That looks like a phone number or secret — pick a fun name instead!";
+  if (!/^[A-Za-z]+[0-9]{0,2}$/.test(name)) return "Use one word: just letters (a small number at the end is OK).";
   if (NOT_ALLOWED.test(name)) return "Let’s pick a different name.";
   return null;
 }
 
-const FUN_FIRST = ["Brave", "Happy", "Little", "Clever", "Sunny", "Gentle", "Lucky", "Jolly", "Bright", "Kind", "Swift", "Merry"];
-const FUN_SECOND = ["Lotus", "Tiger", "Parrot", "Mango", "Peacock", "Moon", "Star", "Kite", "Elephant", "Monkey", "Owl", "Panda"];
+/** Cute one-word names Grandpa suggests: sweets, fruits, animals and little things — never people's names. */
+export const NAME_WORDS = [
+  "Laddoo", "Jalebi", "Kulfi", "Barfi", "Peda", "Halwa", "Rasgulla", "Samosa", "Pakoda", "Chutney", "Pista", "Kaju",
+  "Badam", "Kheer", "Payasam", "Modak", "Murukku", "Chakli", "Idli", "Dosa", "Vada", "Paneer", "Lassi", "Chikki",
+  "Mango", "Papaya", "Guava", "Jamun", "Chikoo", "Coconut", "Banana", "Lychee", "Cherry", "Berry", "Melon", "Kiwi",
+  "Peacock", "Parrot", "Sparrow", "Myna", "Cuckoo", "Owl", "Swan", "Duck", "Robin", "Kingfisher", "Hornbill", "Pigeon",
+  "Tiger", "Panda", "Koala", "Bunny", "Squirrel", "Elephant", "Monkey", "Deer", "Zebra", "Giraffe", "Turtle", "Dolphin",
+  "Otter", "Penguin", "Hippo", "Camel", "Puppy", "Kitten", "Lamb", "Fox", "Bear", "Butterfly", "Ladybug", "Firefly",
+  "Lotus", "Tulip", "Daisy", "Jasmine", "Marigold", "Sunflower", "Pebble", "Acorn", "Clover", "Maple", "Willow", "Banyan",
+  "Rainbow", "Comet", "Rocket", "Kite", "Drum", "Bell", "Lantern", "Diya", "Rangoli", "Bubble", "Button", "Biscuit",
+  "Cookie", "Cupcake", "Muffin", "Popcorn", "Pickle", "Noodle", "Toffee", "Candy", "Sprinkle", "Snowflake", "Raindrop", "Breeze",
+] as const;
 
-/** A made-up name like "Sunny Peacock 27", so children don't need to use their real name. */
-export function funName(rand: () => number = Math.random) {
-  const a = FUN_FIRST[Math.floor(rand() * FUN_FIRST.length)];
-  const b = FUN_SECOND[Math.floor(rand() * FUN_SECOND.length)];
-  return `${a} ${b} ${1 + Math.floor(rand() * 99)}`;
+/**
+ * A one-word name like "Laddoo". When `taken` is given, picks words nobody has yet; once a word is taken it
+ * gets a small number instead ("Laddoo7"), so suggestions are always free.
+ */
+export function funName(rand: () => number = Math.random, taken: Set<string> = new Set()) {
+  for (let i = 0; i < 40; i++) {
+    const w = NAME_WORDS[Math.floor(rand() * NAME_WORDS.length)];
+    const plain = i < 20 ? w : `${w}${1 + Math.floor(rand() * 99)}`;
+    if (!taken.has(nameKey(plain))) return plain;
+  }
+  return `${NAME_WORDS[0]}${1 + Math.floor(rand() * 99)}`;
 }
 
 /* ---------------- progress ---------------- */
