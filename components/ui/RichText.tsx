@@ -1,10 +1,10 @@
 import { Fragment, type ReactNode } from "react";
 import { clsx } from "clsx";
 
-/** Inline **bold** and *italic* — the only markup the content files use. */
+/** Inline **bold**, *italic* and ~sound effects~ (comic "Grrrr!", "SPLASH!") — the only markup the content uses. */
 export function Inline({ text }: { text: string }) {
   const parts: ReactNode[] = [];
-  const re = /\*\*(.+?)\*\*|\*(.+?)\*/g;
+  const re = /\*\*(.+?)\*\*|\*(.+?)\*|~([^~]+)~/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let k = 0;
@@ -15,8 +15,12 @@ export function Inline({ text }: { text: string }) {
         <strong key={k++} className="font-extrabold">
           {m[1]}
         </strong>
-      ) : (
+      ) : m[2] !== undefined ? (
         <em key={k++}>{m[2]}</em>
+      ) : (
+        <span key={k++} className="sfx">
+          {m[3]}
+        </span>
       )
     );
     last = m.index + m[0].length;

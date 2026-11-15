@@ -43,7 +43,7 @@ export const ANSWER_MOODS = [
 
 /* ---------------- grounding: the app's own content, as plain text ---------------- */
 
-const plain = (blocks: RichText) => blocks.map((b) => b.replace(/\*\*|\*/g, "")).join("\n");
+const plain = (blocks: RichText) => blocks.map((b) => b.replace(/\*\*|\*|~/g, "")).join("\n");
 
 function pageText(p: StoryPage): string {
   switch (p.kind) {

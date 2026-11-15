@@ -65,17 +65,36 @@ export const SAY_LIKE: [RegExp, string][] = [
   [/\bsamadhi\b/gi, "samaadhi"],
 ];
 
+/** Comic sound effects are marked ~like this!~ in the stories. */
+export const SOUND_EFFECT = /~([^~]+)~/g;
+export const soundEffectsIn = (text: string) => [...text.matchAll(SOUND_EFFECT)].map((m) => m[1].trim());
+
+/** Words that tell the narrator HOW a character speaks ("boomed in a deep voice", "whispered"). */
+const VOICE_TAG =
+  /\b(?:in a [a-z, -]*voice|whisper(?:ed|s)?|boom(?:ed|s)?|roar(?:ed|s)?|squeak(?:ed|s)?|growl(?:ed|s)?|thunder(?:ed|s)|bellow(?:ed|s)?|grumbl(?:ed|es)|mutter(?:ed|s)?|snapp?(?:ed|s)|sneer(?:ed|s)?|giggl(?:ed|es)|chuckl(?:ed|es)|squeal(?:ed|s)?|shout(?:ed|s)?|yell(?:ed|s)?|sobb(?:ed|s)|stammer(?:ed|s)?|hiss(?:ed|es)|scoff(?:ed|s)?|huff(?:ed|s)?)\b/i;
+
 export function spokenText(text: string) {
-  return SAY_LIKE.reduce((t, [re, say]) => t.replace(re, say), text);
+  return SAY_LIKE.reduce((t, [re, say]) => t.replace(re, say), text.replace(SOUND_EFFECT, "$1"));
 }
 
-export function narrationInstructions(mood: GrandpaMood | undefined) {
-  return `${PERSONA}\n${MOMENT[feelingOf(mood)]}`;
+/** Acting directions for one card: Grandpa's persona, the feeling of the moment, and any comic effects in it. */
+export function narrationInstructions(mood: GrandpaMood | undefined, text = "") {
+  const lines = [PERSONA, MOMENT[feelingOf(mood)]];
+  const sounds = soundEffectsIn(text);
+  if (sounds.length)
+    lines.push(
+      `Sound effects: ${sounds.map((s) => `"${s}"`).join(", ")}. PERFORM each one as a real, theatrical sound the way a grandpa hamming it up for children would — growl a "Grrr", groan an "Argh", gasp a gasp, laugh a "Ha ha" as a real belly laugh, make a "Splash" or "Whoosh" sound big and wet or windy, gulp a "Gulp". Never read them flatly as words. Then slip straight back into Grandpa's storytelling voice.`
+    );
+  if (VOICE_TAG.test(spokenText(text)))
+    lines.push(
+      "Character voices: when the words say how someone speaks (a deep voice, a whisper, a roar, a squeak, a grumble), give that character's line exactly that voice: big and booming, tiny and squeaky, hushed, grumpy. Exaggerate it playfully, like a comic storyteller."
+    );
+  return lines.join("\n");
 }
 
 /** Small, stable, sync hash (two FNV-1a passes → 16 hex chars). Same result in Node and the browser. */
 export function clipId(text: string, mood: GrandpaMood | undefined) {
-  const s = `${TTS_MODEL}|${TTS_VOICE}|${narrationInstructions(mood)}|${spokenText(text)}`;
+  const s = `${TTS_MODEL}|${TTS_VOICE}|${narrationInstructions(mood, text)}|${spokenText(text)}`;
   let a = 0x811c9dc5;
   let b = 0x01000193 ^ 0x5bd1e995;
   for (let i = 0; i < s.length; i++) {

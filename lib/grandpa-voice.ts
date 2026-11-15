@@ -74,11 +74,25 @@ function wobble(seed: string) {
 
 export function voicePlan(text: string, mood?: GrandpaMood): Phrase[] {
   const base = BASE[feelingOf(mood)];
-  return splitPhrases(text).map(({ text: t, quoted }, i) => {
+  // Comic sound effects (~Grrrr!~) become their own phrases, said bigger and slower.
+  const sounds = new Set([...text.matchAll(/~([^~]+)~/g)].map((m) => m[1].replace(/["“”]/g, "").trim()));
+  const clean = text.replace(/~([^~]+)~/g, (_, s: string) => (/[.!?…]$/.test(s.trim()) ? s : `${s}!`));
+  return splitPhrases(clean).map(({ text: t, quoted }, i) => {
     let { rate, pitch, volume, pauseAfter } = base;
     const w = wobble(`${t}${i}`);
     rate += w;
     pitch += w;
+    if (sounds.has(t) || sounds.has(t.replace(/!$/, ""))) {
+      // Growls and groans go low and slow; everything else (laughs, splashes, gasps) goes big and bright.
+      const low = /^(g+r+|a+r+g+h*|h+m+p*h*|u+g+h+|g+u+l+p+)/i.test(t);
+      return {
+        text: t,
+        rate: +clamp(base.rate - 0.15, 0.6, 1.2).toFixed(2),
+        pitch: +clamp(low ? base.pitch - 0.3 : base.pitch + 0.25, 0.4, 1.4).toFixed(2),
+        volume: 1,
+        pauseAfter: Math.round(pauseAfter + 250),
+      };
+    }
     if (quoted) {
       // Someone in the story is talking: a touch brighter and quicker than Grandpa's narration.
       pitch += 0.12;

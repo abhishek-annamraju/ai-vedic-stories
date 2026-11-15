@@ -16,7 +16,7 @@ for (const d of decks) {
     const add = (text: string, mood: Parameters<typeof clipId>[1]) => {
       if (!text.trim()) return;
       const id = clipId(text, mood);
-      lines.set(id, { id, text: spokenText(text), instructions: narrationInstructions(mood) });
+      lines.set(id, { id, text: spokenText(text), instructions: narrationInstructions(mood, text) });
     };
     add(c.speak, c.mood);
     if (c.body.type === "question") add(toSpeech([c.body.reveal]), d.answerMood);

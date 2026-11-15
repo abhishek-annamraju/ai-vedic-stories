@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CHAPTERS, STORIES } from "./content/ashtavakra";
 import { chapterDeck, storyDeck } from "./deck";
-import { clipId, spokenText } from "./narration";
+import { clipId, narrationInstructions, spokenText } from "./narration";
+import { voicePlan } from "./grandpa-voice";
 import { toSpeech } from "./speech";
 
 const exported: { id: string; text: string }[] = JSON.parse(readFileSync(join(__dirname, "../scripts/voice/narration.json"), "utf8"));
@@ -25,6 +26,18 @@ describe("Grandpa's recorded voice", () => {
   });
 
   it("never sends markdown to the voice", () => {
-    for (const e of exported) expect(e.text, e.text.slice(0, 40)).not.toMatch(/\*\*/);
+    for (const e of exported) expect(e.text, e.text.slice(0, 40)).not.toMatch(/\*\*|~/);
+  });
+
+  it("acts out comic sound effects and character voices", () => {
+    const line = '"~Grrrr!~ Stop right there!" the guard boomed in a deep voice.';
+    expect(spokenText(line)).toBe('"Grrrr! Stop right there!" the guard boomed in a deep voice.');
+    const how = narrationInstructions("grumpy", line);
+    expect(how).toContain('"Grrrr!"');
+    expect(how).toMatch(/Character voices/);
+    expect(narrationInstructions("grumpy", "The king smiled.")).not.toMatch(/Sound effects|Character voices/);
+    // The browser voice says the growl on its own, low and slow.
+    const growl = voicePlan(line, "grumpy").find((p) => p.text === "Grrrr!");
+    expect(growl?.pitch).toBeLessThan(voicePlan("The king smiled.", "grumpy")[0].pitch);
   });
 });
