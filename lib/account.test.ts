@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CODE_WORDS, checkName, formatCode, funName, mergeProgress, nameKey, parseCode, randomCode, sanitizeProgress } from "./account";
+import { CODE_WORDS, checkName, formatCode, funName, mergeProgress, nameKey, parseCode, progressOnLogin, randomCode, sanitizeProgress } from "./account";
 
 describe("story codes", () => {
   it("are a simple word and a number from 1 to 99", () => {
@@ -47,5 +47,28 @@ describe("progress", () => {
     });
     expect(sanitizeProgress({ storiesDone: "s01" })).toBeNull();
     expect(sanitizeProgress(null)).toBeNull();
+  });
+});
+
+describe("progress when a story bag opens on a device", () => {
+  const device = { storiesDone: ["s01"], chaptersDone: [] };
+  const empty = { storiesDone: [], chaptersDone: [] };
+
+  it("a brand-new name does NOT get another child's lotuses", () => {
+    expect(progressOnLogin(device, "rivertiger12", empty, "sunnylotus69")).toEqual({ progress: empty, carried: 0 });
+  });
+
+  it("a guest's own reading comes along when they sign up", () => {
+    expect(progressOnLogin(device, null, empty, "sunnylotus69")).toEqual({ progress: device, carried: 1 });
+  });
+
+  it("the same child keeps everything from both places", () => {
+    const saved = { storiesDone: ["s02"], chaptersDone: [1] };
+    expect(progressOnLogin(device, "sunnylotus69", saved, "sunnylotus69").progress).toEqual({ storiesDone: ["s02", "s01"], chaptersDone: [1] });
+  });
+
+  it("logging in as another child shows only that child's lotuses", () => {
+    const saved = { storiesDone: ["s05"], chaptersDone: [] };
+    expect(progressOnLogin(device, "rivertiger12", saved, "sunnylotus69").progress).toEqual(saved);
   });
 });

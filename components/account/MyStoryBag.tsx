@@ -30,6 +30,8 @@ function SignUp() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [made, setMade] = useState<{ name: string; code: StoryCode } | null>(null);
+  // Lotuses read as a guest on this device before signing up (they come along into the new story bag).
+  const guestLotuses = useProgress((st) => (st.owner ? 0 : st.storiesDone.length + st.chaptersDone.length));
 
   const localProblem = name ? checkName(name) : null;
 
@@ -69,6 +71,11 @@ function SignUp() {
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-4 text-center">
         <Grandpa mood="party-horn" size={140} />
         <p className="font-display text-2xl font-extrabold">Welcome, {made.name}!</p>
+        {guestLotuses > 0 && (
+          <p className="rounded-full bg-leaf-soft px-4 py-1 font-bold">
+            🪷 {guestLotuses} lotus{guestLotuses === 1 ? "" : "es"} you already earned {guestLotuses === 1 ? "is" : "are"} saved too!
+          </p>
+        )}
         <p className="text-lg">Your secret story code is:</p>
         <CodeBadge code={made.code} big />
         <GrandpaSays mood="notes" tone="saffron">
@@ -242,6 +249,8 @@ export function MyStoryBag() {
             variant="soft"
             onClick={async () => {
               await fetch("/api/account/logout", { method: "POST" }).catch(() => {});
+              // The next child on this device starts fresh.
+              useProgress.getState().clearForLogout();
               set({ status: "out" });
             }}
           >

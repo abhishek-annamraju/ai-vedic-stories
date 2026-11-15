@@ -131,3 +131,22 @@ export function sanitizeProgress(raw: unknown): SavedProgress | null {
   const chapters = r.chaptersDone.filter((n): n is number => Number.isInteger(n) && n >= 1 && n <= 100).slice(0, 100);
   return { storiesDone: [...new Set(stories)], chaptersDone: [...new Set(chapters)] };
 }
+
+/**
+ * What to keep when an account opens on this device:
+ *  - the device's lotuses belong to this same account, or to a guest (read before logging in) → merge them in;
+ *  - they belong to a different account → don't mix them: use only this account's saved lotuses.
+ * `carried` is how many of the device's lotuses were added (shown to the child after signing up).
+ */
+export function progressOnLogin(
+  device: SavedProgress,
+  deviceOwner: string | null | undefined,
+  account: SavedProgress,
+  accountKey: string
+): { progress: SavedProgress; carried: number } {
+  if (deviceOwner && deviceOwner !== accountKey) return { progress: account, carried: 0 };
+  const progress = mergeProgress(account, device);
+  const carried =
+    progress.storiesDone.length + progress.chaptersDone.length - (account.storiesDone.length + account.chaptersDone.length);
+  return { progress, carried };
+}

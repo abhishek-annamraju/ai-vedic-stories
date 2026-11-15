@@ -17,6 +17,8 @@ interface Settings {
 
 interface ProgressState {
   storiesDone: string[];
+  /** Whose lotuses these are: an account (its name key), or null for a guest who hasn’t logged in. */
+  owner: string | null;
   chaptersDone: number[];
   settings: Settings;
   /** The latest celebration to show; cleared once shown. Not persisted. */
@@ -27,10 +29,12 @@ interface ProgressState {
   clearCelebration: () => void;
   reset: () => void;
   /** Replace the finished lists (used when progress is loaded from the child’s account). */
-  setDone: (p: { storiesDone: string[]; chaptersDone: number[] }) => void;
+  setDone: (p: { storiesDone: string[]; chaptersDone: number[] }, owner: string | null) => void;
+  /** Logging out: the next reader on this device starts fresh. */
+  clearForLogout: () => void;
 }
 
-type PersistedProgress = Pick<ProgressState, "storiesDone" | "chaptersDone" | "settings">;
+type PersistedProgress = Pick<ProgressState, "storiesDone" | "chaptersDone" | "settings" | "owner">;
 
 // Night is the default: Grandpa tells his stories under the stars.
 const DEFAULT_SETTINGS: Settings = { night: true, calm: false, textSize: "md" };
@@ -38,6 +42,7 @@ const DEFAULT_SETTINGS: Settings = { night: true, calm: false, textSize: "md" };
 export const useProgress = create<ProgressState>()(
   persist(
     (set, get) => ({
+      owner: null,
       storiesDone: [],
       chaptersDone: [],
       settings: DEFAULT_SETTINGS,
@@ -63,7 +68,8 @@ export const useProgress = create<ProgressState>()(
       setSetting: (key, value) => set({ settings: { ...get().settings, [key]: value } }),
       clearCelebration: () => set({ celebration: null }),
       reset: () => set({ storiesDone: [], chaptersDone: [], celebration: null }),
-      setDone: ({ storiesDone, chaptersDone }) => set({ storiesDone, chaptersDone }),
+      setDone: ({ storiesDone, chaptersDone }, owner) => set({ storiesDone, chaptersDone, owner }),
+      clearForLogout: () => set({ storiesDone: [], chaptersDone: [], owner: null, celebration: null }),
     }),
     {
       name: "vedic-stories-progress",
@@ -77,7 +83,8 @@ export const useProgress = create<ProgressState>()(
         if (version < 3) next = { ...next, settings: { ...DEFAULT_SETTINGS, ...next.settings, night: true } };
         return next;
       },
-      partialize: ({ storiesDone, chaptersDone, settings }) => ({
+      partialize: ({ storiesDone, chaptersDone, settings, owner }) => ({
+        owner,
         storiesDone,
         chaptersDone,
         settings,
