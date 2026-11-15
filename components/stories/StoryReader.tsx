@@ -10,6 +10,7 @@ import { SceneArt } from "@/components/scene/SceneArt";
 import { Button, ButtonLink, Pill } from "@/components/ui/Button";
 import { ThinkingLamp } from "@/components/ui/ThinkingLamp";
 import { Character } from "@/components/characters/Character";
+import { Inline, RichText } from "@/components/ui/RichText";
 import { useProgress } from "@/lib/progress-store";
 import { useHasMounted } from "@/lib/useHasMounted";
 import type { JourneyStop } from "@/lib/journey";
@@ -17,21 +18,31 @@ import type { JourneyStop } from "@/lib/journey";
 /* ---------- interactive page kinds ---------- */
 
 function Riddle({ page }: { page: RiddlePage }) {
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState<number[]>([]);
   return (
-    <div>
-      {page.intro && <p className="text-muted">{page.intro}</p>}
-      <p className="mt-1 font-display text-2xl font-bold leading-snug">“{page.question}”</p>
-      {!shown ? (
-        <div className="mt-4">
-          <p className="mb-3 text-muted">Can you guess? Think first, then tap!</p>
-          <Button onClick={() => setShown(true)}>🤔 I have a guess — show me!</Button>
-        </div>
-      ) : (
-        <motion.p aria-live="polite" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-2xl bg-leaf-soft p-4 text-lg">
-          <strong>Ashtavakra:</strong> {page.answer}
-        </motion.p>
-      )}
+    <div className="space-y-5">
+      {page.intro && <RichText blocks={page.intro} />}
+      {page.riddles.map((r, i) => {
+        const open = shown.includes(i);
+        // One riddle at a time: the next appears once the previous answer is revealed.
+        if (i > 0 && !shown.includes(i - 1)) return null;
+        return (
+          <section key={r.label} className="rounded-3xl border-2 border-border bg-surface-2 p-4">
+            <p className="text-sm font-extrabold uppercase tracking-wider text-muted">{r.label}</p>
+            <p className="mt-1 font-display text-xl font-bold leading-snug sm:text-2xl">“{r.question}”</p>
+            {!open ? (
+              <div className="mt-3">
+                <p className="mb-2 font-bold text-muted">Pause and guess before you read on.</p>
+                <Button onClick={() => setShown([...shown, i])}>🤔 I have a guess — show me!</Button>
+              </div>
+            ) : (
+              <motion.div aria-live="polite" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-2xl bg-leaf-soft p-4">
+                <RichText blocks={r.answer} />
+              </motion.div>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }
@@ -43,8 +54,8 @@ function Ladder({ page }: { page: LadderPage }) {
   const finished = step === page.steps.length;
   return (
     <div>
-      <p className="text-lg">{page.intro}</p>
-      <ol className="mt-4 grid grid-cols-7 gap-1.5 sm:grid-cols-13" aria-label="Counting ladder from 1 to 13">
+      <RichText blocks={page.intro} />
+      <ol className="mt-4 grid grid-cols-6 gap-1.5 sm:grid-cols-12" aria-label={`Counting ladder from 1 to ${page.steps.length}`}>
         {page.steps.map((s, i) => {
           const reached = i < step;
           const isNext = i === step;
@@ -60,17 +71,21 @@ function Ladder({ page }: { page: LadderPage }) {
                       ? "border-saffron bg-saffron text-[#3a2210]"
                       : "border-river bg-river text-white"
                     : isNext
-                      ? "border-saffron bg-surface animate-pulse"
+                      ? "animate-pulse border-saffron bg-surface"
                       : "border-border bg-surface-2 text-muted"
                 }`}
               >
-                {s.n === 13 && reached ? "½" : s.n}
+                {s.n}
               </button>
             </li>
           );
         })}
       </ol>
-      <div className="mt-4 min-h-28" aria-live="polite">
+      <p className="mt-2 flex gap-4 text-sm font-bold text-muted">
+        <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-river" />Bandi</span>
+        <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-saffron" />Ashtavakra</span>
+      </p>
+      <div className="mt-3 min-h-28" aria-live="polite">
         <AnimatePresence mode="wait">
           {current && (
             <motion.div
@@ -81,15 +96,16 @@ function Ladder({ page }: { page: LadderPage }) {
             >
               <Character id={current.who} size={56} decorative bob={false} />
               <p className="text-lg">
-                <strong>{current.who === "vandin" ? "Vandin" : "Ashtavakra"}:</strong> {current.said}
+                <strong className="font-display text-2xl">{current.n}</strong>{" "}
+                <strong>({current.who === "vandin" ? "Bandi" : "Ashtavakra"}):</strong> {current.said}
               </p>
             </motion.div>
           )}
         </AnimatePresence>
         {finished && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 rounded-2xl bg-leaf-soft p-4 text-lg font-bold">
-            🎉 {page.ending}
-          </motion.p>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 rounded-2xl bg-leaf-soft p-4 font-bold">
+            <RichText blocks={page.ending} />
+          </motion.div>
         )}
         {step === 0 && <p className="text-muted">Tap the glowing step 1 to begin.</p>}
       </div>
@@ -99,10 +115,11 @@ function Ladder({ page }: { page: LadderPage }) {
 
 function Lights({ page }: { page: LightsPage }) {
   const [out, setOut] = useState(0);
+  const [final, setFinal] = useState(false);
   const all = out === page.lights.length;
   return (
     <div>
-      <p className="text-lg">{page.intro}</p>
+      <RichText blocks={page.intro} />
       <ul className="mt-4 flex flex-wrap gap-2">
         {page.lights.map((l, i) => (
           <li key={l.label}>
@@ -110,23 +127,36 @@ function Lights({ page }: { page: LightsPage }) {
               disabled={i !== out}
               onClick={() => setOut(out + 1)}
               className={`flex min-h-14 items-center gap-2 rounded-2xl border-2 px-4 font-bold transition ${
-                i < out ? "border-border bg-surface-2 opacity-40 grayscale" : i === out ? "border-saffron bg-saffron-soft" : "border-border bg-surface"
+                i < out ? "border-border bg-surface-2 opacity-60" : i === out ? "border-saffron bg-saffron-soft" : "border-border bg-surface"
               }`}
-              aria-label={`${l.label}${i < out ? " (gone)" : i === out ? ": tap to put it out" : ""}`}
+              aria-label={`${l.label}${i < out ? " (asked)" : i === out ? ": tap to ask" : ""}`}
             >
-              <span aria-hidden className="text-2xl">{l.emoji}</span> {l.label}
+              <span aria-hidden className={`text-2xl ${i < out - 1 ? "grayscale" : ""}`}>{l.emoji}</span> {l.label}
             </button>
           </li>
         ))}
       </ul>
-      <div aria-live="polite" className="mt-4 min-h-20">
-        {out > 0 && !all && <p className="text-lg italic">{page.lights[out - 1].question} … Tap the next light.</p>}
-        {all && (
-          <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex items-center gap-3 rounded-2xl bg-[#2b2f6b] p-4 text-[#fff4c9]">
-            <span aria-hidden className="text-4xl drop-shadow-[0_0_12px_#ffe48a]">✨</span>
-            <p className="font-display text-xl font-bold">{page.finalAnswer}</p>
+      <div aria-live="polite" className="mt-4 space-y-3">
+        {page.lights.slice(0, out).map((l) => (
+          <motion.div key={l.label} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-1 rounded-2xl bg-surface-2 p-3 text-lg">
+            <p><strong>Janaka:</strong> <Inline text={l.ask} /></p>
+            <p><strong>Yajnavalkya:</strong> <Inline text={l.answer} /></p>
           </motion.div>
+        ))}
+        {all && (
+          <div className="space-y-3 rounded-2xl bg-[#2b2f6b] p-4 text-[#fff4c9]">
+            <p className="text-lg"><strong>Janaka:</strong> <Inline text={page.finalAsk} /></p>
+            {!final ? (
+              <Button onClick={() => setFinal(true)}>✨ What is left? Think, then tap</Button>
+            ) : (
+              <motion.p initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="font-display text-xl font-bold">
+                <span aria-hidden className="mr-2 drop-shadow-[0_0_12px_#ffe48a]">✨</span>
+                <strong>Yajnavalkya:</strong> <Inline text={page.finalAnswer} />
+              </motion.p>
+            )}
+          </div>
         )}
+        {final && page.after && <RichText blocks={page.after} />}
       </div>
     </div>
   );
@@ -135,7 +165,7 @@ function Lights({ page }: { page: LightsPage }) {
 function PageBody({ page }: { page: StoryPage }) {
   switch (page.kind) {
     case "text":
-      return <p className="text-lg leading-relaxed sm:text-xl">{page.text}</p>;
+      return <RichText blocks={page.body} />;
     case "riddle":
       return <Riddle page={page} />;
     case "ladder":
@@ -179,6 +209,9 @@ export function StoryReader({ story, next }: { story: Story; next: JourneyStop |
           {mounted && done && <Pill tone="saffron">🪷 Finished</Pill>}
         </div>
         <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight sm:text-4xl">{story.title}</h1>
+        <p className="mt-1 font-display text-lg font-bold text-saffron">
+          {story.subtitle} <span className="font-sans text-sm font-bold text-muted">· {story.readingTime} read</span>
+        </p>
       </header>
 
       {/* progress dots */}
@@ -204,6 +237,7 @@ export function StoryReader({ story, next }: { story: Story; next: JourneyStop |
             <div className="card overflow-hidden">
               <SceneArt scene={page.scene} cast={page.cast} speaker={page.speaker} className="h-52 rounded-b-none border-0 border-b-2 sm:h-64" />
               <div className="p-5 sm:p-7">
+                <h2 className="mb-3 font-display text-2xl font-extrabold">{page.title}</h2>
                 <PageBody page={page} />
               </div>
             </div>
@@ -220,17 +254,23 @@ export function StoryReader({ story, next }: { story: Story; next: JourneyStop |
                 <ul className="mt-3 space-y-2">
                   {story.teaches.map((t) => (
                     <li key={t} className="flex gap-2 text-lg">
-                      <span aria-hidden>🪷</span> {t}
+                      <span aria-hidden>🪷</span>
+                      <span>
+                        <Inline text={t} />
+                      </span>
                     </li>
                   ))}
                 </ul>
               </section>
 
               <details className="card p-5">
-                <summary className="min-h-11 cursor-pointer font-display text-lg font-bold">📜 For grown-ups: where this story comes from</summary>
+                <summary className="min-h-11 cursor-pointer font-display text-lg font-bold">📜 Where this story comes from</summary>
                 <div className="mt-3 space-y-3 text-sm">
-                  {story.versionNotes?.map((n) => (
-                    <p key={n} className="rounded-xl bg-surface-2 p-3">{n}</p>
+                  <p className="font-bold">{story.sourceBadge}</p>
+                  {story.versionNotes.map((n) => (
+                    <p key={n} className="rounded-xl bg-surface-2 p-3">
+                      <Inline text={n} />
+                    </p>
                   ))}
                   <ul className="list-disc space-y-1 pl-5">
                     {story.sources.map((s) =>
@@ -245,7 +285,6 @@ export function StoryReader({ story, next }: { story: Story; next: JourneyStop |
                       )
                     )}
                   </ul>
-                  {story.draft && <p className="text-muted">This is a short first retelling — the full story is coming soon.</p>}
                 </div>
               </details>
 

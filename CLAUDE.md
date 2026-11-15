@@ -7,16 +7,19 @@ Apply these automatically to any UI/UX or content work in this repo.
 **Audience:** children (roughly 6–12) learning with a parent or teacher. Everything should feel like a cute,
 warm storybook forest gurukul — rishis, students, trees, rivers, lotuses — never like a dashboard.
 
-**Content is data.** All stories, chapters, glossary and quiz live in `lib/content/<collection>/`. The UI never
-hard-codes teaching text. New collections are added to `lib/content/collections.ts`.
+**Content is data.** Story and chapter words live in `content/<collection>/*.md` (source of truth) and are compiled
+by `npm run content` into `lib/content/<collection>/generated/`. Staging, interactions and visuals are layered on
+in `lib/content/<collection>/*.ts`. The UI never hard-codes teaching text. New collections go in
+`lib/content/collections.ts`.
 
 **Faithfulness rules (non-negotiable):**
 - Retell in our own words: engaging and simple, but never lose the crux of the original.
-- Verse translations come ONLY from John Richards (public domain), quoted exactly. Partial quotes end with "…".
+- Key verses show our own paraphrase. Richards' public-domain wording is added ONLY when fetched from
+  realization.org / Wikisource (or supplied with sources); otherwise it stays TODO. Never reconstruct it from memory.
   Never paste copyrighted modern translations (Nityaswarupananda, Chinmayananda, Byrom, Osho…).
 - Every story shows its source. Later tradition is labelled "Later teaching tale — not in the Mahabharata".
 - Say "leather-workers / cobblers", never the caste term. Present historical attitudes as history, not teaching.
-- Don't invent content. Unknowns are marked (`draft: true`, TODO notes) until the real content arrives.
+- Don't invent content. Interactive pages copy their text verbatim from the markdown (a test enforces this).
 
 **Learning loop:** stories = illustrated pages → think (thinking lamp) → reveal → "what this teaches".
 Chapters = Where are we? → Learn (big idea + key verse) → See it (interactive picture) → Think → Try it.

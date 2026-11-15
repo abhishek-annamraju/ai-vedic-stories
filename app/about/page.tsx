@@ -1,4 +1,4 @@
-import { BOOKS, FREE_TEXTS, STORIES, UNCERTAINTIES, SOURCE_KIND_LABEL } from "@/lib/content/ashtavakra";
+import { BOOKS, FREE_TEXTS, STORIES, UNCERTAINTIES, SOURCE_KIND_LABEL, RICHARDS_TODO } from "@/lib/content/ashtavakra";
 
 export const metadata = { title: "For grown-ups — Gurukul Stories" };
 
@@ -38,9 +38,12 @@ export default function AboutPage() {
       <section className="card p-5">
         <h2 className="font-display text-xl font-extrabold">Translations & honesty about sources</h2>
         <p className="mt-2">
-          Verses are quoted only from John Richards’ English translation, which he gave to the public domain. Everything else is
-          retold in our own words. Every story shows where it comes from, and later teaching tales are labelled{" "}
-          <em>“{SOURCE_KIND_LABEL["later-tradition"]}”</em>.
+          Every key verse is shown in our own plain-English paraphrase. Where we have it, John Richards’ public-domain wording
+          is shown underneath; no other translation is quoted. All stories are retold in original plain English. Every story
+          shows where it comes from, and later teaching tales are labelled <em>“{SOURCE_KIND_LABEL["later-tradition"]}”</em>.
+        </p>
+        <p className="mt-2 text-sm text-muted">
+          Still to add (Richards’ wording, once it can be fetched from the source): verses {RICHARDS_TODO.join(", ")}.
         </p>
         <ul className="mt-3 grid gap-1 text-sm">
           {STORIES.map((s) => (

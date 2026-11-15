@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "content": "node scripts/build-content.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

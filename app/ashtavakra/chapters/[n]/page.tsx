@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/ashtavakra/chapters/[n]">) {
   const { n } = await params;
   const chapter = getChapter(Number(n));
-  return { title: chapter ? `Chapter ${chapter.number}: ${chapter.kidTitle} — Gurukul Stories` : "Gurukul Stories" };
+  return { title: chapter ? `Chapter ${chapter.number}: ${chapter.title} — Gurukul Stories` : "Gurukul Stories" };
 }
 
 export default async function ChapterPage({ params }: PageProps<"/ashtavakra/chapters/[n]">) {

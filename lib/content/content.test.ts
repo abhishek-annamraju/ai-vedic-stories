@@ -1,6 +1,18 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CHAPTERS, GLOSSARY, QUIZ, STORIES, TOTAL_VERSES, searchGlossary } from "./ashtavakra";
+import { RICHARDS } from "./ashtavakra/chapters";
 import { JOURNEY, nextStop, neighbours } from "../journey";
+
+const MD_DIR = join(__dirname, "../../content/ashtavakra");
+const MARKDOWN = readdirSync(MD_DIR)
+  .filter((f) => f.endsWith(".md"))
+  .map((f) => readFileSync(join(MD_DIR, f), "utf8"))
+  .join("\n");
+/** Compare text ignoring markdown emphasis and curly/straight quote differences. */
+const norm = (s: string) => s.replace(/\*+/g, "").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
+const SOURCE = norm(MARKDOWN);
 
 describe("Ashtavakra Gita chapters", () => {
   it("has 20 chapters numbered 1–20 with the canonical verse counts (298 total)", () => {
@@ -15,53 +27,88 @@ describe("Ashtavakra Gita chapters", () => {
     expect(CHAPTERS.filter((c) => c.editionsDiffer).map((c) => c.number)).toEqual([4, 6]);
   });
 
-  it("keeps every key verse inside its chapter and spoken by the chapter's speaker", () => {
+  it("keeps every key verse inside its chapter; only 1.1 is spoken by someone else (Janaka asks)", () => {
     for (const c of CHAPTERS) {
+      expect(c.keyVerses.length).toBeGreaterThan(0);
       for (const v of c.keyVerses) {
         const [ch, verse] = v.ref.split(".").map(Number);
         expect(ch).toBe(c.number);
-        expect(verse).toBeGreaterThanOrEqual(1);
         expect(verse).toBeLessThanOrEqual(c.verseCount);
-        expect(v.speaker).toBe(c.speaker);
+        expect(v.paraphrase.length).toBeGreaterThan(10);
+        if (v.ref !== "1.1") expect(v.speaker).toBe(c.speaker);
+      }
+    }
+    expect(CHAPTERS[0].keyVerses[0]).toMatchObject({ ref: "1.1", speaker: "Janaka" });
+  });
+
+  it("chapter 18 shows its 12 key verses", () => {
+    expect(CHAPTERS[17].keyVerses).toHaveLength(12);
+  });
+
+  it("only attaches Richards excerpts to verses that are key verses", () => {
+    const refs = new Set(CHAPTERS.flatMap((c) => c.keyVerses.map((v) => v.ref)));
+    for (const ref of Object.keys(RICHARDS)) expect(refs.has(ref), ref).toBe(true);
+  });
+
+  it("carries chapter text over from the markdown unchanged", () => {
+    for (const c of CHAPTERS) {
+      for (const t of [c.inOneLine, c.whereWeAre, c.reflection.question, c.reflection.reveal, c.practice.text, c.analogy.text, ...c.keyVerses.map((v) => v.paraphrase)]) {
+        expect(SOURCE, `ch ${c.number}: ${t.slice(0, 40)}`).toContain(norm(t));
       }
     }
   });
 });
 
 describe("stories", () => {
-  it("labels every later-tradition story as not in the Mahabharata", () => {
+  it("has the 13 stories in order", () => {
+    expect(STORIES.map((s) => s.id.slice(0, 3))).toEqual(Array.from({ length: 13 }, (_, i) => `s${String(i + 1).padStart(2, "0")}`));
+  });
+
+  it("labels every later-tradition story with the required badge", () => {
     for (const s of STORIES.filter((s) => s.sourceKind === "later-tradition")) {
-      expect(s.versionNotes?.some((n) => n.includes("not in the Mahabharata"))).toBe(true);
+      expect(s.sourceBadge).toBe("Later teaching tale — not in the Mahabharata");
     }
   });
 
-  it("has unique ids, at least one page, a reflection and a source", () => {
-    expect(new Set(STORIES.map((s) => s.id)).size).toBe(STORIES.length);
+  it("has pages, a reflection, lessons and a source for every story", () => {
     for (const s of STORIES) {
-      expect(s.pages.length).toBeGreaterThan(0);
+      expect(s.pages.length).toBeGreaterThan(1);
       expect(s.reflection.question && s.reflection.reveal).toBeTruthy();
+      expect(s.teaches.length).toBeGreaterThan(0);
       expect(s.sources.length).toBeGreaterThan(0);
     }
   });
 
-  it("never uses the caste slur (uses leather-workers / cobblers instead)", () => {
-    const text = JSON.stringify(STORIES).toLowerCase();
-    expect(text).not.toMatch(/chamar/);
+  it("copies the interactive pages (riddles, counting, lights) word for word from the markdown", () => {
+    const texts: string[] = [];
+    for (const p of STORIES.flatMap((s) => s.pages)) {
+      if (p.kind === "riddle") p.riddles.forEach((r) => texts.push(r.question, ...r.answer.map((a) => a.replace(/^- /, ""))));
+      if (p.kind === "ladder") p.steps.forEach((s) => texts.push(s.said));
+      if (p.kind === "lights") {
+        p.lights.forEach((l) => texts.push(l.ask, l.answer));
+        texts.push(p.finalAsk, p.finalAnswer, ...(p.after ?? []));
+      }
+    }
+    expect(texts.length).toBeGreaterThan(20);
+    for (const t of texts) expect(SOURCE, t).toContain(norm(t).replace(/^"|"$/g, ""));
   });
 
-  it("climbs the counting debate in order from 1 to 13", () => {
+  it("climbs the counting debate from 1 to 12 (thirteen is told on the next page)", () => {
     const ladder = STORIES.flatMap((s) => s.pages).find((p) => p.kind === "ladder");
-    expect(ladder && ladder.kind === "ladder" && ladder.steps.map((s) => s.n)).toEqual(
-      Array.from({ length: 13 }, (_, i) => i + 1)
-    );
+    expect(ladder && ladder.kind === "ladder" && ladder.steps.map((s) => s.n)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
+  });
+
+  it("never uses the caste slur (uses leather-workers / cobblers instead)", () => {
+    expect(JSON.stringify(STORIES).toLowerCase()).not.toMatch(/chamar/);
   });
 });
 
 describe("quiz & glossary", () => {
-  it("every quiz answer index points at a real option", () => {
+  it("every quiz answer index points at a real option, and every story link exists", () => {
     for (const q of QUIZ) {
       expect(q.answer).toBeGreaterThanOrEqual(0);
       expect(q.answer).toBeLessThan(q.options.length);
+      if (q.link) expect(JOURNEY.some((s) => s.href === q.link!.href), q.link.href).toBe(true);
     }
   });
 

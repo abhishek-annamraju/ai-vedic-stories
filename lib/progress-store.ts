@@ -31,6 +31,8 @@ interface ProgressState {
   reset: () => void;
 }
 
+type PersistedProgress = Pick<ProgressState, "storiesDone" | "chaptersDone" | "quizBest" | "settings">;
+
 const DEFAULT_SETTINGS: Settings = { night: false, calm: false, textSize: "md" };
 
 export const useProgress = create<ProgressState>()(
@@ -69,7 +71,12 @@ export const useProgress = create<ProgressState>()(
     }),
     {
       name: "vedic-stories-progress",
-      version: 1,
+      // v2: the stories were replaced with the full retellings (new ids), so old story progress is dropped.
+      version: 2,
+      migrate: (persisted, version) => {
+        const state = persisted as PersistedProgress;
+        return version < 2 ? { ...state, storiesDone: [] } : state;
+      },
       partialize: ({ storiesDone, chaptersDone, quizBest, settings }) => ({
         storiesDone,
         chaptersDone,

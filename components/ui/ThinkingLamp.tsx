@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Button } from "./Button";
 import { Character } from "@/components/characters/Character";
 import type { CharacterId } from "@/lib/content/types";
+import { Inline } from "./RichText";
 
 const THINK_MS = 4000;
 
@@ -37,7 +38,7 @@ export function ThinkingLamp({
     <section aria-labelledby="think-q" className="card p-5 sm:p-6">
       <p className="text-sm font-bold uppercase tracking-wider text-muted">Think about it</p>
       <h2 id="think-q" className="mt-1 font-display text-xl font-bold leading-snug sm:text-2xl">
-        {question}
+        <Inline text={question} />
       </h2>
 
       <label className="mt-4 block text-sm font-bold text-muted" htmlFor="my-idea">
@@ -101,7 +102,7 @@ export function ThinkingLamp({
                     You thought: <span className="italic">“{idea.trim()}”</span>
                   </p>
                 )}
-                <p className="text-lg leading-relaxed">{reveal}</p>
+                <p className="text-lg leading-relaxed"><Inline text={reveal} /></p>
               </div>
             </motion.div>
           )}
