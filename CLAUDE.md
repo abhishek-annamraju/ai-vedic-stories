@@ -20,7 +20,7 @@ by `npm run content` into `lib/content/<collection>/generated/`. Staging, intera
 in `lib/content/<collection>/*.ts`. The UI never hard-codes teaching text. New collections go in
 `lib/content/collections.ts`. Translations (Telugu now, Hindi next) are markdown twins in `content/<collection>/<lang>/`
 with exactly the same structure. In Telugu mode every word changes language except buttons; app words use
-`<T en te>` (`components/ui/T.tsx`). The language switch lives only in the story reader.
+`<T en te>` (`components/ui/T.tsx`). The language switch sits at the top right of every page; Telugu is the default.
 
 **Faithfulness rules (non-negotiable):**
 - Retell in our own words: engaging and simple, but never lose the crux of the original.

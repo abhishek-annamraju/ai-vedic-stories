@@ -12,9 +12,9 @@ export function LogoutButton() {
     <button
       onClick={logOut}
       title={name ? `Log out of ${name}’s story bag` : "Log out"}
-      className="flex min-h-11 items-center gap-1 rounded-full bg-surface-2 px-3 font-display text-sm font-extrabold text-muted ring-2 ring-border transition hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-2"
+      className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full bg-surface-2 px-3 font-display text-sm font-extrabold text-muted ring-2 ring-border transition hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-2"
     >
-      <span aria-hidden>👋</span> Log out
+      <span aria-hidden>👋</span> <span className="max-[430px]:sr-only">Log out</span>
     </button>
   );
 }

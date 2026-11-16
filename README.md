@@ -25,7 +25,8 @@ A story app — no quizzes, no lessons to tick off. Just Grandpa telling stories
 - **Grandpa** — the storyteller, with 137 moods drawn from 118 high-resolution stickers (`public/grandpa/`, `lib/grandpa.ts`). A test makes
   sure every sticker is used somewhere. Kids can browse them all in **Grandpa’s sticker book** (`/grandpa`).
 - **Ask Grandpa** — a chat that answers ONLY questions about the stories and their characters (see below).
-- **My Path** (`/ashtavakra`), **Settings** (night forest, calm mode, text size, reset), **For grown-ups** (sources,
+- **Me** (`/me`): my path of stories and chapters (`#path`), my story bag (`#bag`) and settings (`#settings` —
+  night forest, calm mode, text size, reset). The bottom bar is just Home · Me. **For grown-ups** (sources,
   translation policy, scholarly uncertainties). Progress lives in the browser (`localStorage`).
 
 ## Content
@@ -47,8 +48,8 @@ Wikisource (both blocked from the build sandbox) — never fill them in from mem
 
 ## Languages (English · తెలుగు)
 
-The **EN | తెలుగు** switch sits in the story reader (stories and Gita chapters). **Telugu is the default**; the
-choice is remembered on the device and switches every word in the app to Telugu — stories, chapters, games, Grandpa's voice and replies, the
+The **EN | తె** switch sits at the top right of every page. **Telugu is the default**; the choice is remembered on
+the device and switches every word in the app to Telugu — stories, chapters, games, Grandpa's voice and replies, the
 home page, My Path, Me, the welcome, celebrations and the grown-ups page — **except buttons**, which stay English.
 
 - **Stories and chapters** are markdown twins in `content/ashtavakra/<lang>/` (Telugu: `te/`) with the same pages,

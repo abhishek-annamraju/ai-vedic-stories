@@ -6,6 +6,7 @@ import { TimeOfDayGreeting } from "@/components/grandpa/TimeOfDayGreeting";
 import { AskGrandpaButton } from "@/components/chat/AskGrandpaButton";
 import type { GrandpaMood } from "@/lib/grandpa";
 import { T } from "@/components/ui/T";
+import { PATH_HREF } from "@/lib/routes";
 
 const HOW: { mood: GrandpaMood; title: string; text: string; te: [string, string] }[] = [
   { mood: "big-book", title: "Listen to a story", text: "Grandpa reads it page by page, with pictures.", te: ["కథ విను", "తాతయ్య ఒక్కో పేజీ బొమ్మలతో చదివి వినిపిస్తాడు."] },
@@ -22,7 +23,6 @@ const COMING: { mood: GrandpaMood; label: string; te: string }[] = [
 ];
 
 export default function Home() {
-  const scroll = COLLECTIONS[0];
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
       <section className="card relative overflow-hidden p-6 sm:p-10">
@@ -39,7 +39,7 @@ export default function Home() {
               />
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href={`/${scroll.slug}`}>🎒 Open the story bag</ButtonLink>
+              <ButtonLink href={PATH_HREF}>🎒 Open the story bag</ButtonLink>
               <AskGrandpaButton />
             </div>
           </div>
@@ -75,7 +75,7 @@ export default function Home() {
       </h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {COLLECTIONS.map((c) => (
-          <Link key={c.slug} href={`/${c.slug}`} className="card group flex items-center gap-4 p-5 transition hover:-translate-y-1">
+          <Link key={c.slug} href={PATH_HREF} className="card group flex items-center gap-4 p-5 transition hover:-translate-y-1">
             <Grandpa mood="story-magic" size={96} decorative />
             <div>
               <h3 className="font-display text-2xl font-extrabold group-hover:underline">

@@ -12,7 +12,7 @@ import { Grandpa } from "@/components/grandpa/Grandpa";
 import { Inline, RichText } from "@/components/ui/RichText";
 import { ButtonLink } from "@/components/ui/Button";
 import { Riddle, Ladder, Lights } from "@/components/stories/Interactive";
-import { LanguageToggle } from "@/components/ui/LanguageToggle";
+import { PATH_HREF } from "@/lib/routes";
 import { AnalogyVisual } from "@/components/visuals/AnalogyVisual";
 import { toSpeech, useReadAloud } from "@/lib/useReadAloud";
 
@@ -257,7 +257,7 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
                 </ButtonLink>
               </span>
             )}
-            <ButtonLink href="/ashtavakra" variant="soft">
+            <ButtonLink href={PATH_HREF} variant="soft">
               <span lang="en">All stories</span>
             </ButtonLink>
           </div>
@@ -397,16 +397,14 @@ export function StoryDeck({
       className="mx-auto flex h-[calc(100dvh-4rem-3.5rem-env(safe-area-inset-bottom))] max-w-[100rem] flex-col overflow-hidden px-3 pb-2 pt-2 sm:h-[calc(100dvh-4rem)] sm:px-8 sm:pb-5"
     >
       <div className="flex shrink-0 items-center justify-between gap-2">
-        <Link href="/ashtavakra" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full bg-surface/85 px-3 font-bold text-muted backdrop-blur-sm hover:text-foreground">
-          <span aria-hidden>←</span> <span className="max-[430px]:sr-only">All stories</span>
+        <Link href={PATH_HREF} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full bg-surface/85 px-3 font-bold text-muted backdrop-blur-sm hover:text-foreground">
+          <span aria-hidden>←</span> All stories
         </Link>
-        {/* The story language lives here, on the stories themselves. */}
-        <LanguageToggle />
         <button
           onClick={() => setChatOpen(!chatOpen)}
-          className="inline-flex min-h-11 items-center gap-1 rounded-full bg-surface/85 py-1 pl-1 pr-3 font-display font-extrabold backdrop-blur-sm max-[430px]:pr-1"
+          className="inline-flex min-h-11 items-center gap-1 rounded-full bg-surface/85 py-1 pl-1 pr-3 font-display font-extrabold backdrop-blur-sm"
         >
-          <Grandpa mood="greeting" size={36} decorative /> <span className="max-[430px]:sr-only">Ask Grandpa</span>
+          <Grandpa mood="greeting" size={36} decorative /> Ask Grandpa
         </button>
       </div>
 

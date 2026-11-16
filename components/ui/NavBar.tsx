@@ -5,22 +5,31 @@ import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
 import { Grandpa } from "@/components/grandpa/Grandpa";
 import { LogoutButton } from "@/components/account/LogoutButton";
+import { LanguageToggle } from "./LanguageToggle";
+import { useAccount } from "@/lib/account-store";
 
 const LINKS = [
   { href: "/", label: "Home", icon: "🏡", match: (p: string) => p === "/" },
-  { href: "/ashtavakra", label: "My Path", icon: "🪷", match: (p: string) => p === "/ashtavakra" || p.startsWith("/ashtavakra/stories") || p.startsWith("/ashtavakra/chapters") },
-  { href: "/me", label: "Me", icon: "🎒", match: (p: string) => p.startsWith("/me") || p.startsWith("/settings") },
+  // Me holds my path of stories, my story bag and my settings.
+  { href: "/me", label: "Me", icon: "🎒", match: (p: string) => p.startsWith("/me") || p.startsWith("/settings") || p.startsWith("/ashtavakra") },
 ];
 
 export function NavBar() {
   const pathname = usePathname();
+  const loggedIn = useAccount((s) => s.status === "in");
   return (
     <>
       <header className="sticky top-0 z-30 border-b-2 border-border bg-surface/85 backdrop-blur">
         <nav aria-label="Main" className="mx-auto flex max-w-5xl items-center justify-between px-4 py-2">
           <Link href="/" className="flex items-center gap-2 rounded-xl">
             <Grandpa mood="portrait" size={40} decorative priority />
-            <span className="font-display text-xl font-extrabold leading-none tracking-tight">
+            {/* Narrow phones: a smaller title; hidden only when the Log out button also needs the room. */}
+            <span
+              className={clsx(
+                "font-display text-xl font-extrabold leading-none tracking-tight max-[430px]:text-base",
+                loggedIn ? "max-[399px]:sr-only" : "max-[339px]:sr-only"
+              )}
+            >
               Grandpa’s <span className="text-saffron">Story Bag</span>
             </span>
           </Link>
@@ -44,13 +53,14 @@ export function NavBar() {
               );
             })}
           </ul>
+          <LanguageToggle />
           <LogoutButton />
           </div>
         </nav>
       </header>
       {/* Thumb-friendly tab bar on phones */}
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
-        <ul className="grid grid-cols-3">
+        <ul className="grid grid-cols-2">
           {LINKS.map((l) => {
             const active = l.match(pathname);
             return (

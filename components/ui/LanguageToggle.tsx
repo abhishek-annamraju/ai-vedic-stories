@@ -15,6 +15,7 @@ export function LanguageToggle() {
         <button
           key={l.id}
           lang={l.htmlLang}
+          aria-label={l.label}
           aria-pressed={lang === l.id}
           onClick={() => setSetting("lang", l.id)}
           className={clsx(
@@ -22,7 +23,9 @@ export function LanguageToggle() {
             lang === l.id ? "bg-saffron text-[#3a2210] shadow" : "text-muted hover:text-foreground"
           )}
         >
-          {l.short}
+          {/* Short on narrow phones (EN · తె), full on wider screens (English · తెలుగు). */}
+          <span className="min-[431px]:hidden">{l.short}</span>
+          <span className="max-[430px]:hidden">{l.label}</span>
         </button>
       ))}
     </div>

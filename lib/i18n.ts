@@ -9,5 +9,5 @@ export const DEFAULT_LANG: Lang = "te";
 
 export const LANGUAGES: { id: Lang; label: string; short: string; htmlLang: string }[] = [
   { id: "en", label: "English", short: "EN", htmlLang: "en" },
-  { id: "te", label: "తెలుగు", short: "తెలుగు", htmlLang: "te" },
+  { id: "te", label: "తెలుగు", short: "తె", htmlLang: "te" },
 ];

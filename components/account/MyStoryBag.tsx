@@ -274,7 +274,7 @@ export function MyStoryBag() {
           />
         </p>
         <div className="flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/ashtavakra">Back to my stories →</ButtonLink>
+          <ButtonLink href="#path">Back to my stories →</ButtonLink>
           <Button variant="soft" onClick={logOut}>
             👋 Log out
           </Button>
