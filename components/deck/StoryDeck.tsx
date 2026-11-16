@@ -362,15 +362,15 @@ export function StoryDeck({
   const interactive = card.body.type === "game" || card.body.type === "picture";
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
-    if (info.offset.x < -70 || info.velocity.x < -500) go(index + 1);
-    else if (info.offset.x > 70 || info.velocity.x > 500) go(index - 1);
+    if (info.offset.x < -60 || info.velocity.x < -400) go(index + 1);
+    else if (info.offset.x > 60 || info.velocity.x > 400) go(index - 1);
   };
 
   // A gentle page-turn: the card swings in from the side.
   const variants = {
-    enter: (d: number) => (reduce ? { opacity: 0 } : { opacity: 0, x: d * 140, rotateY: d * -28, rotate: d * 2, scale: 0.94 }),
+    enter: (d: number) => (reduce ? { opacity: 0 } : { opacity: 0, x: d * 160, rotateY: d * -20, rotate: d * 2, scale: 0.95 }),
     center: { opacity: 1, x: 0, rotateY: 0, rotate: 0, scale: 1 },
-    exit: (d: number) => (reduce ? { opacity: 0 } : { opacity: 0, x: d * -140, rotateY: d * 28, rotate: d * -2, scale: 0.94 }),
+    exit: (d: number) => (reduce ? { opacity: 0 } : { opacity: 0, x: d * -260, rotateY: d * 20, rotate: d * -2, scale: 0.95 }),
   };
 
   // Dots: one per part; the current one stretches and fills as Grandpa tells it.
@@ -438,22 +438,24 @@ export function StoryDeck({
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ type: "spring", stiffness: 220, damping: 26 }}
+                transition={{ type: "spring", stiffness: 260, damping: 30, opacity: { duration: 0.22 } }}
+                // The card follows the finger 1:1 and springs home if the swipe is too short; a long enough swipe
+                // sends it off in the same direction (the exit picks up from where the finger left it).
                 drag={!interactive && !reduce ? "x" : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.45}
+                dragSnapToOrigin
+                dragMomentum={false}
                 onDragEnd={onDragEnd}
                 aria-live="polite"
                 aria-roledescription="story card"
                 lang={deck.lang}
                 className={clsx(
-                  "parchment absolute inset-0 flex touch-pan-y flex-col overflow-hidden",
+                  "parchment absolute inset-0 flex touch-pan-y flex-col overflow-hidden will-change-transform",
                   !interactive && "cursor-grab active:cursor-grabbing"
                 )}
               >
                 <VillageSilhouette />
                 {/* The words fit the card; only an unusually long card (a game or picture) scrolls inside it. */}
-                <FitBox className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-8 pb-10 pt-16 sm:px-12 sm:pt-8 lg:px-14">
+                <FitBox className="relative flex min-h-0 flex-1 touch-pan-y flex-col overflow-y-auto overflow-x-hidden overscroll-contain px-8 pb-10 pt-16 sm:px-12 sm:pt-8 lg:px-14">
                   <div className="my-auto">
                   {card.body.type !== "cover" && card.body.type !== "end" && (
                     <div className="mb-2">
