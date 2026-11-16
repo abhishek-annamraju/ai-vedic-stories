@@ -7,18 +7,24 @@ import type { VisualSpec } from "@/lib/content/types";
 import { Button } from "@/components/ui/Button";
 import { Grandpa } from "@/components/grandpa/Grandpa";
 import type { GrandpaMood } from "@/lib/grandpa";
+import { T, useTx } from "@/components/ui/T";
+import { useLang } from "@/lib/useLang";
+import { useHasMounted } from "@/lib/useHasMounted";
 
 /* Every picture is a small experiment: the child changes something, and one sentence underneath says
-   what to notice right now. The thing the chapter points at (screen, gold, sky, ocean…) never changes. */
+   what to notice right now. The thing the chapter points at (screen, gold, sky, ocean…) never changes.
+   Every word is in the reader's language except the buttons, which stay English. */
 
 function Frame({ children, notice, controls, grandpa }: { children: ReactNode; notice: string; controls?: ReactNode; grandpa: GrandpaMood }) {
+  const lang = useLang();
+  const mounted = useHasMounted();
   return (
     <div>
       <div className="relative overflow-hidden rounded-3xl border-2 border-border bg-river-soft">{children}</div>
       {controls && <div className="mt-4 flex flex-wrap items-center gap-3">{controls}</div>}
       <div className="mt-3 flex items-center gap-2 rounded-2xl bg-saffron-soft px-2 py-2">
         <Grandpa mood={grandpa} size={60} />
-        <p aria-live="polite" className="font-display text-lg font-bold">
+        <p aria-live="polite" lang={lang === "te" ? "te" : undefined} data-lang-pending={mounted ? undefined : ""} className="font-display text-lg font-bold">
           {notice}
         </p>
       </div>
@@ -26,7 +32,7 @@ function Frame({ children, notice, controls, grandpa }: { children: ReactNode; n
   );
 }
 
-function Slider({ label, value, onChange, left, right }: { label: string; value: number; onChange: (v: number) => void; left: string; right: string }) {
+function Slider({ label, value, onChange, left, right }: { label: ReactNode; value: number; onChange: (v: number) => void; left: string; right: string }) {
   return (
     <label className="block w-full">
       <span className="font-display font-bold">{label}</span>
@@ -47,23 +53,27 @@ function wavePath(amp: number, bottom = 240) {
 
 /* ---------- Ch 1 · The cinema screen ---------- */
 const FILM = [
-  { emoji: "🔥", label: "A fire!" },
-  { emoji: "🌊", label: "A flood!" },
-  { emoji: "💞", label: "A love story" },
-  { emoji: "⚔️", label: "A war" },
+  { emoji: "🔥", label: "A fire!", te: "మంటలు!" },
+  { emoji: "🌊", label: "A flood!", te: "వరద!" },
+  { emoji: "💞", label: "A love story", te: "ఒక ప్రేమ కథ" },
+  { emoji: "⚔️", label: "A war", te: "ఒక యుద్ధం" },
 ];
 function Screen() {
   const [i, setI] = useState(-1);
   const [shown, setShown] = useState(0);
   const reduce = useReducedMotion();
+  const tx = useTx();
   const film = i >= 0 ? FILM[i] : null;
   return (
     <Frame
       grandpa={!film ? "camera" : "laugh"}
       notice={
         !film
-          ? "The screen is blank. Play the film and watch the screen carefully."
-          : `${film.label} The screen: not burned, not wet, not in love, not hurt. ${shown} scene${shown > 1 ? "s" : ""}, screen unchanged.`
+          ? tx("The screen is blank. Play the film and watch the screen carefully.", "తెర ఖాళీగా ఉంది. సినిమా వేసి తెరను జాగ్రత్తగా చూడు.")
+          : tx(
+              `${film.label} The screen: not burned, not wet, not in love, not hurt. ${shown} scene${shown > 1 ? "s" : ""}, screen unchanged.`,
+              `${film.te} తెర మాత్రం: కాలలేదు, తడవలేదు, ప్రేమలో పడలేదు, దెబ్బ తగలలేదు. ${shown > 1 ? `${shown} సీన్లు అయ్యాయి` : "ఒక్క సీను అయింది"}, తెర అలాగే ఉంది.`
+            )
       }
       controls={
         <>
@@ -89,12 +99,16 @@ function Screen() {
             {film && (
               <motion.div key={i} initial={reduce ? false : { opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={reduce ? undefined : { opacity: 0 }} className="text-center">
                 <div aria-hidden className="text-6xl">{film.emoji}</div>
-                <div className="font-bold text-[#4a2f1b]">{film.label}</div>
+                <div className="font-bold text-[#4a2f1b]">
+                  <T en={film.label} te={film.te} />
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
-        <span className="rounded-full bg-leaf-soft px-3 py-1 text-sm font-bold">You are the screen ✓ still the same</span>
+        <span className="rounded-full bg-leaf-soft px-3 py-1 text-sm font-bold">
+          <T en="You are the screen ✓ still the same" te="నువ్వే ఆ తెర ✓ అలాగే ఉన్నావు" />
+        </span>
       </div>
     </Frame>
   );
@@ -117,20 +131,26 @@ const SHAPES = {
   ),
   "Melt it all": <ellipse cx="200" cy="150" rx="70" ry="22" fill="#e9b832" />,
 } as const;
+const SHAPE_TE: Record<keyof typeof SHAPES, string> = { Bangle: "గాజు", Ring: "ఉంగరం", Necklace: "గొలుసు", "Melt it all": "కరిగిన ముద్ద" };
 function Gold() {
   const [shape, setShape] = useState<keyof typeof SHAPES>("Bangle");
   const reduce = useReducedMotion();
+  const tx = useTx();
   return (
     <Frame
       grandpa={shape === "Melt it all" ? "starstruck" : "ok"}
-      notice={shape === "Melt it all" ? "Melted down: only gold. It was gold all along." : `Shape: ${shape}. Made of: still gold!`}
+      notice={
+        shape === "Melt it all"
+          ? tx("Melted down: only gold. It was gold all along.", "కరిగిస్తే: బంగారం మాత్రమే మిగిలింది. మొదటి నుంచీ అది బంగారమే.")
+          : tx(`Shape: ${shape}. Made of: still gold!`, `ఆకారం: ${SHAPE_TE[shape]}. దేనితో చేసింది: ఇంకా బంగారమే!`)
+      }
       controls={(Object.keys(SHAPES) as (keyof typeof SHAPES)[]).map((s) => (
         <Button key={s} variant={s === shape ? "primary" : "soft"} aria-pressed={s === shape} onClick={() => setShape(s)}>
           {s}
         </Button>
       ))}
     >
-      <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label={`Gold shaped as: ${shape}`}>
+      <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label={tx(`Gold shaped as: ${shape}`, `${SHAPE_TE[shape]} ఆకారంలో బంగారం`)}>
         <rect width="400" height="220" fill="#fff6e0" />
         <AnimatePresence mode="wait">
           <motion.g key={shape} initial={reduce ? false : { scale: 0.2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={reduce ? undefined : { scale: 0.2, opacity: 0 }} style={{ transformOrigin: "200px 110px" }}>
@@ -138,7 +158,7 @@ function Gold() {
           </motion.g>
         </AnimatePresence>
         <rect x="150" y="186" width="100" height="26" rx="13" fill="#e9b832" />
-        <text x="200" y="204" textAnchor="middle" fontSize="13" fontWeight="800" fill="#5a3a10">GOLD ✓</text>
+        <text x="200" y="204" textAnchor="middle" fontSize="13" fontWeight="800" fill="#5a3a10">{tx("GOLD ✓", "బంగారం ✓")}</text>
       </svg>
     </Frame>
   );
@@ -149,23 +169,28 @@ function Space({ mode }: { mode: "room" | "smoke" }) {
   const [down, setDown] = useState(false);
   const [puffs, setPuffs] = useState<number[]>([]);
   const reduce = useReducedMotion();
+  const tx = useTx();
   if (mode === "room") {
     return (
       <Frame
         grandpa={down ? "shrug" : "wondering"}
-        notice={down ? "The walls are gone. Was the space damaged? Not at all — it’s exactly where it was." : "The walls don’t make new space. They just go around space that was already there."}
+        notice={
+          down
+            ? tx("The walls are gone. Was the space damaged? Not at all — it’s exactly where it was.", "గోడలు పోయాయి. ఖాళీ చోటు ఏమైనా పాడైందా? అస్సలు లేదు — అది ఎక్కడ ఉండేదో అక్కడే ఉంది.")
+            : tx("The walls don’t make new space. They just go around space that was already there.", "గోడలు కొత్త చోటును తయారు చేయవు. ముందే ఉన్న ఖాళీ చోటు చుట్టూ నిలబడతాయి, అంతే.")
+        }
         controls={
           <Button onClick={() => setDown(!down)} variant={down ? "soft" : "primary"}>
             {down ? "🧱 Build the room again" : "🔨 Knock down the walls"}
           </Button>
         }
       >
-        <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label={down ? "Open space where the room was" : "A room standing in open space"}>
+        <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label={down ? tx("Open space where the room was", "గది ఉన్న చోట ఇప్పుడు ఖాళీ చోటు") : tx("A room standing in open space", "ఖాళీ చోటులో నిలబడిన ఒక గది")}>
           <rect width="400" height="220" fill="#cdeeff" />
           <rect x="140" y="80" width="120" height="100" fill="#fff" opacity="0.45" />
-          <text x="200" y="135" textAnchor="middle" fontSize="13" fontWeight="700" fill="#2b6f8f">space</text>
-          <text x="60" y="40" fontSize="13" fontWeight="700" fill="#2b6f8f">space</text>
-          <text x="320" y="200" fontSize="13" fontWeight="700" fill="#2b6f8f">space</text>
+          <text x="200" y="135" textAnchor="middle" fontSize="13" fontWeight="700" fill="#2b6f8f">{tx("space", "ఖాళీ చోటు")}</text>
+          <text x="60" y="40" fontSize="13" fontWeight="700" fill="#2b6f8f">{tx("space", "ఖాళీ చోటు")}</text>
+          <text x="320" y="200" fontSize="13" fontWeight="700" fill="#2b6f8f">{tx("space", "ఖాళీ చోటు")}</text>
           {!down ? (
             <g fill="none" stroke="#c07a3f" strokeWidth="8" strokeLinejoin="round">
               <path d="M140 180 V80 L200 40 L260 80 V180" />
@@ -184,10 +209,17 @@ function Space({ mode }: { mode: "room" | "smoke" }) {
     <Frame
       grandpa={puffs.length ? "hug-world" : "wondering"}
      
-      notice={puffs.length === 0 ? "Puff some smoke into the sky. Will the sky get dirty?" : `${puffs.length} puff${puffs.length > 1 ? "s" : ""} of smoke… and the sky is still perfectly clear!`}
+      notice={
+        puffs.length === 0
+          ? tx("Puff some smoke into the sky. Will the sky get dirty?", "ఆకాశంలోకి కొంచెం పొగ ఊదు. ఆకాశం మురికి అవుతుందా?")
+          : tx(
+              `${puffs.length} puff${puffs.length > 1 ? "s" : ""} of smoke… and the sky is still perfectly clear!`,
+              `${puffs.length > 1 ? `${puffs.length} సార్లు` : "ఒక్కసారి"} పొగ ఊదావు… అయినా ఆకాశం ఇంకా పూర్తిగా శుభ్రంగా ఉంది!`
+            )
+      }
       controls={<Button onClick={() => setPuffs([...puffs, Date.now()].slice(-8))}>💨 Puff smoke</Button>}
     >
-      <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label="Clear sky with smoke drifting through">
+      <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label={tx("Clear sky with smoke drifting through", "పొగ తేలిపోతున్న శుభ్రమైన ఆకాశం")}>
         <rect width="400" height="220" fill="#cdeeff" />
         <AnimatePresence>
           {puffs.map((p, i) => (
@@ -195,7 +227,7 @@ function Space({ mode }: { mode: "room" | "smoke" }) {
           ))}
         </AnimatePresence>
         <rect x="270" y="14" width="120" height="28" rx="14" fill="#fff" />
-        <text x="330" y="33" textAnchor="middle" fontSize="13" fontWeight="700" fill="#2f8a4d">Sky: still clear</text>
+        <text x="330" y="33" textAnchor="middle" fontSize="13" fontWeight="700" fill="#2f8a4d">{tx("Sky: still clear", "ఆకాశం: శుభ్రమే")}</text>
       </svg>
     </Frame>
   );
@@ -207,17 +239,25 @@ function Boat() {
   const amp = (wind / 100) * 26;
   const tilt = (wind / 100) * 22;
   const reduce = useReducedMotion();
+  const tx = useTx();
   return (
     <Frame
       grandpa={wind < 40 ? "serene" : "brave"}
-      notice={wind < 40 ? "A gentle breeze. The boat drifts. Deep down, the water is still." : "A storm! Waves crash and the boat rocks — and a hundred feet down, the water is perfectly still."}
-      controls={<Slider label="Storm on the surface" value={wind} onChange={setWind} left="🍃" right="🌪️" />}
+      notice={
+        wind < 40
+          ? tx("A gentle breeze. The boat drifts. Deep down, the water is still.", "చల్లని చిరుగాలి. పడవ మెల్లగా తేలుతోంది. లోతుల్లో నీళ్లు కదలకుండా ఉన్నాయి.")
+          : tx(
+              "A storm! Waves crash and the boat rocks — and a hundred feet down, the water is perfectly still.",
+              "తుఫాను! అలలు ఎగసి పడుతున్నాయి, పడవ ఊగుతోంది — కానీ వంద అడుగుల లోతులో నీళ్లు అస్సలు కదలకుండా ఉన్నాయి."
+            )
+      }
+      controls={<Slider label={<T en="Storm on the surface" te="నీళ్ల పైన తుఫాను" />} value={wind} onChange={setWind} left="🍃" right="🌪️" />}
     >
-      <svg viewBox="0 0 400 240" className="block w-full" role="img" aria-label={`A boat rocking ${Math.round(tilt)} degrees above a calm deep sea`}>
+      <svg viewBox="0 0 400 240" className="block w-full" role="img" aria-label={tx(`A boat rocking ${Math.round(tilt)} degrees above a calm deep sea`, `ప్రశాంతమైన లోతైన సముద్రం పైన ${Math.round(tilt)} డిగ్రీలు ఊగుతున్న పడవ`)}>
         <rect width="400" height="240" fill="#d9f1fa" />
         <path d={wavePath(amp * 0.5)} fill="#4fb3d9" transform="translate(0 -10)" />
         <rect x="0" y="170" width="400" height="70" fill="#1f6f99" />
-        <text x="200" y="215" textAnchor="middle" fontSize="14" fontWeight="800" fill="#d9f1fa">Deep sea: still 😌</text>
+        <text x="200" y="215" textAnchor="middle" fontSize="14" fontWeight="800" fill="#d9f1fa">{tx("Deep sea: still 😌", "లోతైన సముద్రం: ప్రశాంతం 😌")}</text>
         <motion.g style={{ transformOrigin: "200px 110px" }} animate={reduce ? { rotate: tilt / 2 } : { rotate: [-tilt, tilt, -tilt] }} transition={reduce ? { duration: 0 } : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}>
           <path d="M150 100 L250 100 L232 126 L168 126 Z" fill="#9a6a43" />
           <line x1="200" y1="100" x2="200" y2="40" stroke="#5a3a24" strokeWidth="4" />
@@ -229,15 +269,16 @@ function Boat() {
 }
 
 /* ---------- Ch 3, 10 · tap things to let them go ---------- */
-function LetGo({ labels, icon, prompt, centerBefore, centerAfter, settled }: Extract<VisualSpec, { kind: "let-go" }>) {
+function LetGo({ labels, icon, prompt, centerBefore, centerAfter, settled, te }: Extract<VisualSpec, { kind: "let-go" }>) {
   const [gone, setGone] = useState<string[]>([]);
   const left = labels.filter((l) => !gone.includes(l));
   const done = left.length === 0;
   const reduce = useReducedMotion();
+  const tx = useTx();
   return (
     <Frame
       grandpa={done ? "content-glow" : "worried"}
-      notice={done ? settled : `${prompt} ${left.length} left.`}
+      notice={done ? tx(settled, te?.settled ?? settled) : tx(`${prompt} ${left.length} left.`, `${te?.prompt ?? prompt} ఇంకా ${left.length} ఉన్నాయి.`)}
       controls={gone.length > 0 ? <Button variant="soft" onClick={() => setGone([])}>↺ Start again</Button> : null}
     >
       <div className="relative h-60 sm:h-64">
@@ -256,7 +297,7 @@ function LetGo({ labels, icon, prompt, centerBefore, centerAfter, settled }: Ext
                 initial={false}
                 exit={reduce ? { opacity: 0 } : { x: i % 2 ? 300 : -300, opacity: 0 }}
                 transition={{ duration: 0.8 }}
-                aria-label={`${label}. Tap to let it go.`}
+                aria-label={tx(`${label}. Tap to let it go.`, `${label} — ${te?.labels?.[i] ?? label}. వదిలేయడానికి నొక్కు.`)}
               >
                 <span aria-hidden>{icon}</span> {label}
               </motion.button>
@@ -274,10 +315,17 @@ function Sugar() {
   const [stirs, setStirs] = useState(0);
   const reduce = useReducedMotion();
   const MELT = reduce ? 0.2 : 4;
+  const tx = useTx();
   return (
     <Frame
       grandpa={cubes.length === 0 ? "wondering" : stirs > 0 ? "chuckle" : "delighted"}
-      notice={cubes.length === 0 ? "Drop a sugar cube into the warm milk. You don’t need to push it." : stirs > 0 ? "Stirring hard didn’t make it melt any faster. Just let it rest." : "Watch… it melts on its own. No effort needed. That’s “dissolve”."}
+      notice={
+        cubes.length === 0
+          ? tx("Drop a sugar cube into the warm milk. You don’t need to push it.", "గోరువెచ్చని పాలలో ఒక పంచదార ముక్క వెయ్యి. దాన్ని నొక్కాల్సిన పని లేదు.")
+          : stirs > 0
+            ? tx("Stirring hard didn’t make it melt any faster. Just let it rest.", "గట్టిగా కలిపినా అది ఇంకా తొందరగా కరగలేదు. అలా వదిలేయ్, చాలు.")
+            : tx("Watch… it melts on its own. No effort needed. That’s “dissolve”.", "చూడు… అది దానంతట అదే కరిగిపోతోంది. ఏ కష్టమూ అక్కర్లేదు. దాన్నే “కరగడం” అంటారు.")
+      }
       controls={
         <>
           <Button onClick={() => setCubes([...cubes, Date.now()].slice(-4))}>🧊 Drop a sugar cube</Button>
@@ -285,7 +333,7 @@ function Sugar() {
         </>
       }
     >
-      <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label="A cup of warm milk with sugar melting">
+      <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label={tx("A cup of warm milk with sugar melting", "పంచదార కరుగుతున్న గోరువెచ్చని పాల కప్పు")}>
         <rect width="400" height="220" fill="#fff6e0" />
         <path d="M120 60 L280 60 L265 200 L135 200 Z" fill="#fffdf7" stroke="#c9a46a" strokeWidth="5" />
         <path d="M125 90 L275 90 L265 196 L135 196 Z" fill="#fff3dc" />
@@ -306,10 +354,20 @@ function Monkey() {
   const [open, setOpen] = useState(false);
   const [tugs, setTugs] = useState(0);
   const reduce = useReducedMotion();
+  const tx = useTx();
   return (
     <Frame
       grandpa={open ? "chuckle" : tugs > 0 ? "grumpy" : "puzzled"}
-      notice={open ? "The hand slides out. Nothing was holding the monkey — only its own grip." : tugs > 0 ? `Pulled ${tugs} time${tugs > 1 ? "s" : ""}… still stuck! The fist is too big for the jar’s neck.` : "The monkey grabbed the nuts and now its fist is stuck. What will free it?"}
+      notice={
+        open
+          ? tx("The hand slides out. Nothing was holding the monkey — only its own grip.", "చెయ్యి సర్రున బయటికి వచ్చేసింది. కోతిని ఏదీ పట్టుకోలేదు — దాని పట్టే దాన్ని ఆపింది.")
+          : tugs > 0
+            ? tx(
+                `Pulled ${tugs} time${tugs > 1 ? "s" : ""}… still stuck! The fist is too big for the jar’s neck.`,
+                `${tugs > 1 ? `${tugs} సార్లు` : "ఒక్కసారి"} లాగావు… ఇంకా ఇరుక్కునే ఉంది! పిడికిలి జాడీ మూతి కంటే పెద్దగా ఉంది.`
+              )
+            : tx("The monkey grabbed the nuts and now its fist is stuck. What will free it?", "కోతి గింజలను గుప్పిట పట్టింది, ఇప్పుడు దాని పిడికిలి ఇరుక్కుపోయింది. దాన్ని ఏది విడిపిస్తుంది?")
+      }
       controls={
         open ? (
           <Button variant="soft" onClick={() => { setOpen(false); setTugs(0); }}>↺ Grab the nuts again</Button>
@@ -340,8 +398,22 @@ function Monkey() {
 }
 
 /* ---------- Ch 9 · The to-do list that never ends ---------- */
-const CHORES = ["Homework", "Tidy room", "Practise music", "Feed the cat", "Pack bag", "Water plants", "Write to Grandma", "Fold clothes", "Clean shoes", "Read a chapter", "Sweep the porch", "Help with dinner"];
+const CHORES = [
+  { en: "Homework", te: "హోంవర్క్" },
+  { en: "Tidy room", te: "గది సర్దడం" },
+  { en: "Practise music", te: "సంగీతం సాధన" },
+  { en: "Feed the cat", te: "పిల్లికి అన్నం పెట్టడం" },
+  { en: "Pack bag", te: "బ్యాగు సర్దడం" },
+  { en: "Water plants", te: "మొక్కలకు నీళ్లు పోయడం" },
+  { en: "Write to Grandma", te: "అమ్మమ్మకు ఉత్తరం రాయడం" },
+  { en: "Fold clothes", te: "బట్టలు మడతపెట్టడం" },
+  { en: "Clean shoes", te: "బూట్లు తుడవడం" },
+  { en: "Read a chapter", te: "పుస్తకంలో ఒక భాగం చదవడం" },
+  { en: "Sweep the porch", te: "వరండా ఊడ్చడం" },
+  { en: "Help with dinner", te: "రాత్రి వంటలో సాయం చేయడం" },
+];
 function Todo() {
+  const tx = useTx();
   const [items, setItems] = useState(CHORES.slice(0, 3).map((t, i) => ({ t, id: i })));
   const [doneCount, setDone] = useState(0);
   const [next, setNext] = useState(3);
@@ -353,22 +425,32 @@ function Todo() {
   };
   return (
     <Frame
-      grandpa={doneCount === 0 ? "writing" : doneCount > 3 ? "overwhelmed" : "phew"} notice={doneCount === 0 ? "Tick things off the list. When will it be finished?" : `You finished ${doneCount}… and the list has ${items.length} things on it! It never ends. Find peace while doing.`}>
+      grandpa={doneCount === 0 ? "writing" : doneCount > 3 ? "overwhelmed" : "phew"} notice={doneCount === 0 ? tx("Tick things off the list. When will it be finished?", "లిస్టులో పనులకు టిక్ పెట్టు. ఇది ఎప్పుడు అయిపోతుంది?") : tx(`You finished ${doneCount}… and the list has ${items.length} things on it! It never ends. Find peace while doing.`, `నువ్వు ${doneCount} పనులు చేశావు… అయినా లిస్టులో ఇంకా ${items.length} పనులు ఉన్నాయి! ఇది ఎప్పటికీ అయిపోదు. పని చేస్తూనే ప్రశాంతంగా ఉండు.`)}>
       <div className="bg-surface p-4">
-        <p className="font-display text-lg font-extrabold">📝 To do</p>
+        <p className="font-display text-lg font-extrabold">
+          <T en="📝 To do" te="📝 చేయాల్సిన పనులు" />
+        </p>
         <ul className="mt-2 space-y-1.5">
           <AnimatePresence initial={false}>
             {items.slice(0, 6).map((x) => (
               <motion.li key={x.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                 <button onClick={() => tick(x.id)} className="flex min-h-11 w-full items-center gap-3 rounded-xl border-2 border-border bg-surface-2 px-3 text-left font-bold">
-                  <span aria-hidden className="size-5 rounded border-2 border-muted" /> {x.t}
+                  <span aria-hidden className="size-5 rounded border-2 border-muted" /> <T en={x.t.en} te={x.t.te} />
                 </button>
               </motion.li>
             ))}
           </AnimatePresence>
         </ul>
-        {items.length > 6 && <p className="mt-2 text-sm font-bold text-muted">…and {items.length - 6} more</p>}
-        {doneCount > 0 && <p className="mt-3 rounded-xl bg-leaf-soft p-2 text-center font-bold">And I am at peace now, before finishing any of this. 😌</p>}
+        {items.length > 6 && (
+          <p className="mt-2 text-sm font-bold text-muted">
+            <T en={`…and ${items.length - 6} more`} te={`…ఇంకా ${items.length - 6} ఉన్నాయి`} />
+          </p>
+        )}
+        {doneCount > 0 && (
+          <p className="mt-3 rounded-xl bg-leaf-soft p-2 text-center font-bold">
+            <T en="And I am at peace now, before finishing any of this. 😌" te="ఇందులో ఏదీ పూర్తి కాకముందే, నేను ఇప్పుడే ప్రశాంతంగా ఉన్నాను. 😌" />
+          </p>
+        )}
       </div>
     </Frame>
   );
@@ -384,10 +466,17 @@ function Weather() {
   const [sky, setSky] = useState(0);
   const [complain, setComplain] = useState(false);
   const s = SKIES[sky];
+  const tx = useTx();
   return (
     <Frame
       grandpa={complain ? "sad-tear" : sky === 0 ? "wink-point" : "approve"}
-      notice={complain ? "“Why me? It shouldn’t rain!” — the rain didn’t stop. Only the misery got added." : sky === 0 ? "Change the weather. Then try complaining about it." : "The weather happens. You can carry an umbrella — and stay at peace."}
+      notice={
+        complain
+          ? tx("“Why me? It shouldn’t rain!” — the rain didn’t stop. Only the misery got added.", "“నాకే ఎందుకు? వాన పడకూడదు!” — వాన ఆగలేదు. ఇంకో బాధ మాత్రం తోడైంది.")
+          : sky === 0
+            ? tx("Change the weather. Then try complaining about it.", "వాతావరణం మార్చు. తర్వాత దాని గురించి గొణిగి చూడు.")
+            : tx("The weather happens. You can carry an umbrella — and stay at peace.", "వాతావరణం దాని పని అది చేస్తుంది. నువ్వు గొడుగు పట్టుకోవచ్చు — ప్రశాంతంగా ఉండొచ్చు.")
+      }
       controls={
         <>
           {SKIES.map((x, i) => (
@@ -405,7 +494,7 @@ function Weather() {
         <span aria-hidden className="absolute right-6 top-4 text-6xl">{s.emoji}</span>
         <div className="flex flex-col items-center">
           <Grandpa mood={complain ? "grumpy" : sky > 0 ? "umbrella" : "laugh"} size={120} />
-          <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{complain ? "😣 + 😣 misery" : "😌 at peace"}</span>
+          <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{complain ? <T en="😣 + 😣 misery" te="😣 + 😣 బాధ" /> : <T en="😌 at peace" te="😌 ప్రశాంతంగా" />}</span>
         </div>
       </div>
     </Frame>
@@ -415,6 +504,7 @@ function Weather() {
 /* ---------- Ch 12 · Muddy water settling ---------- */
 function Mud() {
   const [mud, setMud] = useState(0.85);
+  const tx = useTx();
   useEffect(() => {
     if (mud <= 0.02) return;
     const t = setTimeout(() => setMud((m) => Math.max(0, m - 0.05)), 250);
@@ -423,10 +513,16 @@ function Mud() {
   return (
     <Frame
       grandpa={mud > 0.6 ? "puzzled" : mud > 0.05 ? "wondering" : "serene"}
-      notice={mud > 0.6 ? "Cloudy! Now… stop stirring, and just watch." : mud > 0.05 ? "The mud is sinking by itself. You don’t have to do anything." : "Clear. It settled all on its own."}
+      notice={
+        mud > 0.6
+          ? tx("Cloudy! Now… stop stirring, and just watch.", "బురదగా ఉంది! ఇప్పుడు… కలపడం ఆపు, ఊరికే చూడు.")
+          : mud > 0.05
+            ? tx("The mud is sinking by itself. You don’t have to do anything.", "బురద దానంతట అదే కిందికి దిగుతోంది. నువ్వు ఏమీ చేయక్కర్లేదు.")
+            : tx("Clear. It settled all on its own.", "తేటగా అయింది. బురదంతా దానంతట అదే అడుగుకు చేరింది.")
+      }
       controls={<Button variant="soft" onClick={() => setMud(Math.min(1, mud + 0.4))}>🥄 Stir harder</Button>}
     >
-      <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label={`A glass of water, ${Math.round(mud * 100)}% cloudy`}>
+      <svg viewBox="0 0 400 220" className="block w-full" role="img" aria-label={tx(`A glass of water, ${Math.round(mud * 100)}% cloudy`, `ఒక గ్లాసు నీళ్లు, ${Math.round(mud * 100)}% బురదగా`)}>
         <rect width="400" height="220" fill="#fff6e0" />
         <path d="M140 30 L260 30 L248 200 L152 200 Z" fill="#d9f1fa" stroke="#9fc4d4" strokeWidth="4" />
         <path d="M143 50 L257 50 L248 198 L152 198 Z" fill="#8a6a43" opacity={mud * 0.85} />
@@ -437,13 +533,19 @@ function Mud() {
 }
 
 /* ---------- Ch 13 · A child at play ---------- */
-function Happily({ actions }: { actions: { label: string; mood: GrandpaMood }[] }) {
+function Happily({ actions, te }: Extract<VisualSpec, { kind: "happily" }>) {
   const [i, setI] = useState<number | null>(null);
   const a = i === null ? null : actions[i];
+  const aTe = i === null || !a ? "" : (te?.options?.[i] ?? a.label);
+  const tx = useTx();
   return (
     <Frame
       grandpa={a ? "silly" : "attention"}
-      notice={a ? `${a.label} — happily. No “Am I doing enough?” Just this.` : "Pick what the child does next. Watch what stays the same."}
+      notice={
+        a
+          ? tx(`${a.label} — happily. No “Am I doing enough?” Just this.`, `${aTe} — సంతోషంగా. “నేను సరిపడా చేస్తున్నానా?” అనే బెంగ లేదు. ఇదొక్కటే.`)
+          : tx("Pick what the child does next. Watch what stays the same.", "చిన్నారి తర్వాత ఏం చేయాలో ఎంచుకో. ఏది మారకుండా ఉందో చూడు.")
+      }
       controls={actions.map((x, k) => (
         <Button key={x.label} variant={k === i ? "primary" : "soft"} aria-pressed={k === i} onClick={() => setI(k)}>
           {x.label}
@@ -456,7 +558,7 @@ function Happily({ actions }: { actions: { label: string; mood: GrandpaMood }[] 
             <Grandpa mood={a ? a.mood : "delighted"} size={130} />
           </motion.div>
         </AnimatePresence>
-        <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{a ? `${a.label} — happy ✓` : "Happy ✓"}</span>
+        <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{a ? <T en={`${a.label} — happy ✓`} te={`${aTe} — సంతోషం ✓`} /> : <T en="Happy ✓" te="సంతోషం ✓" />}</span>
       </div>
     </Frame>
   );
@@ -466,10 +568,18 @@ function Happily({ actions }: { actions: { label: string; mood: GrandpaMood }[] 
 function Dream() {
   const [awake, setAwake] = useState(false);
   const reduce = useReducedMotion();
+  const tx = useTx();
   return (
     <Frame
       grandpa={awake ? "phew" : "sleeping"}
-      notice={awake ? "Awake! No need to escape the tiger or fight it. The whole problem is simply gone — and you’re still here." : "Shh… a dream of a big scary tiger. It feels so real…"}
+      notice={
+        awake
+          ? tx(
+              "Awake! No need to escape the tiger or fight it. The whole problem is simply gone — and you’re still here.",
+              "మెలకువ వచ్చింది! పులి నుంచి పారిపోవాల్సిన పని లేదు, దానితో పోట్లాడాల్సిన పనీ లేదు. సమస్య మొత్తం మాయమైపోయింది — నువ్వు మాత్రం ఇక్కడే ఉన్నావు."
+            )
+          : tx("Shh… a dream of a big scary tiger. It feels so real…", "ష్… పెద్ద భయంకరమైన పులి కల. అది అచ్చం నిజంలాగే అనిపిస్తోంది…")
+      }
       controls={
         <Button onClick={() => setAwake(!awake)} variant={awake ? "soft" : "primary"}>
           {awake ? "😴 Go back to sleep" : "⏰ Wake up!"}
@@ -486,7 +596,7 @@ function Dream() {
         </AnimatePresence>
         <div className="flex flex-col items-center">
           <Grandpa mood={awake ? "wake-up" : "starry-night"} size={130} />
-          <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{awake ? "The dreamer: awake ✓" : "Zzz…"}</span>
+          <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{awake ? <T en="The dreamer: awake ✓" te="కల కన్నవాళ్లు: మేలుకున్నారు ✓" /> : "Zzz…"}</span>
         </div>
       </div>
     </Frame>
@@ -498,10 +608,17 @@ function Sleep() {
   const [tries, setTries] = useState(0);
   const [letGo, setLetGo] = useState(false);
   const awake = Math.min(100, 30 + tries * 15);
+  const tx = useTx();
   return (
     <Frame
       grandpa={letGo ? "sleeping" : tries === 0 ? "attention" : "overwhelmed"}
-      notice={letGo ? "Zzz… Sleep came the moment you stopped trying." : tries === 0 ? "Help the child fall asleep. Try hard!" : `Trying harder… now even MORE awake (${awake}%)!`}
+      notice={
+        letGo
+          ? tx("Zzz… Sleep came the moment you stopped trying.", "Zzz… ప్రయత్నం ఆపిన వెంటనే నిద్ర వచ్చేసింది.")
+          : tries === 0
+            ? tx("Help the child fall asleep. Try hard!", "చిన్నారికి నిద్ర పట్టేలా సాయం చెయ్యి. గట్టిగా ప్రయత్నించు!")
+            : tx(`Trying harder… now even MORE awake (${awake}%)!`, `ఇంకా గట్టిగా ప్రయత్నిస్తున్నావు… ఇప్పుడు ఇంకా ఎక్కువ మెలకువ వచ్చేసింది (${awake}%)!`)
+      }
       controls={
         letGo ? (
           <Button variant="soft" onClick={() => { setLetGo(false); setTries(0); }}>↺ Wake up</Button>
@@ -515,10 +632,10 @@ function Sleep() {
     >
       <div className={clsx("flex h-52 flex-col items-center justify-center gap-3 p-4 transition-colors", letGo ? "bg-[#2b2f6b]" : "bg-[#3f4690]")}>
         <span aria-hidden className="text-7xl">{letGo ? "😴" : tries > 2 ? "😵" : "😳"}</span>
-        <div className="h-3 w-48 overflow-hidden rounded-full bg-white/30" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={letGo ? 0 : awake} aria-label="How awake">
+        <div className="h-3 w-48 overflow-hidden rounded-full bg-white/30" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={letGo ? 0 : awake} aria-label={tx("How awake", "ఎంత మెలకువగా ఉంది")}>
           <div className="h-full rounded-full bg-[#ffd45a] transition-all" style={{ width: `${letGo ? 0 : awake}%` }} />
         </div>
-        <span className="text-sm font-bold text-white">{letGo ? "asleep" : "how awake"}</span>
+        <span className="text-sm font-bold text-white">{letGo ? <T en="asleep" te="నిద్రపోయింది" /> : <T en="how awake" te="ఎంత మెలకువ" />}</span>
       </div>
     </Frame>
   );
@@ -533,10 +650,17 @@ const SKY_THINGS = [
 function Lake() {
   const [things, setThings] = useState<string[]>([]);
   const storm = things.includes("Storm");
+  const tx = useTx();
   return (
     <Frame
       grandpa={storm ? "umbrella" : things.length ? "content-glow" : "daydream"}
-      notice={things.length === 0 ? "Add things to the sky. Watch the lake." : storm ? "The storm ruffles the surface — but deep down, the lake is still and clear." : "The lake shows everything perfectly — without grabbing it or pushing it away."}
+      notice={
+        things.length === 0
+          ? tx("Add things to the sky. Watch the lake.", "ఆకాశంలో ఏమైనా పెట్టు. చెరువును చూడు.")
+          : storm
+            ? tx("The storm ruffles the surface — but deep down, the lake is still and clear.", "తుఫాను పైన నీళ్లను కుదిపేస్తుంది — కానీ లోతుల్లో చెరువు కదలకుండా, తేటగా ఉంది.")
+            : tx("The lake shows everything perfectly — without grabbing it or pushing it away.", "చెరువు అన్నిటినీ చక్కగా చూపిస్తుంది — దేన్నీ పట్టుకోదు, దేన్నీ తోసేయదు.")
+      }
       controls={
         <>
           {SKY_THINGS.map((t) => (
@@ -556,20 +680,28 @@ function Lake() {
             <span key={t.k} className="-scale-y-100 opacity-60">{t.emoji}</span>
           ))}
         </div>
-        <div className="flex h-1/4 items-center justify-center bg-[#1f6f99] font-bold text-[#d9f1fa]">Deep down: still and clear 😌</div>
+        <div className="flex h-1/4 items-center justify-center bg-[#1f6f99] font-bold text-[#d9f1fa]">
+          <T en="Deep down: still and clear 😌" te="లోతుల్లో: కదలకుండా, తేటగా 😌" />
+        </div>
       </div>
     </Frame>
   );
 }
 
 /* ---------- Ch 19 · Pulling out thorns ---------- */
-function Thorns({ labels }: { labels: string[] }) {
+function Thorns({ labels, te }: Extract<VisualSpec, { kind: "thorns" }>) {
   const [pulled, setPulled] = useState<string[]>([]);
   const left = labels.filter((l) => !pulled.includes(l));
+  const tx = useTx();
+  const teOf = (l: string) => te?.labels?.[labels.indexOf(l)] ?? l;
   return (
     <Frame
       grandpa={left.length === 0 ? "phew" : "worried"}
-      notice={left.length === 0 ? "Ahh. All the thorns are out. You can still think — the thoughts just don’t stab any more." : `Each opinion we cling to is a little thorn. Pull them out! ${left.length} left.`}
+      notice={
+        left.length === 0
+          ? tx("Ahh. All the thorns are out. You can still think — the thoughts just don’t stab any more.", "హమ్మయ్య. ముళ్లన్నీ బయటికి వచ్చేశాయి. నువ్వు ఇంకా ఆలోచించొచ్చు — ఆ ఆలోచనలు ఇక గుచ్చుకోవు, అంతే.")
+          : tx(`Each opinion we cling to is a little thorn. Pull them out! ${left.length} left.`, `మనం గట్టిగా పట్టుకునే ప్రతి అభిప్రాయం ఒక చిన్న ముల్లు. వాటిని పీకేయ్! ఇంకా ${left.length} ఉన్నాయి.`)
+      }
       controls={pulled.length > 0 ? <Button variant="soft" onClick={() => setPulled([])}>↺ Start again</Button> : null}
     >
       <div className="flex flex-col items-center gap-3 p-4">
@@ -577,9 +709,11 @@ function Thorns({ labels }: { labels: string[] }) {
         <div className="flex flex-wrap justify-center gap-2">
           {labels.map((l) =>
             pulled.includes(l) ? (
-              <span key={l} className="rounded-full bg-leaf-soft px-4 py-2 text-sm font-bold line-through opacity-70">🌿 {l}</span>
+              <span key={l} className="rounded-full bg-leaf-soft px-4 py-2 text-sm font-bold line-through opacity-70">
+                🌿 <T en={l} te={teOf(l)} />
+              </span>
             ) : (
-              <button key={l} onClick={() => setPulled([...pulled, l])} className="min-h-11 rounded-full border-2 border-[#b9465a] bg-lotus-soft px-4 py-2 font-bold" aria-label={`Thorn: ${l}. Pull it out with the tweezers.`}>
+              <button key={l} onClick={() => setPulled([...pulled, l])} className="min-h-11 rounded-full border-2 border-[#b9465a] bg-lotus-soft px-4 py-2 font-bold" aria-label={tx(`Thorn: ${l}. Pull it out with the tweezers.`, `ముల్లు: ${l} — ${teOf(l)}. పట్టకారుతో పీకేయ్.`)}>
                 🌵 {l} <span aria-hidden>· pull</span>
               </button>
             )
@@ -591,19 +725,27 @@ function Thorns({ labels }: { labels: string[] }) {
 }
 
 /* ---------- Ch 20 · After the play ---------- */
-const ROLES: { role: string; mood: GrandpaMood }[] = [
-  { role: "the king", mood: "king" },
-  { role: "the beggar", mood: "please" },
-  { role: "the sage", mood: "meditating" },
+const ROLES: { role: string; te: string; mood: GrandpaMood }[] = [
+  { role: "the king", te: "రాజు", mood: "king" },
+  { role: "the beggar", te: "బిచ్చగాడు", mood: "please" },
+  { role: "the sage", te: "ఋషి", mood: "meditating" },
 ];
 function Play() {
   const [i, setI] = useState(0);
   const [curtain, setCurtain] = useState(false);
   const r = ROLES[i];
+  const tx = useTx();
   return (
     <Frame
       grandpa={curtain ? "ta-da" : "sparkle-wink"}
-      notice={curtain ? "The curtain falls. “Were you the king or the beggar?” The actor smiles — the question no longer applies." : `The actor is playing ${r.role}. Change the role, then let the curtain fall.`}
+      notice={
+        curtain
+          ? tx(
+              "The curtain falls. “Were you the king or the beggar?” The actor smiles — the question no longer applies.",
+              "తెర పడింది. “నువ్వు రాజువా, బిచ్చగాడివా?” నటుడు నవ్వుతాడు — ఇక ఆ ప్రశ్నకు అర్థమే లేదు."
+            )
+          : tx(`The actor is playing ${r.role}. Change the role, then let the curtain fall.`, `నటుడు ఇప్పుడు ${r.te} వేషం వేస్తున్నాడు. వేషం మార్చు, తర్వాత తెర దించు.`)
+      }
       controls={
         curtain ? (
           <Button variant="soft" onClick={() => setCurtain(false)}>🎭 Raise the curtain</Button>
@@ -619,7 +761,7 @@ function Play() {
         {!curtain && <div aria-hidden className="absolute inset-x-0 top-0 h-6 bg-[#b9465a]" />}
         <div className="flex flex-col items-center">
           <Grandpa mood={curtain ? "namaste" : r.mood} size={130} />
-          <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{curtain ? "The actor, as themselves ✓" : `Playing ${r.role}`}</span>
+          <span className="rounded-full bg-surface px-3 py-1 text-sm font-bold">{curtain ? <T en="The actor, as themselves ✓" te="నటుడు, తనలాగే తాను ✓" /> : <T en={`Playing ${r.role}`} te={`${r.te} వేషంలో`} />}</span>
         </div>
       </div>
     </Frame>
@@ -649,7 +791,7 @@ export function AnalogyVisual({ spec }: { spec: VisualSpec }) {
     case "mud":
       return <Mud />;
     case "happily":
-      return <Happily actions={spec.actions} />;
+      return <Happily {...spec} />;
     case "dream":
       return <Dream />;
     case "sleep":
@@ -657,7 +799,7 @@ export function AnalogyVisual({ spec }: { spec: VisualSpec }) {
     case "lake":
       return <Lake />;
     case "thorns":
-      return <Thorns labels={spec.labels} />;
+      return <Thorns {...spec} />;
     case "play":
       return <Play />;
   }

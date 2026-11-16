@@ -19,7 +19,8 @@ never store chats, keep answers child-safe. Any change here needs a test in `lib
 by `npm run content` into `lib/content/<collection>/generated/`. Staging, interactions and visuals are layered on
 in `lib/content/<collection>/*.ts`. The UI never hard-codes teaching text. New collections go in
 `lib/content/collections.ts`. Translations (Telugu now, Hindi next) are markdown twins in `content/<collection>/<lang>/`
-with exactly the same structure; only the stories change language, never the app's controls.
+with exactly the same structure. In Telugu mode every word changes language except buttons; app words use
+`<T en te>` (`components/ui/T.tsx`). The language switch lives only in the story reader.
 
 **Faithfulness rules (non-negotiable):**
 - Retell in our own words: engaging and simple, but never lose the crux of the original.

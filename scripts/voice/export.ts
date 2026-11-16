@@ -6,11 +6,15 @@
  */
 import { CHAPTERS, STORIES } from "../../lib/content/ashtavakra";
 import { STORIES_TE } from "../../lib/content/ashtavakra/stories.te";
+import { CHAPTERS_TE } from "../../lib/content/ashtavakra/chapters.te";
 import { chapterDeck, storyDeck } from "../../lib/deck";
 import { clipId, narrationInstructions, spokenText } from "../../lib/narration";
 import { toSpeech } from "../../lib/speech";
 
-const decks = [...STORIES.map((s) => storyDeck(s)), ...STORIES_TE.map((s) => storyDeck(s, "te")), ...CHAPTERS.map(chapterDeck)];
+const decks = [
+  ...STORIES.map((s) => storyDeck(s)), ...STORIES_TE.map((s) => storyDeck(s, "te")), ...CHAPTERS.map((c) => chapterDeck(c)),
+  ...CHAPTERS_TE.map((c) => chapterDeck(c, "te", CHAPTERS.find((e) => e.number === c.number))),
+];
 const lines = new Map<string, { id: string; text: string; instructions: string }>();
 for (const d of decks) {
   for (const c of d.cards) {

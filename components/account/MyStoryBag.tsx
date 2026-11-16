@@ -3,12 +3,15 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { clsx } from "clsx";
+import { logOut } from "@/lib/account-actions";
 import { Grandpa, GrandpaSays } from "@/components/grandpa/Grandpa";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { checkName, funName } from "@/lib/account";
 import { useAccount } from "@/lib/account-store";
 import { useProgress } from "@/lib/progress-store";
 import { syncAfterLogin } from "./AccountSync";
+import { T } from "@/components/ui/T";
+import { accountMessage } from "@/lib/account-messages";
 
 const input = "block min-h-12 w-full rounded-2xl border-2 border-border bg-surface px-4 text-lg font-bold";
 
@@ -80,16 +83,28 @@ function SignUp() {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-4 text-center">
         <Grandpa mood="party-horn" size={140} />
-        <p className="font-display text-2xl font-extrabold">Welcome, {made.name}!</p>
+        <p className="font-display text-2xl font-extrabold">
+          <T en={`Welcome, ${made.name}!`} te={`స్వాగతం, ${made.name}!`} />
+        </p>
         {guestLotuses > 0 && (
           <p className="rounded-full bg-leaf-soft px-4 py-1 font-bold">
-            🪷 {guestLotuses} lotus{guestLotuses === 1 ? "" : "es"} you already earned {guestLotuses === 1 ? "is" : "are"} saved too!
+            🪷{" "}
+            <T
+              en={`${guestLotuses} lotus${guestLotuses === 1 ? "" : "es"} you already earned ${guestLotuses === 1 ? "is" : "are"} saved too!`}
+              te={`నువ్వు ఇప్పటికే పూయించిన ${guestLotuses} తామర పువ్వులు కూడా దాచిపెట్టాం!`}
+            />
           </p>
         )}
-        <p className="text-lg">Your story name is:</p>
+        <p className="text-lg">
+          <T en="Your story name is:" te="నీ కథల పేరు:" />
+        </p>
         <NameBadge name={made.name} />
         <GrandpaSays mood="notes" tone="saffron">
-          Remember it! On any phone or computer, just type <strong>{made.name}</strong> to open your story bag.
+          <T
+            md
+            en={`Remember it! On any phone or computer, just type **${made.name}** to open your story bag.`}
+            te={`గుర్తు పెట్టుకో! ఏ ఫోన్‌లో అయినా, కంప్యూటర్‌లో అయినా **${made.name}** అని టైప్ చేస్తే చాలు, నీ కథల సంచి తెరుచుకుంటుంది.`}
+          />
         </GrandpaSays>
         <Button variant="leaf" onClick={() => syncAfterLogin()}>
           ✅ Let’s read!
@@ -101,8 +116,12 @@ function SignUp() {
   return (
     <div className="space-y-4">
       <label className="block">
-        <span className="font-display text-lg font-bold">Pick a story name</span>
-        <span className="block text-sm text-muted">Just one word — and not your real name!</span>
+        <span className="font-display text-lg font-bold">
+          <T en="Pick a story name" te="ఒక కథల పేరు ఎంచుకో" />
+        </span>
+        <span className="block text-sm text-muted">
+          <T en="Just one word — and not your real name!" te="ఒక్క మాటే — నీ అసలు పేరు మాత్రం కాదు!" />
+        </span>
         <input
           value={name}
           onChange={(e) => setName(e.target.value.replace(/[^A-Za-z0-9]/g, "").slice(0, 14))}
@@ -113,10 +132,20 @@ function SignUp() {
         />
       </label>
       <p id="name-help" aria-live="polite" className={clsx("min-h-6 font-bold", message ? "text-[#c0392b]" : current?.ok ? "text-leaf" : "text-muted")}>
-        {message ?? (current?.ok ? "✓ That name is free!" : name ? "Checking…" : "")}
+        {message ? (
+          <T en={message} te={accountMessage(message, "te")} />
+        ) : current?.ok ? (
+          <T en="✓ That name is free!" te="✓ ఆ పేరు ఖాళీగా ఉంది!" />
+        ) : name ? (
+          <T en="Checking…" te="చూస్తున్నా…" />
+        ) : (
+          ""
+        )}
       </p>
       <div>
-        <p className="font-display font-bold">Or tap a name Grandpa picked for you:</p>
+        <p className="font-display font-bold">
+          <T en="Or tap a name Grandpa picked for you:" te="లేదంటే తాతయ్య నీ కోసం ఎంచిన పేరు నొక్కు:" />
+        </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {ideas.map((idea) => (
             <button
@@ -147,7 +176,11 @@ function SignUp() {
           {busy ? "Making…" : "Make my story bag →"}
         </Button>
       </div>
-      {error && <p className="font-bold text-[#c0392b]">{error}</p>}
+      {error && (
+        <p className="font-bold text-[#c0392b]">
+          <T en={error} te={accountMessage(error, "te")} />
+        </p>
+      )}
     </div>
   );
 }
@@ -184,7 +217,9 @@ function LogIn() {
       }}
     >
       <label className="block">
-        <span className="font-display text-lg font-bold">Your story name</span>
+        <span className="font-display text-lg font-bold">
+          <T en="Your story name" te="నీ కథల పేరు" />
+        </span>
         <input
           value={name}
           onChange={(e) => setName(e.target.value.replace(/[^A-Za-z0-9 ]/g, "").slice(0, 24))}
@@ -195,7 +230,7 @@ function LogIn() {
         />
       </label>
       <p aria-live="polite" className="min-h-6 font-bold text-[#c0392b]">
-        {error}
+        {error && <T en={error} te={accountMessage(error, "te")} />}
       </p>
       <Button type="submit" disabled={!name.trim() || busy}>
         {busy ? "Opening…" : "Open my story bag →"}
@@ -208,7 +243,6 @@ function LogIn() {
 
 export function MyStoryBag() {
   const { status, name } = useAccount();
-  const set = useAccount((s) => s.set);
   const lotuses = useProgress((s) => s.storiesDone.length + s.chaptersDone.length);
 
   if (status === "loading") return <div className="card mt-6 h-64" aria-busy="true" />;
@@ -217,7 +251,10 @@ export function MyStoryBag() {
     return (
       <div className="card mt-6 p-6">
         <GrandpaSays mood="armchair" tone="saffron">
-          Saving to an account isn’t switched on yet. Don’t worry — your lotuses are saved on this device!
+          <T
+            en="Saving to an account isn’t switched on yet. Don’t worry — your lotuses are saved on this device!"
+            te="ఇంకా అకౌంట్‌లో దాచే ఏర్పాటు మొదలవలేదు. దిగులు పడకు — నీ తామర పువ్వులు ఈ ఫోన్‌లో భద్రంగా ఉన్నాయి!"
+          />
         </GrandpaSays>
       </div>
     );
@@ -226,21 +263,19 @@ export function MyStoryBag() {
     return (
       <div className="card mt-6 flex flex-col items-center gap-4 p-6 text-center">
         <Grandpa mood="hug-child" size={150} />
-        <p className="font-display text-3xl font-extrabold">Hello, {name}!</p>
+        <p className="font-display text-3xl font-extrabold">
+          <T en={`Hello, ${name}!`} te={`హలో, ${name}!`} />
+        </p>
         <p className="text-lg">
-          🪷 {lotuses} lotus{lotuses === 1 ? "" : "es"} saved in your story bag. They’ll be here on any device you open it on.
+          🪷{" "}
+          <T
+            en={`${lotuses} lotus${lotuses === 1 ? "" : "es"} saved in your story bag. They’ll be here on any device you open it on.`}
+            te={`నీ కథల సంచిలో ${lotuses} తామర పువ్వులు దాచి ఉన్నాయి. ఏ ఫోన్‌లో తెరిచినా అవి అక్కడే ఉంటాయి.`}
+          />
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <ButtonLink href="/ashtavakra">Back to my stories →</ButtonLink>
-          <Button
-            variant="soft"
-            onClick={async () => {
-              await fetch("/api/account/logout", { method: "POST" }).catch(() => {});
-              // The next child on this device starts fresh.
-              useProgress.getState().clearForLogout();
-              set({ status: "out" });
-            }}
-          >
+          <Button variant="soft" onClick={logOut}>
             👋 Log out
           </Button>
         </div>

@@ -284,12 +284,19 @@ body {
 :is(p, li):lang(te) {
   line-height: 1.7;
 }
+/* Telugu letters join into clusters; wide letter-spacing pulls them apart. */
+:is(.tracking-wide, .tracking-wider, .tracking-widest, .tracking-tight):lang(te) {
+  letter-spacing: normal;
+}
 /* Telugu has no italic letters; slanting them looks broken, so emphasis stays upright and a touch bolder. */
 :is(em, i, .italic):lang(te) {
   font-style: normal;
   font-weight: 600;
 }
 /* Before the saved language loads, a Telugu reader sees the card frame but not a flash of English words. */
+:root[data-lang="te"] [data-lang-pending] {
+  visibility: hidden;
+}
 :root[data-lang="te"] .lang-pending article {
   visibility: hidden;
 }

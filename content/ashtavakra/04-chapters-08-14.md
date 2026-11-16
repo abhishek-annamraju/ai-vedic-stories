@@ -188,7 +188,7 @@ Each verse offers one "understanding" that brings peace:
 - **inOneLine:** Janaka describes how his body, speech and mind gradually grew quiet, and how he now simply abides.
 
 ### Where we are in the story
-Janaka speaks again, with four chapters in a row (12 to 14, and later 19 and 20). These are like journal entries: he describes what has changed in him.
+Janaka speaks again, for three chapters in a row (12 to 14), and he will speak again in 19 and 20. These are like journal entries: he describes what has changed in him.
 
 ### Overview
 Janaka describes a gradual settling:

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { clsx } from "clsx";
 import { Grandpa, GrandpaSays } from "./Grandpa";
 import { GRANDPA, GRANDPA_MOODS, type GrandpaMood } from "@/lib/grandpa";
+import { T } from "@/components/ui/T";
 
 /** Every face Grandpa can make. Tap one to see how he feels. */
 export function StickerBook() {
@@ -12,10 +13,15 @@ export function StickerBook() {
     <div>
       <div className="sticky top-16 z-10 mt-3 rounded-3xl bg-surface/95 p-2 backdrop-blur" aria-live="polite">
         <GrandpaSays mood={picked} size={96} tone="saffron">
-          {GRANDPA[picked].label}!
+          <T en={`${GRANDPA[picked].label}!`} te={`${GRANDPA[picked].te}!`} />
         </GrandpaSays>
       </div>
-      <p className="mt-3 text-muted">Grandpa has {GRANDPA_MOODS.length} faces. Tap one to see how he feels.</p>
+      <p className="mt-3 text-muted">
+        <T
+          en={`Grandpa has ${GRANDPA_MOODS.length} faces. Tap one to see how he feels.`}
+          te={`తాతయ్యకి ${GRANDPA_MOODS.length} ముఖాలు ఉన్నాయి. ఆయనకి ఎలా అనిపిస్తోందో చూడాలంటే ఒకదాన్ని నొక్కు.`}
+        />
+      </p>
       <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-8">
         {GRANDPA_MOODS.map((m) => (
           <li key={m}>

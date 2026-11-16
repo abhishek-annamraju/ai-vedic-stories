@@ -107,6 +107,14 @@ export interface KeyVerse {
   sanskritIAST?: string;
 }
 
+/** Telugu words for a picture's own text, in the same order as the English (`options` follows `actions`). */
+export interface VisualTelugu {
+  prompt?: string;
+  labels?: string[];
+  settled?: string;
+  options?: string[];
+}
+
 /** Which interactive picture to show for a chapter. See `components/visuals/`. */
 export type VisualSpec =
   | { kind: "screen" }
@@ -121,17 +129,18 @@ export type VisualSpec =
       centerBefore: string;
       centerAfter: string;
       settled: string;
+      te?: VisualTelugu;
     }
   | { kind: "sugar" }
   | { kind: "monkey" }
   | { kind: "todo" }
   | { kind: "weather" }
   | { kind: "mud" }
-  | { kind: "happily"; actions: { label: string; mood: GrandpaMood }[] }
+  | { kind: "happily"; actions: { label: string; mood: GrandpaMood }[]; te?: VisualTelugu }
   | { kind: "dream" }
   | { kind: "sleep" }
   | { kind: "lake" }
-  | { kind: "thorns"; labels: string[] }
+  | { kind: "thorns"; labels: string[]; te?: VisualTelugu }
   | { kind: "play" };
 
 export interface Chapter {
@@ -167,4 +176,6 @@ export interface Collection {
   subtitle: string;
   blurb: string;
   available: boolean;
+  /** The same words in Telugu. */
+  te?: { title: string; subtitle: string; blurb: string };
 }

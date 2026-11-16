@@ -12,6 +12,7 @@ import { Grandpa } from "@/components/grandpa/Grandpa";
 import { Inline, RichText } from "@/components/ui/RichText";
 import { ButtonLink } from "@/components/ui/Button";
 import { Riddle, Ladder, Lights } from "@/components/stories/Interactive";
+import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { AnalogyVisual } from "@/components/visuals/AnalogyVisual";
 import { toSpeech, useReadAloud } from "@/lib/useReadAloud";
 
@@ -71,10 +72,10 @@ function Sparkles() {
 
 function PartLabel({ deck, card }: { deck: Deck; card: Card }) {
   return (
-    <div className="flex items-center justify-center gap-2 text-[var(--card-accent)]" aria-hidden lang="en">
+    <div className="flex items-center justify-center gap-2 text-[var(--card-accent)]" aria-hidden>
       <span className="h-px w-8 bg-current sm:w-14" />
       <span className="rounded-full bg-[var(--card-chip)] px-3 py-0.5 font-display text-sm font-extrabold text-[var(--card-chip-ink)]">
-        Part {card.part + 1} of {deck.parts.length}
+        {deck.lang === "te" ? `భాగం ${card.part + 1} / ${deck.parts.length}` : `Part ${card.part + 1} of ${deck.parts.length}`}
       </span>
       <span className="h-px w-8 bg-current sm:w-14" />
     </div>
@@ -91,6 +92,7 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
   next?: { href: string; title: string };
 }) {
   const b = card.body;
+  const te = deck.lang === "te";
   const title = <h2 className="text-center font-story-title text-2xl font-bold leading-tight sm:text-[2rem] xl:text-[2.4rem]">{deck.parts[card.part]}</h2>;
   const prose = "font-story text-lg leading-relaxed sm:text-[1.4rem] lg:text-[1.65rem] xl:text-[1.8rem]";
 
@@ -99,7 +101,7 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
       return (
         <div className="relative py-4 text-center">
           <Sparkles />
-          <p className="font-display text-base font-extrabold uppercase tracking-widest text-[var(--card-accent)]" lang="en">Grandpa opens his story bag…</p>
+          <p className="font-display text-base font-extrabold uppercase tracking-widest text-[var(--card-accent)]">{te ? "తాతయ్య కథల సంచి తెరుస్తున్నాడు…" : "Grandpa opens his story bag…"}</p>
           <h1 className="mt-3 font-story-title text-4xl font-bold leading-tight sm:text-5xl">{b.title}</h1>
           <Flourish />
           <p className="font-story text-xl italic sm:text-2xl">
@@ -158,11 +160,11 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
       return (
         <div className="text-center">
           <p className="font-display text-sm font-extrabold uppercase tracking-widest text-[var(--card-accent)]">
-            Verse {b.ref} · {b.who} says
+            {te ? `శ్లోకం ${b.ref} · ${b.who === "Janaka" ? "జనకుడు" : "అష్టావక్రుడు"} చెబుతున్నాడు` : `Verse ${b.ref} · ${b.who} says`}
           </p>
           <Flourish />
           <p className="mx-auto max-w-2xl font-story text-2xl leading-relaxed sm:text-[1.7rem]">{b.paraphrase}</p>
-          {b.richards && <p className="mx-auto mt-4 max-w-xl font-story text-base italic text-[var(--card-muted)]">“{b.richards}” — John Richards</p>}
+          {b.richards && <p lang="en" className="mx-auto mt-4 max-w-xl font-story text-base italic text-[var(--card-muted)]">“{b.richards}” — John Richards</p>}
           {b.iast && (
             <p lang="sa-Latn" className="mx-auto mt-3 max-w-xl font-story text-sm italic text-[var(--card-muted)]">
               {b.iast}
@@ -184,7 +186,7 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
     case "question":
       return (
         <div className="text-center">
-          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-[var(--card-accent)]" lang="en">Grandpa asks you</p>
+          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-[var(--card-accent)]">{te ? "తాతయ్య అడుగుతున్నాడు" : "Grandpa asks you"}</p>
           <Flourish />
           <p className="mx-auto max-w-2xl font-story text-2xl font-semibold leading-snug sm:text-[1.8rem]">
             <Inline text={b.question} />
@@ -225,7 +227,7 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
     case "try":
       return (
         <div className="text-center">
-          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-[var(--card-accent)]" lang="en">Try this today</p>
+          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-[var(--card-accent)]">{te ? "ఈ రోజు ఇది చేసి చూడు" : "Try this today"}</p>
           <h2 className="mt-1 font-story-title text-3xl font-bold">{b.title}</h2>
           <Flourish />
           <p className={clsx(prose, "mx-auto max-w-2xl")}>
@@ -243,7 +245,7 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
           <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 10, delay: 0.3 }} className="text-6xl" aria-hidden>
             🪷
           </motion.p>
-          <p className="mt-2 font-story text-xl" lang="en">{completed ? "A lotus has bloomed on your path!" : "A lotus blooms on your path!"}</p>
+          <p className="mt-2 font-story text-xl">{te ? "నీ దారిలో ఒక తామర పువ్వు పూసింది!" : completed ? "A lotus has bloomed on your path!" : "A lotus blooms on your path!"}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {next && (
               <span className="inline-flex items-center gap-2">
@@ -395,14 +397,16 @@ export function StoryDeck({
       className="mx-auto flex h-[calc(100dvh-4rem-3.5rem-env(safe-area-inset-bottom))] max-w-[100rem] flex-col overflow-hidden px-3 pb-2 pt-2 sm:h-[calc(100dvh-4rem)] sm:px-8 sm:pb-5"
     >
       <div className="flex shrink-0 items-center justify-between gap-2">
-        <Link href="/ashtavakra" className="inline-flex min-h-11 items-center rounded-full bg-surface/85 px-3 font-bold text-muted backdrop-blur-sm hover:text-foreground">
-          ← All stories
+        <Link href="/ashtavakra" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full bg-surface/85 px-3 font-bold text-muted backdrop-blur-sm hover:text-foreground">
+          <span aria-hidden>←</span> <span className="max-[430px]:sr-only">All stories</span>
         </Link>
+        {/* The story language lives here, on the stories themselves. */}
+        <LanguageToggle />
         <button
           onClick={() => setChatOpen(!chatOpen)}
-          className="inline-flex min-h-11 items-center gap-1 rounded-full bg-surface/85 py-1 pl-1 pr-3 font-display font-extrabold backdrop-blur-sm"
+          className="inline-flex min-h-11 items-center gap-1 rounded-full bg-surface/85 py-1 pl-1 pr-3 font-display font-extrabold backdrop-blur-sm max-[430px]:pr-1"
         >
-          <Grandpa mood="greeting" size={36} decorative /> Ask Grandpa
+          <Grandpa mood="greeting" size={36} decorative /> <span className="max-[430px]:sr-only">Ask Grandpa</span>
         </button>
       </div>
 

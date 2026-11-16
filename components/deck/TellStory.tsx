@@ -8,7 +8,7 @@ import { useProgress } from "@/lib/progress-store";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { useLang } from "@/lib/useLang";
 import type { Lang } from "@/lib/i18n";
-import { storyTitle } from "@/lib/story-titles";
+import { chapterTitle, storyTitle } from "@/lib/story-titles";
 import { StoryDeck } from "./StoryDeck";
 
 type Next = { href: string; title: string } | undefined;
@@ -21,8 +21,7 @@ export function TellStory({ story, translations, next }: { story: Story; transla
   const lang = useLang();
   const told = translations[lang] ?? story;
   const deck = useMemo(() => storyDeck(told, translations[lang] ? lang : "en"), [told, translations, lang]);
-  const nextId = next?.href.match(/\/stories\/([^/]+)$/)?.[1];
-  const nextTold = next && nextId && translations[lang] ? { ...next, title: storyTitle(nextId, lang, { title: next.title, subtitle: "" }).title } : next;
+  const nextTold = nextIn(next, lang, !!translations[lang]);
   const mounted = useHasMounted();
   const done = useProgress((s) => s.storiesDone.includes(story.id));
   const completeStory = useProgress((s) => s.completeStory);
@@ -36,11 +35,32 @@ export function TellStory({ story, translations, next }: { story: Story; transla
   );
 }
 
-export function TellChapter({ chapter, next }: { chapter: Chapter; next: Next }) {
-  const deck = useMemo(() => chapterDeck(chapter), [chapter]);
+export function TellChapter({ chapter, translations, next }: { chapter: Chapter; translations: Partial<Record<Lang, Chapter>>; next: Next }) {
+  const lang = useLang();
+  const told = translations[lang] ?? chapter;
+  const deck = useMemo(() => (translations[lang] ? chapterDeck(told, lang, chapter) : chapterDeck(chapter)), [told, translations, lang, chapter]);
   const mounted = useHasMounted();
   const done = useProgress((s) => s.chaptersDone.includes(chapter.number));
   const completeChapter = useProgress((s) => s.completeChapter);
   const onComplete = useCallback(() => completeChapter(chapter.number, chapter.title, CHAPTERS.length), [completeChapter, chapter]);
-  return <StoryDeck deck={deck} next={next} completed={mounted && done} onComplete={onComplete} />;
+  const nextTold = nextIn(next, lang, !!translations[lang]);
+  return (
+    <div className={mounted ? undefined : "lang-pending"}>
+      <StoryDeck deck={deck} next={nextTold} completed={mounted && done} onComplete={onComplete} />
+    </div>
+  );
+}
+
+/** "Up next: …" in the reader's language. */
+function nextIn(next: Next, lang: Lang, translated: boolean): Next {
+  if (!next || !translated) return next;
+  const story = next.href.match(/\/stories\/([^/]+)$/)?.[1];
+  const chapter = next.href.match(/\/chapters\/(\d+)$/)?.[1];
+  if (story) return { ...next, title: storyTitle(story, lang, { title: next.title, subtitle: "" }).title };
+  if (chapter) {
+    const en = CHAPTERS.find((c) => c.number === Number(chapter));
+    const t = chapterTitle(Number(chapter), lang, en?.title ?? "");
+    return { ...next, title: lang === "te" ? `${chapter}వ అధ్యాయం: ${t}` : next.title };
+  }
+  return next;
 }

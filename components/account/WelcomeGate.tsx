@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { GrandpaSays } from "@/components/grandpa/Grandpa";
 import { useAccount } from "@/lib/account-store";
 import { AccountForms } from "./MyStoryBag";
+import { T } from "@/components/ui/T";
 
 const DISMISSED = "story-bag-welcome-later";
 
@@ -76,7 +77,7 @@ export function WelcomeGate() {
           >
             <div className="flex items-start justify-between gap-2">
               <h2 id="welcome-title" className="font-display text-2xl font-extrabold">
-                Welcome to Grandpa’s Story Bag!
+                <T en="Welcome to Grandpa’s Story Bag!" te="తాతయ్య కథల సంచికి స్వాగతం!" />
               </h2>
               <button
                 ref={closeRef}
@@ -88,8 +89,10 @@ export function WelcomeGate() {
               </button>
             </div>
             <GrandpaSays mood="child-namaste" size={84} tone="saffron" className="mt-2">
-              Namaste, little one! Pick a story name so Grandpa can keep your lotuses safe. Been here before? Just type
-              your story name.
+              <T
+                en="Namaste, little one! Pick a story name so Grandpa can keep your lotuses safe. Been here before? Just type your story name."
+                te="నమస్తే బంగారం! నీకంటూ ఒక కథల పేరు పెట్టుకో, తాతయ్య నీ తామర పువ్వుల్ని జాగ్రత్తగా దాచి పెడతాడు. ఇంతకు ముందు వచ్చావా? నీ కథల పేరు టైప్ చెయ్యి చాలు."
+              />
             </GrandpaSays>
             <AccountForms className="mt-4" />
             <button onClick={dismiss} className="mt-4 min-h-11 w-full rounded-full font-display font-bold text-muted underline hover:text-foreground">

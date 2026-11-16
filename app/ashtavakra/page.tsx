@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { JourneyMap } from "@/components/journey/JourneyMap";
 import { Grandpa } from "@/components/grandpa/Grandpa";
+import { T } from "@/components/ui/T";
 
 export const metadata = { title: "Ashtavakra Gita — Grandpa’s Story Bag" };
 
@@ -10,9 +11,15 @@ export default function AshtavakraPath() {
       <header className="card flex items-center gap-4 p-5">
         <Grandpa mood="read-with-kids" size={110} decorative />
         <div>
-          <h1 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">The Ashtavakra Gita</h1>
+          <h1 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
+            <T en="The Ashtavakra Gita" te="అష్టావక్ర గీత" />
+          </h1>
           <p className="mt-1 text-muted">
-            A boy with eight bends, a wise king, and one big question: <strong>“Who am I, really?”</strong>
+            <T
+              md
+              en="A boy with eight bends, a wise king, and one big question: **“Who am I, really?”**"
+              te="ఎనిమిది వంకరల పిల్లవాడు, ఒక తెలివైన రాజు, ఒకే ఒక పెద్ద ప్రశ్న: **“అసలు నేను ఎవరిని?”**"
+            />
           </p>
         </div>
       </header>

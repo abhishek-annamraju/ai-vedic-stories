@@ -45,21 +45,26 @@ word for word.
 (`RICHARDS` in `chapters.ts`). The rest are TODO until the text can be fetched from realization.org or
 Wikisource (both blocked from the build sandbox) — never fill them in from memory.
 
-## Story languages (English · తెలుగు)
+## Languages (English · తెలుగు)
 
-The toggle at the top switches the language Grandpa tells the stories in — titles, every card, the games and his
-recorded voice. The app's buttons and menus stay in English. Gita chapters are English-only for now.
+The **EN | తెలుగు** switch sits in the story reader (stories and Gita chapters). The choice is remembered on the
+device and switches every word in the app to Telugu — stories, chapters, games, Grandpa's voice and replies, the
+home page, My Path, Me, the welcome, celebrations and the grown-ups page — **except buttons**, which stay English.
 
-- Translations are markdown twins of the English stories in `content/ashtavakra/<lang>/` (Telugu: `te/`), with the
-  same pages, paragraphs, lists, quotes and `~sound effects~`. `npm run content` writes
-  `generated/stories.<lang>.json`; `lib/content/ashtavakra/stories.te.ts` lays the words over the English structure,
-  so every card keeps its Grandpa face and switching language mid-story keeps the child's place.
-- The games' translated words are in `lib/content/ashtavakra/interactive.te.ts`, copied word for word from the
-  Telugu markdown. `lib/content/translations.test.ts` checks all of this.
-- Telugu cards are recorded with a Telugu-grandfather voice direction (`lib/narration.ts`); the clip list includes
-  both languages. Without a recording, Telugu is only read aloud if the device has a Telugu voice.
-- Adding Hindi: add `content/ashtavakra/hi/`, a `stories.hi.ts` + `interactive.hi.ts`, `"hi"` in `lib/i18n.ts`, a
-  Devanagari font in `app/layout.tsx`, and the spoken lines in `SAYS` (`lib/deck.ts`).
+- **Stories and chapters** are markdown twins in `content/ashtavakra/<lang>/` (Telugu: `te/`) with the same pages,
+  paragraphs, lists, quotes, key-verse numbers and `~sound effects~`. `npm run content` writes
+  `generated/{stories,chapters}.<lang>.json` plus small title maps; `stories.te.ts` / `chapters.te.ts` lay the words
+  over the English structure, so every card keeps its Grandpa face and switching mid-story keeps the child's place.
+  Only the opened story's translation is sent to the browser. The Telugu is simple spoken Telugu for 6–8-year-olds.
+- **Games**: `interactive.te.ts` (copied word for word from the Telugu markdown) and Telugu notices in
+  `components/visuals/AnalogyVisual.tsx`.
+- **App words**: `<T en="…" te="…" />` / `useTx()` (`components/ui/T.tsx`). Account messages: `lib/account-messages.ts`.
+- **Ask Grandpa** answers in Telugu (an extra system instruction after the cached rules), with Telugu fixed replies,
+  and catches personal details written in Telugu too (`lib/safety.ts`, tested in `lib/ask-grandpa.test.ts`).
+- **Voice**: Telugu cards are recorded with a Telugu-thatayya direction. Unrecorded Telugu cards use a device Telugu
+  voice if there is one, otherwise stay silent. `lib/content/translations.test.ts` checks all of the above.
+- **Adding Hindi**: `content/ashtavakra/hi/`, `stories.hi.ts` / `chapters.hi.ts` / `interactive.hi.ts`, `"hi"` in
+  `lib/i18n.ts`, a `hi` string next to each `te` one, a Devanagari font in `app/layout.tsx`.
 
 ## My story bag (saving progress)
 

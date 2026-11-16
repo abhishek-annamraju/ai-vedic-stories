@@ -10,14 +10,15 @@ import { ButtonLink } from "@/components/ui/Button";
 import { STORIES } from "@/lib/content/ashtavakra";
 import { Grandpa } from "@/components/grandpa/Grandpa";
 import { useLang } from "@/lib/useLang";
-import { storyTitle } from "@/lib/story-titles";
+import { chapterTitle, storyTitle } from "@/lib/story-titles";
 import type { Lang } from "@/lib/i18n";
+import { T, useTx } from "@/components/ui/T";
 
-/** A stop's title in the story language (Gita chapters are English-only for now). */
+/** A stop's title in the reader's language. */
 function titleIn(stop: JourneyStop, lang: Lang) {
-  return stop.kind === "story" ? storyTitle(stop.id, lang, { title: stop.title, subtitle: stop.tagline }).title : stop.title;
+  return stop.kind === "story" ? storyTitle(stop.id, lang, { title: stop.title, subtitle: stop.tagline }).title : chapterTitle(stop.number, lang, stop.title);
 }
-const isTold = (stop: JourneyStop, lang: Lang) => stop.kind === "story" && lang !== "en" && titleIn(stop, lang) !== stop.title;
+const isTold = (stop: JourneyStop, lang: Lang) => lang !== "en" && titleIn(stop, lang) !== stop.title;
 
 const ROW = 140;
 const OFFSETS = [0, 70, 96, 70, 0, -70, -96, -70];
@@ -38,7 +39,8 @@ function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" 
   const lang = useLang();
   const title = titleIn(stop, lang);
   const big = stop.kind === "chapter" && stop.number === 18;
-  const label = stop.kind === "story" ? `Story ${stop.index + 1}` : `Chapter ${stop.number}`;
+  const tx = useTx();
+  const label = stop.kind === "story" ? tx(`Story ${stop.index + 1}`, `కథ ${stop.index + 1}`) : tx(`Chapter ${stop.number}`, `అధ్యాయం ${stop.number}`);
   return (
     <li className="relative flex justify-center" style={{ height: ROW }}>
       <div className="relative flex w-40 flex-col items-center" style={{ transform: `translateX(calc(${OFFSETS[i % OFFSETS.length]}px * var(--trail-k)))` }}>
@@ -49,7 +51,7 @@ function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" 
         )}
         <Link
           href={stop.href}
-          aria-label={`${label}: ${title}${state === "done" ? " (finished)" : state === "current" ? " (up next)" : ""}`}
+          aria-label={`${label}: ${title}${state === "done" ? tx(" (finished)", " (పూర్తయింది)") : state === "current" ? tx(" (up next)", " (తర్వాత ఇదే)") : ""}`}
           className="group flex flex-col items-center rounded-3xl"
         >
           <motion.span
@@ -113,6 +115,7 @@ export function JourneyMap() {
   const chapters = JOURNEY.filter((s) => s.kind === "chapter");
   const groveDone = sd.length === STORIES.length;
   const bloomed = sd.length + cd.length;
+  const tx = useTx();
 
   return (
     <div>
@@ -124,13 +127,13 @@ export function JourneyMap() {
         />
         <div className="flex-1">
           <p className="font-display text-lg font-bold">
-            🪷 {bloomed} of {JOURNEY.length} lotuses bloomed
+            🪷 <T en={`${bloomed} of ${JOURNEY.length} lotuses bloomed`} te={`${JOURNEY.length}లో ${bloomed} తామరలు పూశాయి`} />
           </p>
-          <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-surface-2 sm:w-72" role="progressbar" aria-valuemin={0} aria-valuemax={JOURNEY.length} aria-valuenow={bloomed} aria-label="Path progress">
+          <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-surface-2 sm:w-72" role="progressbar" aria-valuemin={0} aria-valuemax={JOURNEY.length} aria-valuenow={bloomed} aria-label={tx("Path progress", "దారిలో ఎంత దూరం వచ్చావు")}>
             <motion.div className="h-full rounded-full bg-lotus" initial={false} animate={{ width: `${(bloomed / JOURNEY.length) * 100}%` }} />
           </div>
           <p className="mt-2 text-sm text-muted">
-            Stories {sd.length}/{stories.length} · Chapters {cd.length}/{chapters.length}
+            <T en={`Stories ${sd.length}/${stories.length} · Chapters ${cd.length}/${chapters.length}`} te={`కథలు ${sd.length}/${stories.length} · అధ్యాయాలు ${cd.length}/${chapters.length}`} />
           </p>
         </div>
         {next ? (
@@ -138,32 +141,48 @@ export function JourneyMap() {
             {bloomed === 0 ? "Start the adventure" : "Continue"}: <span lang={isTold(next, lang) ? lang : undefined}>{titleIn(next, lang)}</span> →
           </span></ButtonLink>
         ) : (
-          <p className="font-display text-lg font-bold">You walked the whole path! 🎉</p>
+          <p className="font-display text-lg font-bold">
+            <T en="You walked the whole path! 🎉" te="దారి మొత్తం నడిచేశావు! 🎉" />
+          </p>
         )}
       </section>
 
       <div className="mx-auto mt-10 mb-6 flex max-w-md items-center gap-3 rounded-3xl bg-surface/85 px-4 py-3 text-center backdrop-blur-sm">
         <Grandpa mood="storybook" size={72} decorative />
         <div className="flex-1">
-        <h2 className="font-display text-2xl font-extrabold">🌳 The Story Grove</h2>
-        <p className="text-muted">Meet Ashtavakra and King Janaka through their adventures.</p>
+        <h2 className="font-display text-2xl font-extrabold">
+          🌳 <T en="The Story Grove" te="కథల తోట" />
+        </h2>
+        <p className="text-muted">
+          <T en="Meet Ashtavakra and King Janaka through their adventures." te="అష్టావక్రుడినీ జనక మహారాజునీ వాళ్ళ సాహసాల్లో కలుసుకో." />
+        </p>
         </div>
       </div>
       <Section stops={stories} startIndex={0} states={states} />
 
       <div className={clsx("card mx-auto my-6 max-w-sm p-4 text-center", groveDone && "border-leaf")}>
         <Grandpa mood={groveDone ? "ta-da" : "telescope"} size={88} className="mx-auto" />
-        <p className="font-display text-xl font-extrabold">Gate to Gita Hill</p>
+        <p className="font-display text-xl font-extrabold">
+          <T en="Gate to Gita Hill" te="గీతా కొండ ద్వారం" />
+        </p>
         <p className="text-sm text-muted">
-          {groveDone ? "The gate is open! Now hear what Ashtavakra taught the king." : "Walk the Story Grove first for the best climb — or peek ahead any time."}
+          {groveDone ? (
+            <T en="The gate is open! Now hear what Ashtavakra taught the king." te="ద్వారం తెరుచుకుంది! ఇప్పుడు అష్టావక్రుడు రాజుకు ఏం నేర్పించాడో విను." />
+          ) : (
+            <T en="Walk the Story Grove first for the best climb — or peek ahead any time." te="ముందు కథల తోటలో నడిస్తే కొండ ఎక్కడం సులువు — కావాలంటే ఎప్పుడైనా ముందుకు తొంగి చూడొచ్చు." />
+          )}
         </p>
       </div>
 
       <div className="mx-auto mt-6 mb-6 flex max-w-md items-center gap-3 rounded-3xl bg-surface/85 px-4 py-3 text-center backdrop-blur-sm">
         <Grandpa mood="hiker" size={72} decorative />
         <div className="flex-1">
-          <h2 className="font-display text-2xl font-extrabold">⛰️ Gita Hill</h2>
-          <p className="text-muted">The 20 chapters of the Ashtavakra Gita — 298 verses.</p>
+          <h2 className="font-display text-2xl font-extrabold">
+            ⛰️ <T en="Gita Hill" te="గీతా కొండ" />
+          </h2>
+          <p className="text-muted">
+            <T en="The 20 chapters of the Ashtavakra Gita — 298 verses." te="అష్టావక్ర గీతలోని 20 అధ్యాయాలు — 298 శ్లోకాలు." />
+          </p>
         </div>
       </div>
       <Section stops={chapters} startIndex={stories.length} states={states} />

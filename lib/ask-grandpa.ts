@@ -3,9 +3,9 @@ import { CHAPTERS, GLOSSARY, STORIES } from "@/lib/content/ashtavakra";
 import type { RichText, StoryPage } from "@/lib/content/types";
 import { detectPersonalInfo, isSafeReply, MAX_QUESTION_LENGTH } from "@/lib/safety";
 import type { GrandpaMood } from "@/lib/grandpa";
-import { FIXED_REPLIES, type GrandpaReply } from "@/lib/grandpa-replies";
+import { FIXED_REPLIES, FIXED_REPLIES_TE, type GrandpaReply } from "@/lib/grandpa-replies";
 
-export { FIXED_REPLIES, type GrandpaReply, type ReplyKind } from "@/lib/grandpa-replies";
+export { FIXED_REPLIES, FIXED_REPLIES_TE, fixedReply, type GrandpaReply, type ReplyKind } from "@/lib/grandpa-replies";
 
 /**
  * Ask Grandpa — a chat that ONLY talks about the stories in Grandpa's Story Bag.
@@ -124,6 +124,8 @@ export interface AskInput {
   history?: ChatTurn[];
   /** The story or chapter the child is looking at, e.g. "Story: The Voice from the Womb". */
   context?: string;
+  /** The language the child reads the stories in: Grandpa answers in it. */
+  lang?: "en" | "te";
 }
 
 type MessagesClient = Pick<Anthropic["beta"]["messages"], "create">;
@@ -153,11 +155,17 @@ export function sanitizeInput(raw: unknown): AskInput | null {
     ...CHAPTERS.map((c) => `Chapter ${c.number}: ${c.title}`),
   ]);
   const context = typeof r.context === "string" && known.has(r.context) ? r.context : undefined;
-  return { question, history, context };
+  const lang = r.lang === "te" ? "te" : "en";
+  return { question, history, context, lang };
 }
 
+/** Told after the cached rules when the child reads in Telugu (a system instruction, so it can't look like a request to translate). */
+export const TELUGU_ANSWERS = `LANGUAGE: This child reads the stories in Telugu and may write in Telugu or English. Write "answer" in simple, warm, spoken Telugu (Telugu script, వ్యావహారిక భాష) that a 7-year-old understands — everyday words, short sentences, the way a loving తాతయ్య talks. Use these name spellings: అష్టావక్రుడు, జనకుడు, ఉద్దాలకుడు, కహోడుడు, సుజాత, శ్వేతకేతువు, బంది, యాజ్ఞవల్క్యుడు, సులభ, శుకుడు, వ్యాసుడు. All other rules stay exactly the same.`;
+
 export async function askGrandpa(input: AskInput, client: MessagesClient): Promise<GrandpaReply> {
-  if (detectPersonalInfo(input.question)) return FIXED_REPLIES.personal_info;
+  const lang = input.lang ?? "en";
+  const FIXED = lang === "te" ? FIXED_REPLIES_TE : FIXED_REPLIES;
+  if (detectPersonalInfo(input.question)) return FIXED.personal_info;
 
   // History must alternate and start with the user; drop anything that doesn't fit.
   const history: ChatTurn[] = [];
@@ -172,7 +180,10 @@ export async function askGrandpa(input: AskInput, client: MessagesClient): Promi
   const params = {
     model: GRANDPA_MODEL,
     max_tokens: 4000,
-    system: [{ type: "text" as const, text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" as const, ttl: "1h" as const } }],
+    system: [
+      { type: "text" as const, text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" as const, ttl: "1h" as const } },
+      ...(lang === "te" ? [{ type: "text" as const, text: TELUGU_ANSWERS }] : []),
+    ],
     messages: [...history, { role: "user" as const, content: question }],
     output_config: { effort: "low" as const, format: { type: "json_schema" as const, schema: REPLY_SCHEMA } },
     betas: ["server-side-fallback-2026-07-01"],
@@ -180,8 +191,8 @@ export async function askGrandpa(input: AskInput, client: MessagesClient): Promi
   };
 
   const response = await client.create(params);
-  if (response.stop_reason === "refusal") return FIXED_REPLIES.off_topic;
-  if (response.stop_reason !== "end_turn") return FIXED_REPLIES.error;
+  if (response.stop_reason === "refusal") return FIXED.off_topic;
+  if (response.stop_reason !== "end_turn") return FIXED.error;
 
   const text = response.content
     .map((b) => (b.type === "text" ? b.text : ""))
@@ -191,15 +202,15 @@ export async function askGrandpa(input: AskInput, client: MessagesClient): Promi
   try {
     parsed = JSON.parse(text);
   } catch {
-    return FIXED_REPLIES.error;
+    return FIXED.error;
   }
 
-  if (parsed.kind === "personal_info") return FIXED_REPLIES.personal_info;
-  if (parsed.kind === "needs_grownup") return FIXED_REPLIES.needs_grownup;
-  if (parsed.kind !== "story") return FIXED_REPLIES.off_topic;
+  if (parsed.kind === "personal_info") return FIXED.personal_info;
+  if (parsed.kind === "needs_grownup") return FIXED.needs_grownup;
+  if (parsed.kind !== "story") return FIXED.off_topic;
 
   const answer = (parsed.answer ?? "").trim();
-  if (!isSafeReply(answer)) return FIXED_REPLIES.off_topic;
+  if (!isSafeReply(answer)) return FIXED.off_topic;
   const mood = (ANSWER_MOODS as readonly string[]).includes(parsed.mood ?? "") ? (parsed.mood as GrandpaMood) : "teaching";
   return { kind: "story", mood, text: answer };
 }

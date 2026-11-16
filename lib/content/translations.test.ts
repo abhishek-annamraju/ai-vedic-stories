@@ -3,8 +3,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { STORIES } from "./ashtavakra";
 import { STORIES_TE } from "./ashtavakra/stories.te";
-import { storyDeck } from "../deck";
-import { storyTitle } from "../story-titles";
+import { CHAPTERS_TE } from "./ashtavakra/chapters.te";
+import { CHAPTERS } from "./ashtavakra";
+import { chapterDeck, storyDeck } from "../deck";
+import { chapterTitle, storyTitle } from "../story-titles";
 import { soundEffectsIn } from "../narration";
 
 const TE_DIR = join(__dirname, "../../content/ashtavakra/te");
@@ -62,5 +64,27 @@ describe("Telugu stories", () => {
 
   it("never uses a caste term", () => {
     expect(JSON.stringify(STORIES_TE)).not.toMatch(/చమార్|మాదిగ|chamar/i);
+  });
+});
+
+describe("Telugu Gita chapters", () => {
+  it("tells every chapter in Telugu", () => {
+    expect(CHAPTERS_TE.map((c) => c.number)).toEqual(CHAPTERS.map((c) => c.number));
+  });
+
+  it("keeps every card and Grandpa face of the English chapter, and its verse numbers and Sanskrit", () => {
+    for (const te of CHAPTERS_TE) {
+      const en = CHAPTERS.find((c) => c.number === te.number)!;
+      const [a, b] = [chapterDeck(en), chapterDeck(te, "te", en)];
+      expect(b.cards.map((c) => `${c.body.type}:${c.mood}:${c.part}`), `ch ${te.number}`).toEqual(a.cards.map((c) => `${c.body.type}:${c.mood}:${c.part}`));
+      expect(te.keyVerses.map((v) => [v.ref, v.speaker, v.sanskritIAST])).toEqual(en.keyVerses.map((v) => [v.ref, v.speaker, v.sanskritIAST]));
+      for (const c of b.cards) if (c.speak.trim()) expect(c.speak, `ch ${te.number}`).toMatch(TELUGU);
+      expect(chapterTitle(te.number, "te", en.title)).toBe(te.title);
+    }
+  });
+
+  it("leaves the English chapters' spoken words exactly as recorded", () => {
+    const en = CHAPTERS[0];
+    expect(chapterDeck(en).cards[0].speak).toBe(`Chapter 1. ${en.title}. ${en.inOneLine}`);
   });
 });

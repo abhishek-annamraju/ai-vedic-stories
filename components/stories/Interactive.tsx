@@ -6,6 +6,7 @@ import type { LadderPage, LightsPage, RiddlePage } from "@/lib/content/types";
 import { Button } from "@/components/ui/Button";
 import { Inline, RichText } from "@/components/ui/RichText";
 import { Grandpa } from "@/components/grandpa/Grandpa";
+import { T } from "@/components/ui/T";
 
 /** The three story pages that are small games: guess the riddles, climb the counting ladder, put out the lights. */
 /* ---------- interactive page kinds ---------- */
@@ -25,7 +26,9 @@ export function Riddle({ page }: { page: RiddlePage }) {
             <p className="mt-1 font-display text-xl font-bold leading-snug sm:text-2xl">“{r.question}”</p>
             {!open ? (
               <div className="mt-3">
-                <p className="mb-2 font-bold text-muted" lang="en">Pause and guess before you read on.</p>
+                <p className="mb-2 font-bold text-muted">
+                  <T en="Pause and guess before you read on." te="ఒక్క క్షణం ఆగు. ముందుకు చదివే ముందు ఊహించి చూడు." />
+                </p>
                 <Button onClick={() => setShown([...shown, i])} lang="en">🤔 I have a guess — show me!</Button>
               </div>
             ) : (
@@ -126,7 +129,9 @@ export function Ladder({ page }: { page: LadderPage }) {
             >
               <Grandpa mood="magnifier" size={56} decorative />
               <div>
-                <p className="text-sm font-extrabold uppercase tracking-wider text-muted" lang="en">Grandpa explains</p>
+                <p className="text-sm font-extrabold uppercase tracking-wider text-muted">
+                  <T en="Grandpa explains" te="తాతయ్య చెబుతున్నాడు" />
+                </p>
                 <ul className="mt-1 space-y-1 text-base leading-snug">
                   {groupsOf(current.more).map((g) => (
                     <li key={g}>
@@ -150,7 +155,11 @@ export function Ladder({ page }: { page: LadderPage }) {
             <RichText blocks={page.ending} />
           </motion.div>
         )}
-        {step === 0 && <p className="text-muted" lang="en">Tap the glowing step 1 to begin.</p>}
+        {step === 0 && (
+          <p className="text-muted">
+            <T en="Tap the glowing step 1 to begin." te="మెరుస్తున్న 1వ మెట్టును నొక్కి మొదలుపెట్టు." />
+          </p>
+        )}
       </div>
     </div>
   );

@@ -5,24 +5,40 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useProgress, type Milestone } from "@/lib/progress-store";
 import { Grandpa } from "@/components/grandpa/Grandpa";
 import type { GrandpaMood } from "@/lib/grandpa";
+import type { Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
+import { chapterTitle, storyTitle } from "@/lib/story-titles";
 
-function copy(m: Milestone): { title: string; body: string; big: boolean; mood: GrandpaMood } {
+function copy(m: Milestone, lang: Lang): { title: string; body: string; big: boolean; mood: GrandpaMood } {
+  const te = lang === "te";
   switch (m.kind) {
-    case "story":
-      return { title: "A lotus blooms! 🪷", body: `You finished “${m.title}”. It now glows on your path.`, big: false, mood: "delighted" };
-    case "chapter":
-      return { title: `Chapter ${m.number} learned! 🪷`, body: `“${m.title}” is now a lotus on your path.`, big: false, mood: "proud" };
+    case "story": {
+      const t = storyTitle(m.id, lang, { title: m.title, subtitle: "" }).title;
+      return te
+        ? { title: "తామర పువ్వు పూసింది! 🪷", body: `“${t}” కథ పూర్తి చేశావు. ఇప్పుడది నీ దారిలో మెరుస్తోంది.`, big: false, mood: "delighted" }
+        : { title: "A lotus blooms! 🪷", body: `You finished “${t}”. It now glows on your path.`, big: false, mood: "delighted" };
+    }
+    case "chapter": {
+      const t = chapterTitle(m.number, lang, m.title);
+      return te
+        ? { title: `${m.number}వ అధ్యాయం విన్నావు! 🪷`, body: `“${t}” ఇప్పుడు నీ దారిలో ఒక తామర పువ్వు.`, big: false, mood: "proud" }
+        : { title: `Chapter ${m.number} learned! 🪷`, body: `“${t}” is now a lotus on your path.`, big: false, mood: "proud" };
+    }
     case "grove-complete":
       return {
-        title: "You walked the whole Story Grove!",
-        body: "You know Ashtavakra and King Janaka now. The path up Gita Hill is waiting for you.",
+        title: te ? "కథల తోట మొత్తం నడిచేశావు!" : "You walked the whole Story Grove!",
+        body: te
+          ? "ఇప్పుడు నీకు అష్టావక్రుడూ, జనక మహారాజూ బాగా తెలుసు. గీతా కొండ దారి నీ కోసం ఎదురుచూస్తోంది."
+          : "You know Ashtavakra and King Janaka now. The path up Gita Hill is waiting for you.",
         big: true,
         mood: "hero",
       };
     case "gita-complete":
       return {
-        title: "You finished the whole Ashtavakra Gita!",
-        body: "All 20 chapters and 298 verses. Like Janaka, you have heard the whole teaching. How wonderful you are!",
+        title: te ? "అష్టావక్ర గీత మొత్తం పూర్తి చేశావు!" : "You finished the whole Ashtavakra Gita!",
+        body: te
+          ? "20 అధ్యాయాలు, 298 శ్లోకాలు. జనకుడిలాగే నువ్వు కూడా బోధ మొత్తం విన్నావు. ఎంత అద్భుతం!"
+          : "All 20 chapters and 298 verses. Like Janaka, you have heard the whole teaching. How wonderful you are!",
         big: true,
         mood: "birthday",
       };
@@ -42,7 +58,8 @@ export function Celebration() {
     return () => clearTimeout(t);
   }, [celebration, clear]);
 
-  const c = celebration ? copy(celebration) : null;
+  const lang = useLang();
+  const c = celebration ? copy(celebration, lang) : null;
 
   return (
     <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 sm:bottom-6">

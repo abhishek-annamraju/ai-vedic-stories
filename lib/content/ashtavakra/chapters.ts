@@ -50,6 +50,11 @@ const VISUALS: Record<number, VisualSpec> = {
     centerBefore: "🚗",
     centerAfter: "🏁",
     settled: "Steady through wealth, praise, blame and desire. Test passed!",
+    te: {
+      prompt: "జీవితంలో ట్రాఫిక్ వస్తూనే ఉంటుంది! ఒక్కోదాన్ని నొక్కి, ప్రశాంతంగా దాటి వెళ్లు.",
+      labels: ["డబ్బు", "పొగడ్త", "నింద", "కోరిక"],
+      settled: "డబ్బు, పొగడ్త, నింద, కోరిక — అన్నిటి మధ్యా నిలకడగా ఉన్నావు. పరీక్ష పాసయ్యావు!",
+    },
   },
   4: { kind: "space", mode: "smoke" },
   5: { kind: "sugar" },
@@ -65,6 +70,11 @@ const VISUALS: Record<number, VisualSpec> = {
     centerBefore: "😰",
     centerAfter: "😌",
     settled: "Cared for, not clung to. Enough. For this moment, enough.",
+    te: {
+      prompt: "నువ్వు ఈ ఇంట్లో ప్రేమగా అద్దెకు ఉంటున్నావు. ఒక్కో దిగులును నొక్కి దాన్ని చూసుకో — తర్వాత వదిలేయ్.",
+      labels: ["గోడ మీద గీత", "పెచ్చు ఊడిన కప్పు", "వెలిసిపోతున్న రంగు", "కారుతున్న కుళాయి"],
+      settled: "జాగ్రత్తగా చూసుకున్నావు, పట్టుకుని వేలాడలేదు. చాలు. ఈ క్షణానికి ఇది చాలు.",
+    },
   },
   11: { kind: "weather" },
   12: { kind: "mud" },
@@ -76,6 +86,7 @@ const VISUALS: Record<number, VisualSpec> = {
       { label: "Sleeping", mood: "sleeping" },
       { label: "Helping", mood: "watering" },
     ],
+    te: { options: ["ఆడుకోవడం", "తినడం", "నిద్రపోవడం", "సాయం చేయడం"] },
   },
   14: { kind: "dream" },
   15: { kind: "gold" },
@@ -85,6 +96,7 @@ const VISUALS: Record<number, VisualSpec> = {
   19: {
     kind: "thorns",
     labels: ["This should be like this!", "That person is wrong!", "My life ought to look different!", "Which philosophy is correct?"],
+    te: { labels: ["ఇది ఇలాగే ఉండాలి!", "ఆ మనిషిదే తప్పు!", "నా జీవితం వేరేలా ఉండాలి!", "ఏ సిద్ధాంతం సరైనది?"] },
   },
   20: { kind: "play" },
 };

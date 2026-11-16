@@ -206,6 +206,47 @@ chapters.sort((a, b) => a.number - b.number);
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, "stories.json"), JSON.stringify(stories, null, 2) + "\n");
 writeFileSync(join(OUT, "chapters.json"), JSON.stringify(chapters, null, 2) + "\n");
+/**
+ * A translated chapter's words: only what Grandpa tells on the cards (title, one line, where we are, overview, key
+ * verse paraphrases, the picture, the question and the daily practice). Verse numbers, speakers, Sanskrit and
+ * commentator notes come from the English chapter.
+ */
+function parseChapterWords(dir) {
+  const out = [];
+  const mdFiles = readdirSync(dir).filter((f) => f.endsWith(".md") && f.includes("chapters")).sort();
+  for (const f of mdFiles) {
+    for (const block of splitBy(readFileSync(join(dir, f), "utf8").replace(/\r\n/g, "\n"), "## ")) {
+      const m = block.heading.match(/^Chapter (\d+) — (.+)$/);
+      if (!m) continue;
+      const number = Number(m[1]);
+      const meta = fields(block.lines);
+      const ch = { number, title: strip(meta.title ?? m[2]), inOneLine: meta.inOneLine, whereWeAre: "", overview: [], keyVerses: [] };
+      for (const s of splitBy(block.lines.join("\n"), "### ")) {
+        const h = s.heading;
+        if (h.startsWith("Where we are")) ch.whereWeAre = rich(s.lines).join(" ");
+        else if (h.startsWith("Overview")) ch.overview = rich(s.lines);
+        else if (h.startsWith("Key verses")) {
+          for (const item of bulletsOf(s.lines)) {
+            const km = item.match(/^\*\*(\d+\.\d+)(?::)?\*\*\s*(?:\((Janaka|Ashtavakra)\))?:?\s*(.+)$/);
+            if (!km) throw new Error(`Bad key verse in ${f} ch ${number}: ${item}`);
+            ch.keyVerses.push({ ref: km[1], paraphrase: km[3].trim() });
+          }
+        } else if (h === "Analogy") {
+          const a = boldLead(rich(s.lines).join(" "));
+          ch.analogy = { title: a.title, text: a.text };
+        } else if (h === "Reflection") ch.reflection = qa(s.lines);
+        else if (h === "Daily practice") {
+          const p = boldLead(rich(s.lines).join(" "));
+          ch.practice = { title: p.title.replace(/^"|"$/g, ""), text: p.text };
+        }
+      }
+      for (const k of ["inOneLine", "analogy", "reflection", "practice"]) if (!ch[k]) throw new Error(`${f}: chapter ${number} missing ${k}`);
+      out.push(ch);
+    }
+  }
+  return out.sort((a, b) => a.number - b.number);
+}
+
 /* ---------------- translations ---------------- */
 // content/ashtavakra/<lang>/*.md → generated/stories.<lang>.json (words only; structure, faces and sources come
 // from the English stories, which the app checks the translation against).
@@ -217,6 +258,10 @@ for (const lang of translations) {
   writeFileSync(join(OUT, `stories.${lang}.json`), JSON.stringify(translated, null, 2) + "\n");
   const titles = Object.fromEntries(translated.map((t) => [t.id, { title: t.title, subtitle: t.subtitle }]));
   writeFileSync(join(OUT, `story-titles.${lang}.json`), JSON.stringify(titles, null, 2) + "\n");
+  const tch = parseChapterWords(join(SRC, lang));
+  writeFileSync(join(OUT, `chapters.${lang}.json`), JSON.stringify(tch, null, 2) + "\n");
+  writeFileSync(join(OUT, `chapter-titles.${lang}.json`), JSON.stringify(Object.fromEntries(tch.map((c) => [c.number, c.title])), null, 2) + "\n");
+  if (tch.length) console.log(`Wrote ${tch.length} ${lang} chapters`);
   console.log(`Wrote ${translated.length} ${lang} stories`);
 }
 console.log(`Wrote ${stories.length} stories and ${chapters.length} chapters to ${OUT}`);

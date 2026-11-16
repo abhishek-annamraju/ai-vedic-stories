@@ -29,4 +29,12 @@ describe("Grandpa stickers", () => {
     const unused = GRANDPA_MOODS.filter((m) => !code.includes(`"${m}"`));
     expect(unused).toEqual([]);
   });
+
+  it("every mood has a Telugu caption written in Telugu letters", () => {
+    const missing = GRANDPA_MOODS.filter((m) => {
+      const te: string = GRANDPA[m].te;
+      return !te.trim() || !/[\u0C00-\u0C7F]/.test(te);
+    });
+    expect(missing).toEqual([]);
+  });
 });

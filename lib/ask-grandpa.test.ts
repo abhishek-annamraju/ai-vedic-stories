@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { askGrandpa, FIXED_REPLIES, sanitizeInput, SYSTEM_PROMPT, ANSWER_MOODS, REPLY_SCHEMA } from "./ask-grandpa";
+import { askGrandpa, FIXED_REPLIES, FIXED_REPLIES_TE, sanitizeInput, SYSTEM_PROMPT, ANSWER_MOODS, REPLY_SCHEMA } from "./ask-grandpa";
 import { detectPersonalInfo, isSafeReply } from "./safety";
 import { GRANDPA } from "./grandpa";
 
@@ -132,5 +132,43 @@ describe("request shape", () => {
 
   it("only offers moods that have stickers", () => {
     for (const m of ANSWER_MOODS) expect(GRANDPA).toHaveProperty(m);
+  });
+});
+
+describe("Telugu", () => {
+  it("catches personal details written in Telugu", () => {
+    for (const q of ["నా పేరు రవి", "నాకు 8 ఏళ్ళు", "నేను 3వ తరగతి", "మా ఇల్లు గాంధీ నగర్‌లో", "నా స్కూల్ పేరు చెప్పనా?", "అమ్మ ఫోన్ నంబర్ ఇదిగో"]) {
+      expect(detectPersonalInfo(q), q).not.toBeNull();
+    }
+    for (const q of ["అష్టావక్రుడు ఎవరు?", "జనకుడికి ఎన్ని ఏళ్ళు?", "కహోడుడు ఎందుకు ఓడిపోయాడు?"]) {
+      expect(detectPersonalInfo(q), q).toBeNull();
+    }
+  });
+
+  it("answers in Telugu: the language instruction rides after the cached rules, and fixed replies are Telugu", async () => {
+    const { client, create } = fakeClient({ kind: "story", mood: "teaching", answer: "అష్టావక్రుడు అంటే ఎనిమిది వంకరలు ఉన్నవాడు, బంగారం!" });
+    const reply = await askGrandpa({ question: "అష్టావక్రుడు అంటే ఏమిటి?", lang: "te" }, client);
+    expect(reply.text).toContain("అష్టావక్రుడు");
+    const params = (create.mock.calls[0] as unknown as [{ system: { text: string; cache_control?: unknown }[] }])[0];
+    expect(params.system).toHaveLength(2);
+    expect(params.system[0].cache_control).toBeTruthy();
+    expect(params.system[1].text).toMatch(/Telugu/);
+    expect(params.system[1].cache_control).toBeUndefined();
+
+    expect(await askGrandpa({ question: "నా పేరు రవి", lang: "te" }, fakeClient({}).client)).toEqual(FIXED_REPLIES_TE.personal_info);
+    expect(await askGrandpa({ question: "q", lang: "te" }, fakeClient({ kind: "off_topic", mood: "shh", answer: "" }).client)).toEqual(FIXED_REPLIES_TE.off_topic);
+    expect(await askGrandpa({ question: "q", lang: "te" }, fakeClient({}, "refusal").client)).toEqual(FIXED_REPLIES_TE.off_topic);
+    for (const r of Object.values(FIXED_REPLIES_TE)) expect(r.text).toMatch(/[ఀ-౿]/);
+  });
+
+  it("only accepts en or te, defaulting to English", () => {
+    expect(sanitizeInput({ question: "q", lang: "te" })?.lang).toBe("te");
+    expect(sanitizeInput({ question: "q", lang: "fr" })?.lang).toBe("en");
+    expect(sanitizeInput({ question: "q" })?.lang).toBe("en");
+  });
+
+  it("blocks unsafe Telugu answers too", () => {
+    expect(isSafeReply("అది ఆత్మహత్య గురించి")).toBe(false);
+    expect(isSafeReply("అష్టావక్రుడు చాలా తెలివైనవాడు, బంగారం!")).toBe(true);
   });
 });

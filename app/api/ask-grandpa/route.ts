@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { askGrandpa, FIXED_REPLIES, sanitizeInput } from "@/lib/ask-grandpa";
+import { askGrandpa, fixedReply, sanitizeInput } from "@/lib/ask-grandpa";
 
 let client: Anthropic | null = null;
 function getClient() {
@@ -38,23 +38,24 @@ export async function POST(request: Request) {
   const input = sanitizeInput(body);
   if (!input) return Response.json({ error: "Please ask a short question about the stories." }, { status: 400 });
 
-  if (!process.env.ANTHROPIC_API_KEY) return Response.json(FIXED_REPLIES.napping);
+  const lang = input.lang;
+  if (!process.env.ANTHROPIC_API_KEY) return Response.json(fixedReply("napping", lang));
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (!allowed(ip)) return Response.json(FIXED_REPLIES.busy, { status: 429 });
+  if (!allowed(ip)) return Response.json(fixedReply("busy", lang), { status: 429 });
 
   try {
     const reply = await askGrandpa(input, getClient().beta.messages);
     return Response.json(reply);
   } catch (error) {
     // Never log the child's question — only the kind of failure.
-    if (error instanceof Anthropic.RateLimitError) return Response.json(FIXED_REPLIES.busy, { status: 429 });
+    if (error instanceof Anthropic.RateLimitError) return Response.json(fixedReply("busy", lang), { status: 429 });
     if (error instanceof Anthropic.AuthenticationError) {
       console.error("ask-grandpa: authentication failed");
-      return Response.json(FIXED_REPLIES.napping);
+      return Response.json(fixedReply("napping", lang));
     }
     if (error instanceof Anthropic.APIError) console.error(`ask-grandpa: API error ${error.status}`);
     else console.error("ask-grandpa: unexpected error");
-    return Response.json(FIXED_REPLIES.error, { status: 502 });
+    return Response.json(fixedReply("error", lang), { status: 502 });
   }
 }

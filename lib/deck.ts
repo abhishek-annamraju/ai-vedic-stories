@@ -83,33 +83,71 @@ export function storyDeck(story: Story, lang: Lang = "en"): Deck {
   return { title: story.title, lang, answerMood: "idea", parts: story.pages.map((p) => p.title), cards };
 }
 
-export function chapterDeck(chapter: Chapter): Deck {
-  const parts = ["Where we are", "The big idea", "Grandpa’s picture", "Think & try"];
+/** What Grandpa says around a Gita chapter, in each language. */
+const CHAPTER_SAYS: Record<Lang, {
+  parts: string[];
+  note: (c: Chapter) => string;
+  welcome: (c: Chapter) => string;
+  verse: (ref: string) => string;
+  tryThis: string;
+  end: string;
+  endTitle?: string;
+  endLine?: string;
+}> = {
+  en: {
+    parts: ["Where we are", "The big idea", "Grandpa’s picture", "Think & try"],
+    note: (c) => `Chapter ${c.number} · ${c.verseCount} verses · ${c.speaker} speaks${c.editionsDiffer ? " (editions differ)" : ""}`,
+    welcome: (c) => `Chapter ${c.number}. ${c.title}. ${plain(c.inOneLine)}`,
+    verse: (ref) => `Verse ${ref}.`,
+    tryThis: "Try this.",
+    end: "The end of this chapter. A lotus blooms on your path!",
+  },
+  te: {
+    parts: ["మనం ఎక్కడున్నాం", "పెద్ద ఆలోచన", "తాతయ్య బొమ్మ", "ఆలోచించు, చేసి చూడు"],
+    note: (c) => `${c.number}వ అధ్యాయం · ${c.verseCount} శ్లోకాలు · ${c.speaker === "Janaka" ? "జనకుడు" : "అష్టావక్రుడు"} చెబుతున్నాడు${c.editionsDiffer ? " (పుస్తకాల్లో తేడా ఉంది)" : ""}`,
+    welcome: (c) => `${c.number}వ అధ్యాయం. ${c.title}. ${plain(c.inOneLine)}`,
+    verse: (ref) => `శ్లోకం ${ref}.`,
+    tryThis: "ఇది చేసి చూడు.",
+    end: "శుభం! ఈ అధ్యాయం అయిపోయింది. నీ దారిలో ఒక తామర పువ్వు విరిసింది!",
+    endTitle: "శుభం",
+    endLine: "ఈ అధ్యాయం అయిపోయింది!",
+  },
+};
+
+/**
+ * A Gita chapter as a deck. For a translation, pass the English chapter too: Grandpa's faces and the way the
+ * overview splits into cards follow the English, so every language has the same cards.
+ */
+export function chapterDeck(chapter: Chapter, lang: Lang = "en", english: Chapter = chapter): Deck {
+  const say = CHAPTER_SAYS[lang];
   const cards: Card[] = [
     {
-      body: { type: "cover", title: chapter.title, subtitle: chapter.inOneLine, note: `Chapter ${chapter.number} · ${chapter.verseCount} verses · ${chapter.speaker} speaks${chapter.editionsDiffer ? " (editions differ)" : ""}` },
+      body: { type: "cover", title: chapter.title, subtitle: chapter.inOneLine, note: say.note(chapter) },
       mood: "story-magic",
       part: 0,
-      speak: `Chapter ${chapter.number}. ${chapter.title}. ${plain(chapter.inOneLine)}`,
+      speak: say.welcome(chapter),
     },
     { body: { type: "beat", blocks: [chapter.whereWeAre], kind: "narration" }, mood: "geography", part: 0, speak: plain(chapter.whereWeAre) },
   ];
-  splitBeats(chapter.overview).forEach((blocks, i) =>
-    cards.push({ body: { type: "beat", blocks, kind: beatKind(blocks) }, mood: moodForTeaching(blocks, i), part: 1, speak: toSpeech(blocks) })
-  );
+  let at = 0;
+  splitBeats(english.overview).forEach((enBlocks, i) => {
+    const blocks = chapter.overview.slice(at, (at += enBlocks.length));
+    cards.push({ body: { type: "beat", blocks, kind: beatKind(blocks) }, mood: moodForTeaching(enBlocks, i), part: 1, speak: toSpeech(blocks) });
+  });
   chapter.keyVerses.forEach((v, i) =>
     cards.push({
       body: { type: "verse", ref: v.ref, who: v.speaker, paraphrase: v.paraphrase, richards: v.richards, iast: v.sanskritIAST },
       mood: i % 2 ? "notes" : "quill",
       part: 1,
-      speak: `Verse ${v.ref}. ${v.paraphrase}`,
+      speak: `${say.verse(v.ref)} ${v.paraphrase}`,
     })
   );
   cards.push(
     { body: { type: "picture", title: chapter.analogy.title, text: chapter.analogy.text, visual: chapter.analogy.visual }, mood: "painter", part: 2, speak: `${chapter.analogy.title}. ${plain(chapter.analogy.text)}` },
     { body: { type: "question", question: chapter.reflection.question, reveal: chapter.reflection.reveal }, mood: "pondering-idea", part: 3, speak: plain(chapter.reflection.question) },
-    { body: { type: "try", title: chapter.practice.title, text: chapter.practice.text }, mood: "meditating", part: 3, speak: `Try this. ${chapter.practice.title}. ${plain(chapter.practice.text)}` },
-    { body: { type: "end" }, mood: "namaste-wink", part: 3, speak: "The end of this chapter. A lotus blooms on your path!" }
+    { body: { type: "try", title: chapter.practice.title, text: chapter.practice.text }, mood: "meditating", part: 3, speak: `${say.tryThis} ${chapter.practice.title}. ${plain(chapter.practice.text)}` },
+    { body: { type: "end", title: say.endTitle, line: say.endLine }, mood: "namaste-wink", part: 3, speak: say.end }
   );
-  return { title: `Chapter ${chapter.number}: ${chapter.title}`, lang: "en", answerMood: "thumbs-up", parts, cards };
+  const title = lang === "te" ? `${chapter.number}వ అధ్యాయం: ${chapter.title}` : `Chapter ${chapter.number}: ${chapter.title}`;
+  return { title, lang, answerMood: "thumbs-up", parts: say.parts, cards };
 }

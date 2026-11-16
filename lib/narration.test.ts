@@ -12,7 +12,7 @@ const exported: { id: string; text: string }[] = JSON.parse(readFileSync(join(__
 describe("Grandpa's recorded voice", () => {
   it("has an up-to-date recording list (run `npx tsx scripts/voice/export.ts > scripts/voice/narration.json` after editing stories)", () => {
     const ids = new Set(exported.map((e) => e.id));
-    for (const d of [...STORIES.map((s) => storyDeck(s)), ...CHAPTERS.map(chapterDeck)]) {
+    for (const d of [...STORIES.map((s) => storyDeck(s)), ...CHAPTERS.map((c) => chapterDeck(c))]) {
       for (const c of d.cards) {
         expect(ids.has(clipId(c.speak, c.mood)), c.speak.slice(0, 50)).toBe(true);
         if (c.body.type === "question") expect(ids.has(clipId(toSpeech([c.body.reveal]), d.answerMood))).toBe(true);
