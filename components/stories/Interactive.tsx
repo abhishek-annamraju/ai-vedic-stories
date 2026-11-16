@@ -25,8 +25,8 @@ export function Riddle({ page }: { page: RiddlePage }) {
             <p className="mt-1 font-display text-xl font-bold leading-snug sm:text-2xl">“{r.question}”</p>
             {!open ? (
               <div className="mt-3">
-                <p className="mb-2 font-bold text-muted">Pause and guess before you read on.</p>
-                <Button onClick={() => setShown([...shown, i])}>🤔 I have a guess — show me!</Button>
+                <p className="mb-2 font-bold text-muted" lang="en">Pause and guess before you read on.</p>
+                <Button onClick={() => setShown([...shown, i])} lang="en">🤔 I have a guess — show me!</Button>
               </div>
             ) : (
               <motion.div aria-live="polite" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 flex items-start gap-3 rounded-2xl bg-leaf-soft p-4">
@@ -55,6 +55,7 @@ export function Ladder({ page }: { page: LadderPage }) {
   const finished = step === page.steps.length;
   // While Grandpa explains a step, the number grid steps aside so the card never needs to scroll.
   const explaining = !!current?.more && explained === step;
+  const names = page.names ?? { vandin: "Bandi", ashtavakra: "Ashtavakra" };
   return (
     <div>
       {/* Once climbing starts the "tap each step" hint has done its job; the room goes to Grandpa's explanations. */}
@@ -90,8 +91,8 @@ export function Ladder({ page }: { page: LadderPage }) {
       {/* The colour key is only needed while climbing. */}
       {!finished && (
       <p className="mt-2 flex gap-4 text-sm font-bold text-muted">
-        <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-river" />Bandi</span>
-        <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-saffron" />Ashtavakra</span>
+        <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-river" />{names.vandin}</span>
+        <span><span aria-hidden className="mr-1 inline-block size-3 rounded-sm bg-saffron" />{names.ashtavakra}</span>
       </p>
       )}
         </>
@@ -110,7 +111,7 @@ export function Ladder({ page }: { page: LadderPage }) {
               </span>
               <p className="text-lg">
                 <strong className="font-display text-2xl">{current.n}</strong>{" "}
-                <strong>({current.who === "vandin" ? "Bandi" : "Ashtavakra"}):</strong> {current.said}
+                <strong>({names[current.who]}):</strong> {current.said}
               </p>
             </motion.div>
           )}
@@ -125,7 +126,7 @@ export function Ladder({ page }: { page: LadderPage }) {
             >
               <Grandpa mood="magnifier" size={56} decorative />
               <div>
-                <p className="text-sm font-extrabold uppercase tracking-wider text-muted">Grandpa explains</p>
+                <p className="text-sm font-extrabold uppercase tracking-wider text-muted" lang="en">Grandpa explains</p>
                 <ul className="mt-1 space-y-1 text-base leading-snug">
                   {groupsOf(current.more).map((g) => (
                     <li key={g}>
@@ -133,13 +134,13 @@ export function Ladder({ page }: { page: LadderPage }) {
                     </li>
                   ))}
                 </ul>
-                <button onClick={() => setExplained(0)} className={`mt-2 ${OUTLINE_BUTTON}`}>
+                <button onClick={() => setExplained(0)} className={`mt-2 ${OUTLINE_BUTTON}`} lang="en">
                   {finished ? "← Back to the steps" : `← Back to the steps (${step + 1} is next)`}
                 </button>
               </div>
             </motion.div>
           ) : (
-            <button onClick={() => setExplained(step)} className={`mt-2 ${OUTLINE_BUTTON}`}>
+            <button onClick={() => setExplained(step)} className={`mt-2 ${OUTLINE_BUTTON}`} lang="en">
               🔍 Who are they?
             </button>
           ))}
@@ -149,7 +150,7 @@ export function Ladder({ page }: { page: LadderPage }) {
             <RichText blocks={page.ending} />
           </motion.div>
         )}
-        {step === 0 && <p className="text-muted">Tap the glowing step 1 to begin.</p>}
+        {step === 0 && <p className="text-muted" lang="en">Tap the glowing step 1 to begin.</p>}
       </div>
     </div>
   );
@@ -159,6 +160,7 @@ export function Lights({ page }: { page: LightsPage }) {
   const [out, setOut] = useState(0);
   const [final, setFinal] = useState(false);
   const all = out === page.lights.length;
+  const names = page.names ?? { asker: "Janaka", answerer: "Yajnavalkya" };
   return (
     <div>
       <RichText blocks={page.intro} />
@@ -181,19 +183,19 @@ export function Lights({ page }: { page: LightsPage }) {
       <div aria-live="polite" className="mt-4 space-y-3">
         {page.lights.slice(0, out).map((l) => (
           <motion.div key={l.label} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-1 rounded-2xl bg-surface-2 p-3 text-lg">
-            <p><strong>Janaka:</strong> <Inline text={l.ask} /></p>
-            <p><strong>Yajnavalkya:</strong> <Inline text={l.answer} /></p>
+            <p><strong>{names.asker}:</strong> <Inline text={l.ask} /></p>
+            <p><strong>{names.answerer}:</strong> <Inline text={l.answer} /></p>
           </motion.div>
         ))}
         {all && (
           <div className="space-y-3 rounded-2xl bg-[#2b2f6b] p-4 text-[#fff4c9]">
-            <p className="text-lg"><strong>Janaka:</strong> <Inline text={page.finalAsk} /></p>
+            <p className="text-lg"><strong>{names.asker}:</strong> <Inline text={page.finalAsk} /></p>
             {!final ? (
-              <Button onClick={() => setFinal(true)}>✨ What is left? Think, then tap</Button>
+              <Button onClick={() => setFinal(true)} lang="en">✨ What is left? Think, then tap</Button>
             ) : (
               <motion.p initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="font-display text-xl font-bold">
                 <span aria-hidden className="mr-2 drop-shadow-[0_0_12px_#ffe48a]">✨</span>
-                <strong>Yajnavalkya:</strong> <Inline text={page.finalAnswer} />
+                <strong>{names.answerer}:</strong> <Inline text={page.finalAnswer} />
               </motion.p>
             )}
           </div>

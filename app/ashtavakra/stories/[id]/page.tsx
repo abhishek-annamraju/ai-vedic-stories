@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { STORIES, getStory } from "@/lib/content/ashtavakra";
 import { TellStory } from "@/components/deck/TellStory";
+import { getStoryTe } from "@/lib/content/ashtavakra/stories.te";
 import { neighbours } from "@/lib/journey";
 
 export function generateStaticParams() {
@@ -19,5 +20,7 @@ export default async function StoryPage({ params }: PageProps<"/ashtavakra/stori
   if (!story) notFound();
   const { next } = neighbours(`/ashtavakra/stories/${id}`);
   // Keyed so moving to the next story fully resets the reader.
-  return <TellStory key={id} story={story} next={next ? { href: next.href, title: next.title } : undefined} />;
+  // Only this story's translations are sent to the reader, not every story in every language.
+  const translations = { te: getStoryTe(id) };
+  return <TellStory key={id} story={story} translations={translations} next={next ? { href: next.href, title: next.title } : undefined} />;
 }

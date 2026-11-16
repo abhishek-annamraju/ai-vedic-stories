@@ -89,9 +89,12 @@ function qa(lines) {
 }
 
 /* ---------------- stories ---------------- */
+/** Stories from every "*stories*.md" in a folder. Translations (content/ashtavakra/<lang>/) use the same format. */
+function parseStories(dir) {
 const stories = [];
-for (const f of files.filter((f) => f.includes("stories"))) {
-  for (const block of splitBy(read(f), "## ")) {
+const mdFiles = readdirSync(dir).filter((f) => f.endsWith(".md") && f.includes("stories")).sort();
+for (const f of mdFiles) {
+  for (const block of splitBy(readFileSync(join(dir, f), "utf8").replace(/\r\n/g, "\n"), "## ")) {
     const m = block.heading.match(/^Story (\d+) — (.+)$/);
     if (!m) continue;
     const meta = fields(block.lines);
@@ -120,6 +123,9 @@ for (const f of files.filter((f) => f.includes("stories"))) {
     });
   }
 }
+return stories.sort((a, b) => a.number - b.number);
+}
+const stories = parseStories(SRC);
 
 /* ---------------- chapters ---------------- */
 function speakerOf(raw) {
@@ -197,8 +203,20 @@ for (const f of files.filter((f) => f.includes("chapters"))) {
 }
 
 chapters.sort((a, b) => a.number - b.number);
-stories.sort((a, b) => a.number - b.number);
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, "stories.json"), JSON.stringify(stories, null, 2) + "\n");
 writeFileSync(join(OUT, "chapters.json"), JSON.stringify(chapters, null, 2) + "\n");
+/* ---------------- translations ---------------- */
+// content/ashtavakra/<lang>/*.md → generated/stories.<lang>.json (words only; structure, faces and sources come
+// from the English stories, which the app checks the translation against).
+const translations = readdirSync(SRC, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+for (const lang of translations) {
+  const translated = parseStories(join(SRC, lang)).map(({ id, title, subtitle, sourceBadge, pages, reflection, teaches }) => ({
+    id, title, subtitle, sourceBadge, pages, reflection, teaches,
+  }));
+  writeFileSync(join(OUT, `stories.${lang}.json`), JSON.stringify(translated, null, 2) + "\n");
+  const titles = Object.fromEntries(translated.map((t) => [t.id, { title: t.title, subtitle: t.subtitle }]));
+  writeFileSync(join(OUT, `story-titles.${lang}.json`), JSON.stringify(titles, null, 2) + "\n");
+  console.log(`Wrote ${translated.length} ${lang} stories`);
+}
 console.log(`Wrote ${stories.length} stories and ${chapters.length} chapters to ${OUT}`);

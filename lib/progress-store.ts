@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { Lang } from "./i18n";
 
 export type Milestone =
   | { kind: "story"; id: string; title: string }
@@ -13,6 +14,8 @@ interface Settings {
   night: boolean;
   calm: boolean;
   textSize: "md" | "lg" | "xl";
+  /** The language Grandpa tells the stories in (the app's buttons stay in English). Missing in older saves. */
+  lang?: Lang;
 }
 
 interface ProgressState {

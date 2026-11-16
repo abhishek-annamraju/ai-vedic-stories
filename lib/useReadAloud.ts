@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { GrandpaMood } from "@/lib/grandpa";
 import { pickGrandpaVoice, voicePlan } from "@/lib/grandpa-voice";
-import { clipId } from "@/lib/narration";
+import { clipId, isTelugu } from "@/lib/narration";
 import RECORDED from "@/lib/voice-manifest.json";
 
 export { toSpeech } from "./speech";
@@ -49,7 +49,10 @@ export function useReadAloud() {
     (text: string, mood: GrandpaMood | undefined, id: number) => {
       if (!hasSpeech) return;
       const synth = window.speechSynthesis;
-      const voice = pickGrandpaVoice(synth.getVoices());
+      // A Telugu card needs a Telugu voice; an English voice reading Telugu letters would only spell nonsense.
+      const telugu = isTelugu(text);
+      const voice = telugu ? (synth.getVoices().find((v) => v.lang.toLowerCase().startsWith("te")) ?? null) : pickGrandpaVoice(synth.getVoices());
+      if (telugu && !voice) return;
       const plan = voicePlan(text, mood);
       const say = (i: number) => {
         if (id !== run.current || i >= plan.length) return;

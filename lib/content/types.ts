@@ -50,6 +50,8 @@ export interface LadderPage extends StoryPageBase {
   intro: RichText;
   /** `more`: Grandpa explaining who or what the numbered things are, shown on "Who are they?". */
   steps: { n: number; who: "vandin" | "ashtavakra"; said: string; more?: string }[];
+  /** The two debaters' names in the story's language (English when missing). */
+  names?: { vandin: string; ashtavakra: string };
   ending: RichText;
 }
 
@@ -61,6 +63,8 @@ export interface LightsPage extends StoryPageBase {
   finalAsk: string;
   finalAnswer: string;
   after?: RichText;
+  /** The asker's and answerer's names in the story's language (English when missing). */
+  names?: { asker: string; answerer: string };
 }
 
 export type StoryPage = TextPage | RiddlePage | LadderPage | LightsPage;

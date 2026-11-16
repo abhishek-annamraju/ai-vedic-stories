@@ -71,7 +71,7 @@ function Sparkles() {
 
 function PartLabel({ deck, card }: { deck: Deck; card: Card }) {
   return (
-    <div className="flex items-center justify-center gap-2 text-[var(--card-accent)]" aria-hidden>
+    <div className="flex items-center justify-center gap-2 text-[var(--card-accent)]" aria-hidden lang="en">
       <span className="h-px w-8 bg-current sm:w-14" />
       <span className="rounded-full bg-[var(--card-chip)] px-3 py-0.5 font-display text-sm font-extrabold text-[var(--card-chip-ink)]">
         Part {card.part + 1} of {deck.parts.length}
@@ -99,7 +99,7 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
       return (
         <div className="relative py-4 text-center">
           <Sparkles />
-          <p className="font-display text-base font-extrabold uppercase tracking-widest text-[var(--card-accent)]">Grandpa opens his story bag…</p>
+          <p className="font-display text-base font-extrabold uppercase tracking-widest text-[var(--card-accent)]" lang="en">Grandpa opens his story bag…</p>
           <h1 className="mt-3 font-story-title text-4xl font-bold leading-tight sm:text-5xl">{b.title}</h1>
           <Flourish />
           <p className="font-story text-xl italic sm:text-2xl">
@@ -184,13 +184,13 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
     case "question":
       return (
         <div className="text-center">
-          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-[var(--card-accent)]">Grandpa asks you</p>
+          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-[var(--card-accent)]" lang="en">Grandpa asks you</p>
           <Flourish />
           <p className="mx-auto max-w-2xl font-story text-2xl font-semibold leading-snug sm:text-[1.8rem]">
             <Inline text={b.question} />
           </p>
           {!revealed ? (
-            <button onClick={onReveal} className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#f59e2c] px-6 font-display text-lg font-extrabold text-[#3a2210] shadow-[0_4px_0_#c97a14]">
+            <button onClick={onReveal} lang="en" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#f59e2c] px-6 font-display text-lg font-extrabold text-[#3a2210] shadow-[0_4px_0_#c97a14]">
               🤔 Hmm… tell me, Grandpa!
             </button>
           ) : (
@@ -225,7 +225,7 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
     case "try":
       return (
         <div className="text-center">
-          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-[var(--card-accent)]">Try this today</p>
+          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-[var(--card-accent)]" lang="en">Try this today</p>
           <h2 className="mt-1 font-story-title text-3xl font-bold">{b.title}</h2>
           <Flourish />
           <p className={clsx(prose, "mx-auto max-w-2xl")}>
@@ -237,21 +237,26 @@ function CardFace({ deck, card, firstOfPart, revealed, onReveal, completed, next
       return (
         <div className="relative py-4 text-center">
           <Sparkles />
-          <p className="font-story-title text-6xl font-bold text-[var(--card-drop)]">The End</p>
+          <p className="font-story-title text-6xl font-bold text-[var(--card-drop)]" lang={b.title ? undefined : "en"}>{b.title ?? "The End"}</p>
+          {b.line && <p className="mt-1 font-story text-2xl font-bold">{b.line}</p>}
           <Flourish />
           <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 10, delay: 0.3 }} className="text-6xl" aria-hidden>
             🪷
           </motion.p>
-          <p className="mt-2 font-story text-xl">{completed ? "A lotus has bloomed on your path!" : "A lotus blooms on your path!"}</p>
+          <p className="mt-2 font-story text-xl" lang="en">{completed ? "A lotus has bloomed on your path!" : "A lotus blooms on your path!"}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {next && (
               <span className="inline-flex items-center gap-2">
                 <Grandpa mood="kid-surprise" size={56} decorative />
-                <ButtonLink href={next.href}>Up next: {next.title} →</ButtonLink>
+                <ButtonLink href={next.href}>
+                  <span>
+                    <span lang="en">Up next:</span> {next.title} →
+                  </span>
+                </ButtonLink>
               </span>
             )}
             <ButtonLink href="/ashtavakra" variant="soft">
-              All stories
+              <span lang="en">All stories</span>
             </ButtonLink>
           </div>
         </div>
@@ -432,6 +437,7 @@ export function StoryDeck({
                 onDragEnd={onDragEnd}
                 aria-live="polite"
                 aria-roledescription="story card"
+                lang={deck.lang}
                 className={clsx(
                   "parchment absolute inset-0 flex touch-pan-y flex-col overflow-hidden",
                   !interactive && "cursor-grab active:cursor-grabbing"

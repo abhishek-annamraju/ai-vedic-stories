@@ -14,6 +14,14 @@ const PERSONA = `Accent: a clear, authentic INDIAN English accent — an elderly
 Voice: a warm, loving Indian grandfather in his seventies telling a story to his grandchildren sitting close at his feet. Every word should hold their complete attention.
 Delivery: spellbinding and intimate, a smile in the voice; lean on the important words, take small pauses before surprises, and change your voice a little for each character who speaks. Never sound like a newsreader, an audiobook narrator or a robot.`;
 
+const PERSONA_TE = `Language: speak in natural, fluent TELUGU, exactly as written (Telugu script). Never translate or switch to English.
+Accent: a native Telugu speaker from Andhra / Telangana — an elderly Telugu thatayya (grandfather), with the warm, musical rhythm of spoken Telugu, clear consonants and long vowels where they are written.
+Voice: a loving Telugu grandfather in his seventies telling a bedtime story (katha) to his grandchildren sitting close at his feet. Every word should hold their complete attention.
+Delivery: spellbinding and intimate, a smile in the voice; lean on the important words, take small pauses before surprises, and change your voice a little for each character who speaks. Never sound like a newsreader or a robot.`;
+
+/** Telugu letters: a card in Telugu gets the Telugu storyteller. */
+export const isTelugu = (text: string) => /[\u0C00-\u0C7F]/.test(text);
+
 const MOMENT: Record<Feeling, string> = {
   warm: "This moment: warm and cosy, gently drawing the children in.",
   excited: "This moment: joyful and exciting! Brighter and a little quicker, eyes twinkling, celebrate with the children.",
@@ -81,13 +89,13 @@ export function spokenText(text: string) {
 
 /** Acting directions for one card: Grandpa's persona, the feeling of the moment, and any comic effects in it. */
 export function narrationInstructions(mood: GrandpaMood | undefined, text = "") {
-  const lines = [PERSONA, MOMENT[feelingOf(mood)]];
+  const lines = [isTelugu(text) ? PERSONA_TE : PERSONA, MOMENT[feelingOf(mood)]];
   const sounds = soundEffectsIn(text);
   if (sounds.length)
     lines.push(
       `Sound effects: ${sounds.map((s) => `"${s}"`).join(", ")}. PERFORM each one as a real, theatrical sound the way a grandpa hamming it up for children would — growl a "Grrr", groan an "Argh", gasp a gasp, laugh a "Ha ha" as a real belly laugh, make a "Splash" or "Whoosh" sound big and wet or windy, gulp a "Gulp". Never read them flatly as words. Then slip straight back into Grandpa's storytelling voice.`
     );
-  if (VOICE_TAG.test(spokenText(text)))
+  if (isTelugu(text) || VOICE_TAG.test(spokenText(text)))
     lines.push(
       "Character voices: when the words say how someone speaks (a deep voice, a whisper, a roar, a squeak, a grumble), give that character's line exactly that voice: big and booming, tiny and squeaky, hushed, grumpy. Exaggerate it playfully, like a comic storyteller."
     );

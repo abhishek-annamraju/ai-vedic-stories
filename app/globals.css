@@ -273,6 +273,27 @@ body {
   .sfx { animation: none; }
 }
 
+/* Telugu stories: Baloo Tammudu 2 for every story font, with a little more room between lines for the
+   stacked letters. (Text marked lang="en" inside a Telugu card keeps its English fonts.) */
+:lang(te) {
+  font-family: var(--font-telugu), var(--font-body), system-ui, sans-serif;
+}
+:is(p, li, h1, h2, h3, span, strong, em, button):lang(te) {
+  font-family: var(--font-telugu), var(--font-body), system-ui, sans-serif;
+}
+:is(p, li):lang(te) {
+  line-height: 1.7;
+}
+/* Telugu has no italic letters; slanting them looks broken, so emphasis stays upright and a touch bolder. */
+:is(em, i, .italic):lang(te) {
+  font-style: normal;
+  font-weight: 600;
+}
+/* Before the saved language loads, a Telugu reader sees the card frame but not a flash of English words. */
+:root[data-lang="te"] .lang-pending article {
+  visibility: hidden;
+}
+
 /* Day/night-only pieces of the scenery */
 .only-night { display: none; }
 :root[data-theme="night"] .only-night { display: inline; }

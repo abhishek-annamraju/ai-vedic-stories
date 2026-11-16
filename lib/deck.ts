@@ -2,6 +2,7 @@ import type { Beat, Chapter, RichText, Story, StoryPage, VisualSpec } from "@/li
 import type { GrandpaMood } from "@/lib/grandpa";
 import { moodForTeaching, splitBeats, beatKind } from "@/lib/content/beats";
 import { toSpeech } from "@/lib/speech";
+import type { Lang } from "@/lib/i18n";
 
 /**
  * Everything Grandpa tells — a story or a Gita chapter — becomes one deck of cards. Each card knows
@@ -17,7 +18,8 @@ export type CardBody =
   | { type: "question"; question: string; reveal: string }
   | { type: "moral"; title: string; items: string[] }
   | { type: "try"; title: string; text: string }
-  | { type: "end" };
+  /** title/line: how the story ends in its own language ("The End" when missing). */
+  | { type: "end"; title?: string; line?: string };
 
 export interface Card {
   body: CardBody;
@@ -29,6 +31,8 @@ export interface Card {
 
 export interface Deck {
   title: string;
+  /** The language the story is told in (the card's lang attribute and Grandpa's voice). */
+  lang: Lang;
   /** Grandpa's face once he has answered the "Grandpa asks you" card. */
   answerMood: GrandpaMood;
   parts: string[];
@@ -37,13 +41,30 @@ export interface Deck {
 
 const plain = (s: string) => toSpeech([s]);
 
-export function storyDeck(story: Story): Deck {
+/** What Grandpa says around a story, in each language. ("Katha Kanchiki, manam intiki" is how Telugu stories end.) */
+const SAYS: Record<Lang, { welcome: (title: string, subtitle: string) => string; teachesTitle: string; end: string; endTitle?: string; endLine?: string }> = {
+  en: {
+    welcome: (t, s) => `Come, sit close, my dear… This is the story of ${t}. ${s}.`,
+    teachesTitle: "What this story teaches",
+    end: "The end. A lotus blooms on your path!",
+  },
+  te: {
+    welcome: (t, s) => `రండి, దగ్గరగా కూర్చోండి నా బంగారాలూ… ఇది "${t}" కథ. ${s}.`,
+    teachesTitle: "ఈ కథ ఏం నేర్పిస్తుంది",
+    end: "శుభం! కథ కంచికి, మనం ఇంటికి! నీ దారిలో ఒక తామర పువ్వు విరిసింది!",
+    endTitle: "శుభం",
+    endLine: "కథ కంచికి, మనం ఇంటికి!",
+  },
+};
+
+export function storyDeck(story: Story, lang: Lang = "en"): Deck {
+  const say = SAYS[lang];
   const cards: Card[] = [
     {
       body: { type: "cover", title: story.title, subtitle: story.subtitle, note: story.sourceBadge },
       mood: "tell-dramatic",
       part: 0,
-      speak: `Come, sit close, my dear… This is the story of ${story.title}. ${story.subtitle}.`,
+      speak: say.welcome(story.title, story.subtitle),
     },
   ];
   story.pages.forEach((p, i) => {
@@ -56,10 +77,10 @@ export function storyDeck(story: Story): Deck {
   const end = story.pages.length - 1;
   cards.push(
     { body: { type: "question", question: story.reflection.question, reveal: story.reflection.reveal }, mood: "pondering-idea", part: end, speak: plain(story.reflection.question) },
-    { body: { type: "moral", title: "What this story teaches", items: story.teaches }, mood: "seedling", part: end, speak: `What this story teaches. ${toSpeech(story.teaches)}` },
-    { body: { type: "end" }, mood: "kite", part: end, speak: "The end. A lotus blooms on your path!" }
+    { body: { type: "moral", title: say.teachesTitle, items: story.teaches }, mood: "seedling", part: end, speak: `${say.teachesTitle}. ${toSpeech(story.teaches)}` },
+    { body: { type: "end", title: say.endTitle, line: say.endLine }, mood: "kite", part: end, speak: say.end }
   );
-  return { title: story.title, answerMood: "idea", parts: story.pages.map((p) => p.title), cards };
+  return { title: story.title, lang, answerMood: "idea", parts: story.pages.map((p) => p.title), cards };
 }
 
 export function chapterDeck(chapter: Chapter): Deck {
@@ -90,5 +111,5 @@ export function chapterDeck(chapter: Chapter): Deck {
     { body: { type: "try", title: chapter.practice.title, text: chapter.practice.text }, mood: "meditating", part: 3, speak: `Try this. ${chapter.practice.title}. ${plain(chapter.practice.text)}` },
     { body: { type: "end" }, mood: "namaste-wink", part: 3, speak: "The end of this chapter. A lotus blooms on your path!" }
   );
-  return { title: `Chapter ${chapter.number}: ${chapter.title}`, answerMood: "thumbs-up", parts, cards };
+  return { title: `Chapter ${chapter.number}: ${chapter.title}`, lang: "en", answerMood: "thumbs-up", parts, cards };
 }

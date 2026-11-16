@@ -9,6 +9,15 @@ import { useHasMounted } from "@/lib/useHasMounted";
 import { ButtonLink } from "@/components/ui/Button";
 import { STORIES } from "@/lib/content/ashtavakra";
 import { Grandpa } from "@/components/grandpa/Grandpa";
+import { useLang } from "@/lib/useLang";
+import { storyTitle } from "@/lib/story-titles";
+import type { Lang } from "@/lib/i18n";
+
+/** A stop's title in the story language (Gita chapters are English-only for now). */
+function titleIn(stop: JourneyStop, lang: Lang) {
+  return stop.kind === "story" ? storyTitle(stop.id, lang, { title: stop.title, subtitle: stop.tagline }).title : stop.title;
+}
+const isTold = (stop: JourneyStop, lang: Lang) => stop.kind === "story" && lang !== "en" && titleIn(stop, lang) !== stop.title;
 
 const ROW = 140;
 const OFFSETS = [0, 70, 96, 70, 0, -70, -96, -70];
@@ -26,6 +35,8 @@ function Trail({ count }: { count: number }) {
 
 function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" | "current" | "upcoming" }) {
   const reduce = useReducedMotion();
+  const lang = useLang();
+  const title = titleIn(stop, lang);
   const big = stop.kind === "chapter" && stop.number === 18;
   const label = stop.kind === "story" ? `Story ${stop.index + 1}` : `Chapter ${stop.number}`;
   return (
@@ -38,7 +49,7 @@ function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" 
         )}
         <Link
           href={stop.href}
-          aria-label={`${label}: ${stop.title}${state === "done" ? " (finished)" : state === "current" ? " (up next)" : ""}`}
+          aria-label={`${label}: ${title}${state === "done" ? " (finished)" : state === "current" ? " (up next)" : ""}`}
           className="group flex flex-col items-center rounded-3xl"
         >
           <motion.span
@@ -63,7 +74,7 @@ function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" 
             {state === "done" ? <span aria-hidden>🪷</span> : stop.kind === "story" ? <span aria-hidden>📖</span> : stop.number}
           </motion.span>
           <span className="mt-1.5 line-clamp-2 rounded-xl bg-surface/90 px-2 text-center font-display text-sm font-bold leading-tight group-hover:underline">
-            {stop.title}
+            <span lang={isTold(stop, lang) ? lang : undefined}>{title}</span>
           </span>
           {big && <span className="text-xs font-bold text-muted">100 verses!</span>}
         </Link>
@@ -88,6 +99,7 @@ function Section({ stops, startIndex, states }: { stops: JourneyStop[]; startInd
 
 export function JourneyMap() {
   const mounted = useHasMounted();
+  const lang = useLang();
   const storiesDone = useProgress((s) => s.storiesDone);
   const chaptersDone = useProgress((s) => s.chaptersDone);
   const sd = mounted ? storiesDone : [];
@@ -122,7 +134,9 @@ export function JourneyMap() {
           </p>
         </div>
         {next ? (
-          <ButtonLink href={next.href}>{bloomed === 0 ? "Start the adventure" : "Continue"}: {next.title} →</ButtonLink>
+          <ButtonLink href={next.href}><span>
+            {bloomed === 0 ? "Start the adventure" : "Continue"}: <span lang={isTold(next, lang) ? lang : undefined}>{titleIn(next, lang)}</span> →
+          </span></ButtonLink>
         ) : (
           <p className="font-display text-lg font-bold">You walked the whole path! 🎉</p>
         )}

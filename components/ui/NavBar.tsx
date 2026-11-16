@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
 import { Grandpa } from "@/components/grandpa/Grandpa";
+import { LanguageToggle } from "./LanguageToggle";
 
 const LINKS = [
   { href: "/", label: "Home", icon: "🏡", match: (p: string) => p === "/" },
@@ -24,6 +25,7 @@ export function NavBar() {
               Grandpa’s <span className="text-saffron">Story Bag</span>
             </span>
           </Link>
+          <div className="flex items-center gap-2">
           <ul className="hidden items-center gap-1 sm:flex">
             {LINKS.map((l) => {
               const active = l.match(pathname);
@@ -43,6 +45,8 @@ export function NavBar() {
               );
             })}
           </ul>
+          <LanguageToggle />
+          </div>
         </nav>
       </header>
       {/* Thumb-friendly tab bar on phones */}

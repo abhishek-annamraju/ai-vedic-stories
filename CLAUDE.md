@@ -18,7 +18,8 @@ never store chats, keep answers child-safe. Any change here needs a test in `lib
 **Content is data.** Story and chapter words live in `content/<collection>/*.md` (source of truth) and are compiled
 by `npm run content` into `lib/content/<collection>/generated/`. Staging, interactions and visuals are layered on
 in `lib/content/<collection>/*.ts`. The UI never hard-codes teaching text. New collections go in
-`lib/content/collections.ts`.
+`lib/content/collections.ts`. Translations (Telugu now, Hindi next) are markdown twins in `content/<collection>/<lang>/`
+with exactly the same structure; only the stories change language, never the app's controls.
 
 **Faithfulness rules (non-negotiable):**
 - Retell in our own words: engaging and simple, but never lose the crux of the original.

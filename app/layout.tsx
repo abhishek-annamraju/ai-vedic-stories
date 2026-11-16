@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Fraunces, Lora, Nunito } from "next/font/google";
+import { Baloo_2, Baloo_Tammudu_2, Fraunces, Lora, Nunito } from "next/font/google";
 import { NavBar } from "@/components/ui/NavBar";
 import { ForestBackdrop } from "@/components/scene/ForestBackdrop";
 import { SettingsSync, SETTINGS_INIT } from "@/components/ui/SettingsSync";
@@ -16,6 +16,8 @@ const body = Nunito({ variable: "--font-body", subsets: ["latin", "latin-ext"] }
 // Storybook serifs for the parchment story cards.
 const storyTitle = Fraunces({ variable: "--font-story-title", subsets: ["latin"], weight: ["600", "700"] });
 const storyText = Lora({ variable: "--font-story", subsets: ["latin", "latin-ext"] });
+// Telugu stories: the Telugu member of the Baloo family the app already uses. Loaded only when Telugu is on.
+const telugu = Baloo_Tammudu_2({ variable: "--font-telugu", subsets: ["telugu"], weight: ["400", "500", "700"], preload: false });
 
 export const metadata: Metadata = {
   title: "Grandpa’s Story Bag — Vedic stories for little learners",
@@ -30,7 +32,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-theme="night"
-      className={`${display.variable} ${body.variable} ${storyTitle.variable} ${storyText.variable} h-full`} suppressHydrationWarning>
+      className={`${display.variable} ${body.variable} ${storyTitle.variable} ${storyText.variable} ${telugu.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SETTINGS_INIT }} />
       </head>
