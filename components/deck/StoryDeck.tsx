@@ -347,8 +347,14 @@ export function StoryDeck({
     if (card.body.type === "end" && !completed) onComplete();
   }, [card, completed, onComplete]);
 
-  const { speak } = reader;
-  useEffect(() => speak(card.speak, card.mood), [card, speak]);
+  // "Read to me" is for English only for now: the Telugu mode has no speaker button, and switching to Telugu
+  // stops any reading in progress.
+  const canRead = reader.supported && deck.lang === "en";
+  const { speak, setOn } = reader;
+  useEffect(() => {
+    if (deck.lang === "en") speak(card.speak, card.mood);
+    else setOn(false);
+  }, [card, speak, setOn, deck.lang]);
 
   const isRevealed = revealed.includes(index);
   const mood: GrandpaMood = card.body.type === "question" && isRevealed ? deck.answerMood : card.mood;
@@ -461,7 +467,7 @@ export function StoryDeck({
                     revealed={isRevealed}
                     onReveal={() => {
                       setRevealed([...revealed, index]);
-                      if (card.body.type === "question") speak(toSpeech([card.body.reveal]), deck.answerMood);
+                      if (card.body.type === "question" && deck.lang === "en") speak(toSpeech([card.body.reveal]), deck.answerMood);
                     }}
                     completed={completed}
                     next={next}
@@ -474,7 +480,7 @@ export function StoryDeck({
 
           {/* Read to me · dots · Next */}
           <div className="mt-4 flex shrink-0 items-center justify-between gap-2 sm:mt-5">
-            {reader.supported ? (
+            {canRead ? (
               <button
                 onClick={() => reader.setOn(!reader.on)}
                 aria-pressed={reader.on}

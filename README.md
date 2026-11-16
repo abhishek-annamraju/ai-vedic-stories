@@ -62,8 +62,8 @@ home page, My Path, Me, the welcome, celebrations and the grown-ups page — **e
 - **App words**: `<T en="…" te="…" />` / `useTx()` (`components/ui/T.tsx`). Account messages: `lib/account-messages.ts`.
 - **Ask Grandpa** answers in Telugu (an extra system instruction after the cached rules), with Telugu fixed replies,
   and catches personal details written in Telugu too (`lib/safety.ts`, tested in `lib/ask-grandpa.test.ts`).
-- **Voice**: Telugu cards are recorded with a Telugu-thatayya direction. Unrecorded Telugu cards use a device Telugu
-  voice if there is one, otherwise stay silent. `lib/content/translations.test.ts` checks all of the above.
+- **Voice**: “Read to me” is English-only for now — the Telugu mode shows no speaker button, and switching to
+  Telugu stops any reading. (Telugu clips recorded so far stay in `public/voice/` for when it comes back.) `lib/content/translations.test.ts` checks all of the above.
 - **Adding Hindi**: `content/ashtavakra/hi/`, `stories.hi.ts` / `chapters.hi.ts` / `interactive.hi.ts`, `"hi"` in
   `lib/i18n.ts`, a `hi` string next to each `te` one, a Devanagari font in `app/layout.tsx`.
 
