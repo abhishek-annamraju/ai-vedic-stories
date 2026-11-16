@@ -47,8 +47,8 @@ Wikisource (both blocked from the build sandbox) — never fill them in from mem
 
 ## Languages (English · తెలుగు)
 
-The **EN | తెలుగు** switch sits in the story reader (stories and Gita chapters). The choice is remembered on the
-device and switches every word in the app to Telugu — stories, chapters, games, Grandpa's voice and replies, the
+The **EN | తెలుగు** switch sits in the story reader (stories and Gita chapters). **Telugu is the default**; the
+choice is remembered on the device and switches every word in the app to Telugu — stories, chapters, games, Grandpa's voice and replies, the
 home page, My Path, Me, the welcome, celebrations and the grown-ups page — **except buttons**, which stay English.
 
 - **Stories and chapters** are markdown twins in `content/ashtavakra/<lang>/` (Telugu: `te/`) with the same pages,

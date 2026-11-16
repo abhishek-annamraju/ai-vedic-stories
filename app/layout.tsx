@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="night"
+    <html lang="en" data-theme="night" data-lang="te"
       className={`${display.variable} ${body.variable} ${storyTitle.variable} ${storyText.variable} ${telugu.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SETTINGS_INIT }} />

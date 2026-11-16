@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Lang } from "./i18n";
+import { DEFAULT_LANG, type Lang } from "./i18n";
 
 export type Milestone =
   | { kind: "story"; id: string; title: string }
@@ -40,7 +40,7 @@ interface ProgressState {
 type PersistedProgress = Pick<ProgressState, "storiesDone" | "chaptersDone" | "settings" | "owner">;
 
 // Night is the default: Grandpa tells his stories under the stars.
-const DEFAULT_SETTINGS: Settings = { night: true, calm: false, textSize: "md" };
+const DEFAULT_SETTINGS: Settings = { night: true, calm: false, textSize: "md", lang: DEFAULT_LANG };
 
 export const useProgress = create<ProgressState>()(
   persist(
