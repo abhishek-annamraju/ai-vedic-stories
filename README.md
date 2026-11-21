@@ -46,6 +46,13 @@ word for word.
 (`RICHARDS` in `chapters.ts`). The rest are TODO until the text can be fetched from realization.org or
 Wikisource (both blocked from the build sandbox) — never fill them in from memory.
 
+## Next collection: Stories from the Upanishads
+
+Research catalogue in `content/upanishads/research/` (all 108 Upanishads, the stories in the principal and minor
+ones, the retelling order, misattributed stories and caveats). The home page shows the collection as **coming next**
+with the planned order (`lib/content/upanishads/plan.ts`, tested against the research). Retellings go in
+`content/upanishads/` in the same format as the Ashtavakra stories — see `content/upanishads/README.md`.
+
 ## Languages (English · తెలుగు)
 
 The **EN | తె** switch sits at the top right of every page. **Telugu is the default**; the choice is remembered on

@@ -14,4 +14,16 @@ export const COLLECTIONS: Collection[] = [
     },
     available: true,
   },
+  {
+    slug: "upanishads",
+    title: "Stories from the Upanishads",
+    subtitle: "Seekers, teachers and the biggest questions",
+    blurb: "A boy who visits Death, a pinch of salt that vanishes in water, a tiny seed that holds a whole banyan tree — the oldest question-and-answer stories of India.",
+    available: false,
+    te: {
+      title: "ఉపనిషత్తుల కథలు",
+      subtitle: "వెతికేవాళ్ళు, గురువులు, అతిపెద్ద ప్రశ్నలు",
+      blurb: "యముడి ఇంటికి వెళ్ళిన ఒక పిల్లవాడు, నీళ్ళలో కనిపించకుండా కరిగిపోయే చిటికెడు ఉప్పు, మొత్తం మర్రిచెట్టును తనలో దాచుకున్న ఒక చిన్న విత్తనం — మన దేశంలోని అతి పాత ప్రశ్న-జవాబు కథలు.",
+    },
+  },
 ];

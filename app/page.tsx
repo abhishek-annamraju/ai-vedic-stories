@@ -7,6 +7,7 @@ import { AskGrandpaButton } from "@/components/chat/AskGrandpaButton";
 import type { GrandpaMood } from "@/lib/grandpa";
 import { T } from "@/components/ui/T";
 import { PATH_HREF } from "@/lib/routes";
+import { UPANISHAD_PLAN } from "@/lib/content/upanishads/plan";
 
 const HOW: { mood: GrandpaMood; title: string; text: string; te: [string, string] }[] = [
   { mood: "big-book", title: "Listen to a story", text: "Grandpa reads it page by page, with pictures.", te: ["కథ విను", "తాతయ్య ఒక్కో పేజీ బొమ్మలతో చదివి వినిపిస్తాడు."] },
@@ -74,7 +75,7 @@ export default function Home() {
         🎒 <T en="What’s in the bag?" te="సంచిలో ఏముంది?" />
       </h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        {COLLECTIONS.map((c) => (
+        {COLLECTIONS.filter((c) => c.available).map((c) => (
           <Link key={c.slug} href={PATH_HREF} className="card group flex items-center gap-4 p-5 transition hover:-translate-y-1">
             <Grandpa mood="story-magic" size={96} decorative />
             <div>
@@ -89,6 +90,45 @@ export default function Home() {
               </p>
             </div>
           </Link>
+        ))}
+        {COLLECTIONS.filter((c) => !c.available).map((c) => (
+          <section key={c.slug} aria-labelledby={`next-${c.slug}`} className="card p-5">
+            <div className="flex items-center gap-4">
+              <Grandpa mood="telescope" size={96} decorative />
+              <div>
+                <p className="inline-block rounded-full bg-saffron-soft px-3 py-0.5 text-sm font-extrabold">
+                  <T en="Coming next" te="తర్వాత వచ్చేవి" />
+                </p>
+                <h3 id={`next-${c.slug}`} className="mt-1 font-display text-2xl font-extrabold">
+                  <T en={c.title} te={c.te?.title ?? c.title} />
+                </h3>
+                <p className="font-bold text-saffron">
+                  <T en={c.subtitle} te={c.te?.subtitle ?? c.subtitle} />
+                </p>
+              </div>
+            </div>
+            <p className="mt-2 text-muted">
+              <T en={c.blurb} te={c.te?.blurb ?? c.blurb} />
+            </p>
+            {c.slug === "upanishads" && (
+              <>
+                <p className="mt-3 font-display font-bold">
+                  <T en="Grandpa is getting these ready:" te="తాతయ్య వీటిని సిద్ధం చేస్తున్నాడు:" />
+                </p>
+                <ol className="mt-1 space-y-0.5 text-sm">
+                  {UPANISHAD_PLAN.slice(0, 6).map((s) => (
+                    <li key={s.n}>
+                      <span aria-hidden>📜 </span>
+                      <T en={s.title} te={s.te.title} />
+                    </li>
+                  ))}
+                  <li className="text-muted">
+                    <T en={`…and ${UPANISHAD_PLAN.length - 6} more`} te={`…ఇంకా ${UPANISHAD_PLAN.length - 6} కథలు`} />
+                  </li>
+                </ol>
+              </>
+            )}
+          </section>
         ))}
         <div className="card border-dashed p-5">
           <h3 className="font-display text-xl font-extrabold">
