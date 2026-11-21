@@ -16,4 +16,4 @@ and wired into the app. The build does not read this folder.
 | R07 | U30–U33 Prashna, Mundaka | received |
 | R08 | U34–U38 Aitareya, Chandogya 1 | received |
 | R09 | U39–U42 Kaushitaki, Maitri | received |
-| R10 | U43–U57 minor Upanishads | waiting |
+| R10 | U43–U57 minor Upanishads | received |

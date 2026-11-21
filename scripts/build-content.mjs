@@ -265,3 +265,25 @@ for (const lang of translations) {
   console.log(`Wrote ${translated.length} ${lang} stories`);
 }
 console.log(`Wrote ${stories.length} stories and ${chapters.length} chapters to ${OUT}`);
+
+/* ---------------- other collections (stories only) ---------------- */
+// content/<collection>/*-stories-*.md → lib/content/<collection>/generated/stories.json, and the same for any
+// translation folder inside it. Research notes and raw deliveries (research/, incoming/) are not read.
+for (const collection of ["upanishads"]) {
+  const src = join(root, "content", collection);
+  const out = join(root, "lib/content", collection, "generated");
+  mkdirSync(out, { recursive: true });
+  const own = parseStories(src);
+  writeFileSync(join(out, "stories.json"), JSON.stringify(own, null, 2) + "\n");
+  const langs = readdirSync(src, { withFileTypes: true }).filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name)).map((d) => d.name);
+  for (const lang of langs) {
+    const words = parseStories(join(src, lang)).map(({ id, title, subtitle, sourceBadge, pages, reflection, teaches }) => ({ id, title, subtitle, sourceBadge, pages, reflection, teaches }));
+    writeFileSync(join(out, `stories.${lang}.json`), JSON.stringify(words, null, 2) + "\n");
+    writeFileSync(join(out, `story-titles.${lang}.json`), JSON.stringify(Object.fromEntries(words.map((t) => [t.id, { title: t.title, subtitle: t.subtitle }])), null, 2) + "\n");
+  }
+  for (const lang of ["te"]) if (!langs.includes(lang)) {
+    writeFileSync(join(out, `stories.${lang}.json`), "[]\n");
+    writeFileSync(join(out, `story-titles.${lang}.json`), "{}\n");
+  }
+  console.log(`Wrote ${own.length} ${collection} stories${langs.length ? ` (+ ${langs.join(", ")})` : ""}`);
+}
