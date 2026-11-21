@@ -7,6 +7,9 @@ import { GrandpaSays } from "@/components/grandpa/Grandpa";
 import { useAccount } from "@/lib/account-store";
 import { AccountForms } from "./MyStoryBag";
 import { T } from "@/components/ui/T";
+import { LanguageToggle } from "@/components/ui/LanguageToggle";
+import { LocalLang } from "@/lib/useLang";
+import type { Lang } from "@/lib/i18n";
 
 const DISMISSED = "story-bag-welcome-later";
 
@@ -27,6 +30,7 @@ export function WelcomeGate() {
   const pathname = usePathname();
   const reduce = useReducedMotion();
   const [later, setLater] = useState(false);
+  const [popupLang, setPopupLang] = useState<Lang>("en");
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // Read the "maybe later" choice once we're in the browser.
@@ -65,8 +69,10 @@ export function WelcomeGate() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
+          <LocalLang.Provider value={popupLang}>
           <motion.div
             role="dialog"
+            lang={popupLang}
             aria-modal="true"
             aria-labelledby="welcome-title"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.96 }}
@@ -79,6 +85,9 @@ export function WelcomeGate() {
               <h2 id="welcome-title" className="font-display text-2xl font-extrabold">
                 <T en="Welcome to Grandpa’s Story Bag!" te="తాతయ్య కథల సంచికి స్వాగతం!" />
               </h2>
+              {/* The pop-up opens in English; this switch only changes the pop-up. */}
+              <div className="flex shrink-0 items-center gap-1">
+              <LanguageToggle value={popupLang} onChange={setPopupLang} label="Welcome language" />
               <button
                 ref={closeRef}
                 onClick={dismiss}
@@ -87,6 +96,7 @@ export function WelcomeGate() {
               >
                 ✕
               </button>
+              </div>
             </div>
             <GrandpaSays mood="child-namaste" size={84} tone="saffron" className="mt-2">
               <T
@@ -99,6 +109,7 @@ export function WelcomeGate() {
               Maybe later — just tell me a story!
             </button>
           </motion.div>
+          </LocalLang.Provider>
         </motion.div>
       )}
     </AnimatePresence>
