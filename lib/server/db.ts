@@ -39,7 +39,9 @@ export async function ensureTables() {
          stories_done text[] not null default '{}',
          chapters_done int[] not null default '{}',
          updated_at timestamptz not null default now()
-       );`
+       );
+       alter table story_bag_users add column if not exists last_seen_at timestamptz;
+       alter table story_bag_users add column if not exists visits int not null default 0;`
     )
     .then(() => undefined)
     .catch((e) => {

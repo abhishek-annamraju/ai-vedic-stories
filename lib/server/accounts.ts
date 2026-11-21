@@ -30,7 +30,15 @@ export async function currentUser(): Promise<{ key: string; name: string } | nul
     `select u.name_key, u.display_name from story_bag_sessions s join story_bag_users u using (name_key) where s.token_hash = $1`,
     [sha(token)]
   );
-  return r.rowCount ? { key: r.rows[0].name_key, name: r.rows[0].display_name } : null;
+  if (!r.rowCount) return null;
+  const key = r.rows[0].name_key;
+  // Usage for the admin page: when this story bag was last opened, and how many visits (a visit = 30 quiet minutes apart).
+  await getPool().query(
+    `update story_bag_users set visits = visits + case when last_seen_at is null or last_seen_at < now() - interval '30 minutes' then 1 else 0 end,
+       last_seen_at = now() where name_key = $1`,
+    [key]
+  );
+  return { key, name: r.rows[0].display_name };
 }
 
 export async function endSession() {

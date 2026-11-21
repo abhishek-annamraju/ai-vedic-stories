@@ -39,7 +39,7 @@ export function WelcomeGate() {
     return () => clearTimeout(t);
   }, []);
 
-  const open = checked && status === "out" && !later && !pathname.startsWith("/me");
+  const open = checked && status === "out" && !later && !pathname.startsWith("/me") && !pathname.startsWith("/admin");
 
   const dismiss = () => {
     try {

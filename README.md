@@ -82,6 +82,15 @@ home page, My Path, Me, the welcome, celebrations and the grown-ups page — **e
 - **Adding Hindi**: `content/ashtavakra/hi/`, `stories.hi.ts` / `chapters.hi.ts` / `interactive.hi.ts`, `"hi"` in
   `lib/i18n.ts`, a `hi` string next to each `te` one, a Devanagari font in `app/layout.tsx`.
 
+## Admin page (`/admin`)
+
+For the app's owner: every story bag and how it is used — last active, visits (one per 30 quiet minutes), devices
+logged in, lotuses in each collection, joined — plus totals (active today / 7 / 30 days, new this week) and the most
+finished stories. Set **`ADMIN_PASSKEY`** (8+ characters) on the server; without it the page stays locked. The
+passkey unlocks a signed, httpOnly cookie for 12 hours (changing the passkey logs everyone out); tries are limited to
+5 a minute and 20 an hour. The page is never linked from the app and is not indexed. Ask Grandpa questions are never
+logged, so they are not counted.
+
 ## My story bag (saving progress)
 
 `/me` — a child picks a unique one-word story name like “Laddoo” (checked live; Grandpa suggests only free names, adding a small number once a word is taken). To

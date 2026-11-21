@@ -154,7 +154,7 @@ export function AskGrandpa() {
         aria-controls="ask-grandpa"
         className={clsx(
           "fixed bottom-20 right-3 z-40 flex items-center gap-1 rounded-full border-2 border-border bg-surface p-1 font-display font-extrabold shadow-lg transition hover:-translate-y-0.5 sm:bottom-6 sm:right-6 sm:pr-4",
-          (open || isStoryScreen(pathname)) && "hidden",
+          (open || isStoryScreen(pathname) || pathname.startsWith("/admin")) && "hidden",
           open && !isStoryScreen(pathname) && "sm:flex"
         )}
       >
