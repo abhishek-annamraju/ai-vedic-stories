@@ -3,7 +3,7 @@
  * Records Grandpa's voice with OpenAI text-to-speech, once.
  *
  *   npx tsx scripts/voice/export.ts > scripts/voice/narration.json   # what to record
- *   node scripts/voice/generate.mjs [--limit N] [--prune]               # record what's missing
+ *   node scripts/voice/generate.mjs [--limit N] [--prune] [--lang en|te] [--jobs N]   # record what's missing
  *
  * Needs OPENAI_API_KEY (or a proxy that injects it), curl and ffmpeg. Each clip is compressed to a small mono
  * MP3 in public/voice/<id>.mp3, and lib/voice-manifest.json lists the clips that exist so the app knows which
@@ -26,11 +26,18 @@ const VOICE = /export const TTS_VOICE = "([a-z]+)"/.exec(readFileSync(join(root,
 const args = process.argv.slice(2);
 const limit = args.includes("--limit") ? Number(args[args.indexOf("--limit") + 1]) : Infinity;
 const prune = args.includes("--prune");
+// --lang en / te: record only English or only Telugu lines (Telugu cards have Telugu letters). --jobs: how many at once.
+const onlyLang = args.includes("--lang") ? args[args.indexOf("--lang") + 1] : null;
+const jobs = args.includes("--jobs") ? Number(args[args.indexOf("--jobs") + 1]) : 4;
+const isTelugu = (t) => /[\u0C00-\u0C7F]/.test(t);
 const key = process.env.OPENAI_API_KEY || "proxy-injected";
 
 const lines = JSON.parse(readFileSync(join(root, "scripts/voice/narration.json"), "utf8"));
 mkdirSync(OUT, { recursive: true });
-const todo = lines.filter((l) => !existsSync(join(OUT, `${l.id}.mp3`))).slice(0, limit);
+const todo = lines
+  .filter((l) => !existsSync(join(OUT, `${l.id}.mp3`)))
+  .filter((l) => !onlyLang || (onlyLang === "te") === isTelugu(l.text))
+  .slice(0, limit);
 const already = lines.filter((l) => existsSync(join(OUT, `${l.id}.mp3`))).length;
 console.log(`${lines.length} clips, ${already} already recorded, recording ${todo.length} with voice "${VOICE}"`);
 
@@ -60,7 +67,7 @@ let done = 0;
 let failed = 0;
 const queue = [...todo];
 await Promise.all(
-  Array.from({ length: 4 }, async () => {
+  Array.from({ length: jobs }, async () => {
     while (queue.length) {
       const line = queue.shift();
       try {
