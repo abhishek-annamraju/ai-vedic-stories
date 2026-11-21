@@ -95,7 +95,7 @@ That is why, the Upanishad says, people don't call these powers "speeches" or "e
 
 ### Page 1 — Svetaketu at the assembly
 
-Young **Svetaketu**, son of Uddalaka (the same student from file R01), went to an assembly of the **Panchala** people. **King Pravahana Jaivali** was there.
+Young **Svetaketu**, son of Uddalaka (the same proud student from the first stories), went to an assembly of the **Panchala** people. **King Pravahana Jaivali** was there.
 
 The king asked him: "Young man, has your father taught you?"
 

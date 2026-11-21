@@ -1,4 +1,5 @@
 import { CHAPTERS, STORIES } from "@/lib/content/ashtavakra";
+import UPANISHAD_INDEX from "@/lib/content/upanishads/generated/stories-index.json";
 
 export type JourneyStop =
   | { kind: "story"; id: string; title: string; tagline: string; href: string; index: number }
@@ -24,17 +25,28 @@ export const JOURNEY: JourneyStop[] = [
   })),
 ];
 
+/** The Upanishad stories, in their retelling order (U01–U57). */
+export const UPANISHAD_JOURNEY: JourneyStop[] = UPANISHAD_INDEX.map((s, i) => ({
+  kind: "story" as const,
+  id: s.id,
+  title: s.title,
+  tagline: s.subtitle,
+  href: `/upanishads/stories/${s.id}`,
+  index: i,
+}));
+
 export function isDone(stop: JourneyStop, storiesDone: string[], chaptersDone: number[]) {
   return stop.kind === "story" ? storiesDone.includes(stop.id) : chaptersDone.includes(stop.number);
 }
 
 /** The first stop not yet completed — where the little rishi sits on the map. Never locks anything. */
-export function nextStop(storiesDone: string[], chaptersDone: number[]) {
-  return JOURNEY.find((s) => !isDone(s, storiesDone, chaptersDone)) ?? null;
+export function nextStop(storiesDone: string[], chaptersDone: number[], journey: JourneyStop[] = JOURNEY) {
+  return journey.find((s) => !isDone(s, storiesDone, chaptersDone)) ?? null;
 }
 
 /** Previous / next neighbours along the path, for the "continue" buttons. */
 export function neighbours(href: string) {
-  const i = JOURNEY.findIndex((s) => s.href === href);
-  return { prev: i > 0 ? JOURNEY[i - 1] : null, next: i >= 0 && i < JOURNEY.length - 1 ? JOURNEY[i + 1] : null };
+  const journey = href.startsWith("/upanishads/") ? UPANISHAD_JOURNEY : JOURNEY;
+  const i = journey.findIndex((s) => s.href === href);
+  return { prev: i > 0 ? journey[i - 1] : null, next: i >= 0 && i < journey.length - 1 ? journey[i + 1] : null };
 }

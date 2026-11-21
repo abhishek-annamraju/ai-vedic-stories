@@ -1,5 +1,7 @@
 import { BOOKS, FREE_TEXTS, STORIES, UNCERTAINTIES, UNCERTAINTIES_TE, SOURCE_KIND_LABEL, RICHARDS_TODO } from "@/lib/content/ashtavakra";
 import { STORIES_TE } from "@/lib/content/ashtavakra/stories.te";
+import { UPANISHAD_STORIES } from "@/lib/content/upanishads/stories";
+import { UPANISHAD_STORIES_TE } from "@/lib/content/upanishads/stories.te";
 import { T } from "@/components/ui/T";
 
 import { Grandpa, GrandpaSays } from "@/components/grandpa/Grandpa";
@@ -164,6 +166,29 @@ export default function AboutPage() {
             return (
               <li key={s.id}>
                 <T md en={`**${s.title}** — ${s.sourceBadge}`} te={te ? `**${te.title}** — ${te.sourceBadge}` : `**${s.title}** — ${s.sourceBadge}`} />
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="card p-5">
+        <H2 mood="telescope">
+          <T en="The Upanishad stories" te="ఉపనిషత్తుల కథలు" />
+        </H2>
+        <p className="mt-2">
+          <T
+            en="57 stories retold in original plain English from the Upanishads, in a beginner’s order. Stories U01–U42 come from the principal Upanishads; check them against Max Müller (Sacred Books of the East, vols 1 and 15) or Hume. Stories U43–U57 come from minor Upanishads, which are later texts (many medieval) and are labelled “Minor Upanishad — later text”; a few of their details are still to be checked against a translation (Aiyar, the Adyar Library, Olivelle). Delicate parts (caste, old customs, a death) are told gently, as history."
+            te="ఉపనిషత్తుల నుండి 57 కథలు, మా సొంత సులువైన మాటల్లో, మొదలుపెట్టేవాళ్ళకు అనువైన వరుసలో. U01–U42 కథలు ముఖ్య ఉపనిషత్తుల నుండి వచ్చాయి; వాటిని మాక్స్ ముల్లర్ (సేక్రెడ్ బుక్స్ ఆఫ్ ది ఈస్ట్, 1, 15 సంపుటాలు) లేదా హ్యూమ్ అనువాదాలతో పోల్చి చూడొచ్చు. U43–U57 కథలు చిన్న ఉపనిషత్తుల నుండి — ఇవి తర్వాతి కాలపు గ్రంథాలు (చాలావరకు మధ్యయుగానివి), వాటికి “చిన్న ఉపనిషత్తు — తర్వాతి కాలపు గ్రంథం” అని గుర్తు పెట్టాం; వాటిలో కొన్ని వివరాలను ఇంకా అనువాదాలతో (అయ్యర్, అడయార్ లైబ్రరీ, ఒలివెల్) పోల్చి చూడాలి. సున్నితమైన విషయాలను (కులం, పాత ఆచారాలు, ఒక మరణం) మెల్లగా, చరిత్రగా చెబుతాం."
+          />
+        </p>
+        <ul className="mt-3 grid gap-1 text-sm">
+          {UPANISHAD_STORIES.map((s, i) => {
+            const te = UPANISHAD_STORIES_TE.find((t) => t.id === s.id);
+            const n = `U${String(i + 1).padStart(2, "0")}`;
+            return (
+              <li key={s.id}>
+                <T md en={`${n} **${s.title}** — ${s.sourceBadge}`} te={te ? `${n} **${te.title}** — ${te.sourceBadge}` : `${n} **${s.title}** — ${s.sourceBadge}`} />
               </li>
             );
           })}

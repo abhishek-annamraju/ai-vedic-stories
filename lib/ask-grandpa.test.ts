@@ -130,6 +130,13 @@ describe("request shape", () => {
     expect(SYSTEM_PROMPT).toContain("Chapter 20: Free While Living");
   });
 
+  it("knows the Upanishad stories too, and accepts them as context", () => {
+    expect(SYSTEM_PROMPT).toContain("STORIES FROM THE UPANISHADS");
+    expect(SYSTEM_PROMPT).toContain("Nachiketa and the God of Death");
+    expect(SYSTEM_PROMPT).toContain("Maitreya Goes to Kailasa");
+    expect(sanitizeInput({ question: "Why did he refuse?", context: "Story: Nachiketa and the God of Death" })?.context).toBe("Story: Nachiketa and the God of Death");
+  });
+
   it("only offers moods that have stickers", () => {
     for (const m of ANSWER_MOODS) expect(GRANDPA).toHaveProperty(m);
   });

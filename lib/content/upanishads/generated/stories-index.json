@@ -1,0 +1,344 @@
+[
+  {
+    "id": "u01-know-one-know-all",
+    "title": "The Proud Student Comes Home",
+    "subtitle": "\"Did you learn the one thing that explains everything?\"",
+    "sourceBadge": "From the Chandogya Upanishad · 6.1–6.2"
+  },
+  {
+    "id": "u02-the-fifteen-day-fast",
+    "title": "The Fifteen-Day Fast",
+    "subtitle": "Why a hungry mind forgets",
+    "sourceBadge": "From the Chandogya Upanishad · 6.7"
+  },
+  {
+    "id": "u03-honey-rivers-tree",
+    "title": "Honey, Rivers and the Living Tree",
+    "subtitle": "Three pictures of one reality",
+    "sourceBadge": "From the Chandogya Upanishad · 6.9–6.11"
+  },
+  {
+    "id": "u04-the-banyan-seed",
+    "title": "The Banyan Seed",
+    "subtitle": "The invisible thing that holds up the giant tree",
+    "sourceBadge": "From the Chandogya Upanishad · 6.12"
+  },
+  {
+    "id": "u05-salt-in-water",
+    "title": "Salt in Water",
+    "subtitle": "You can't see it, but it's everywhere",
+    "sourceBadge": "From the Chandogya Upanishad · 6.13"
+  },
+  {
+    "id": "u06-the-way-home",
+    "title": "The Way Home from Gandhara",
+    "subtitle": "A blindfolded man, a dying man, and the test of truth",
+    "sourceBadge": "From the Chandogya Upanishad · 6.14–6.16"
+  },
+  {
+    "id": "u07-nachiketa",
+    "title": "Nachiketa and the God of Death",
+    "subtitle": "The boy who turned down every treasure for one answer",
+    "sourceBadge": "From the Katha Upanishad · 1.1.1–1.1.29"
+  },
+  {
+    "id": "u08-the-chariot",
+    "title": "The Chariot",
+    "subtitle": "Who is really driving your life?",
+    "sourceBadge": "From the Katha Upanishad · 1.3.3–9"
+  },
+  {
+    "id": "u09-the-yaksha",
+    "title": "The Yaksha and the Blade of Grass",
+    "subtitle": "The day the gods couldn't burn a single straw",
+    "sourceBadge": "From the Kena Upanishad · 3.1–4.3"
+  },
+  {
+    "id": "u10-bhrigu",
+    "title": "Bhrigu Asks His Father",
+    "subtitle": "Five answers, each one deeper",
+    "sourceBadge": "From the Taittiriya Upanishad · 3.1–3.6"
+  },
+  {
+    "id": "u11-teachers-farewell",
+    "title": "The Teacher's Farewell",
+    "subtitle": "Advice for the day you graduate",
+    "sourceBadge": "From the Taittiriya Upanishad · 1.11"
+  },
+  {
+    "id": "u12-satyakama-truth",
+    "title": "The Boy Who Told the Truth",
+    "subtitle": "\"I don't know who my father is.\"",
+    "sourceBadge": "From the Chandogya Upanishad · 4.4"
+  },
+  {
+    "id": "u13-satyakama-teachers-in-nature",
+    "title": "The Bull, the Fire, the Swan and the Diver-Bird",
+    "subtitle": "When the world itself becomes your teacher",
+    "sourceBadge": "From the Chandogya Upanishad · 4.4.5–4.9"
+  },
+  {
+    "id": "u14-upakosala",
+    "title": "Upakosala and the Talking Fires",
+    "subtitle": "The student who was left behind",
+    "sourceBadge": "From the Chandogya Upanishad · 4.10–4.15"
+  },
+  {
+    "id": "u15-raikva",
+    "title": "Raikva, the Man Under the Cart",
+    "subtitle": "The king, the two swans and the hidden sage",
+    "sourceBadge": "From the Chandogya Upanishad · 4.1–4.3"
+  },
+  {
+    "id": "u16-ushasti",
+    "title": "Ushasti and the Beans",
+    "subtitle": "A hungry scholar teaches the king's priests",
+    "sourceBadge": "From the Chandogya Upanishad · 1.10–1.11"
+  },
+  {
+    "id": "u17-senses-contest",
+    "title": "The Quarrel of the Senses",
+    "subtitle": "Who is the most important part of you?",
+    "sourceBadge": "From the Chandogya Upanishad · 5.1"
+  },
+  {
+    "id": "u18-svetaketu-and-jaivali",
+    "title": "Five Questions from a King",
+    "subtitle": "When the proud student meets a wiser king",
+    "sourceBadge": "From the Chandogya Upanishad · 5.3–5.10"
+  },
+  {
+    "id": "u19-ashvapati",
+    "title": "The King Who Taught the Teachers",
+    "subtitle": "Six scholars, six pieces, one whole",
+    "sourceBadge": "From the Chandogya Upanishad · 5.11–5.24"
+  },
+  {
+    "id": "u20-narada-sanatkumara",
+    "title": "Narada's Sorrow",
+    "subtitle": "He knew everything, and still wasn't happy",
+    "sourceBadge": "From the Chandogya Upanishad · 7.1–7.26"
+  },
+  {
+    "id": "u21-indra-virochana",
+    "title": "Indra and Virochana",
+    "subtitle": "Two kings, one teacher, a pan of water, and 101 years",
+    "sourceBadge": "From the Chandogya Upanishad · 8.7–8.12"
+  },
+  {
+    "id": "u22-first-being-afraid",
+    "title": "The First Being Who Was Afraid",
+    "subtitle": "Where does fear come from?",
+    "sourceBadge": "From the Brihadaranyaka Upanishad · 1.4.1–1.4.10"
+  },
+  {
+    "id": "u23-balaki-ajatashatru",
+    "title": "The Boastful Scholar and the Sleeping Man",
+    "subtitle": "Twelve answers, and one sleeping man",
+    "sourceBadge": "From the Brihadaranyaka Upanishad · 2.1"
+  },
+  {
+    "id": "u24-maitreyi",
+    "title": "Maitreyi's Choice",
+    "subtitle": "\"If the whole world's wealth were mine, would I live forever?\"",
+    "sourceBadge": "From the Brihadaranyaka Upanishad · 2.4 and 4.5"
+  },
+  {
+    "id": "u25-three-das",
+    "title": "The Three Da's",
+    "subtitle": "One syllable, three lessons, and the voice of thunder",
+    "sourceBadge": "From the Brihadaranyaka Upanishad · 5.2"
+  },
+  {
+    "id": "u26-thousand-cows",
+    "title": "The Thousand Cows with Golden Horns",
+    "subtitle": "\"Whoever is the wisest, take them home.\"",
+    "sourceBadge": "From the Brihadaranyaka Upanishad · 3.1–3.5"
+  },
+  {
+    "id": "u27-gargi",
+    "title": "Gargi's Two Arrows",
+    "subtitle": "The woman who stood up to question the greatest sage",
+    "sourceBadge": "From the Brihadaranyaka Upanishad · 3.6 and 3.8"
+  },
+  {
+    "id": "u28-inner-controller-shakalya",
+    "title": "The Inner Controller, and the Last Challenger",
+    "subtitle": "Uddalaka's question and Shakalya's countdown of the gods",
+    "sourceBadge": "From the Brihadaranyaka Upanishad · 3.7 and 3.9"
+  },
+  {
+    "id": "u29-janaka-lessons",
+    "title": "Janaka's Lessons: Half-Truths, Fearlessness and the Caterpillar",
+    "subtitle": "A king gives away his kingdom for the truth",
+    "sourceBadge": "From the Brihadaranyaka Upanishad · 4.1–4.4"
+  },
+  {
+    "id": "u30-six-seekers",
+    "title": "Six Seekers and a Year of Waiting",
+    "subtitle": "\"Live with me one more year. Then ask.\"",
+    "sourceBadge": "From the Prashna Upanishad · 1.1–1.2"
+  },
+  {
+    "id": "u31-breath-queen-bee",
+    "title": "Breath and the Queen Bee",
+    "subtitle": "What happens when the life-force rises to leave",
+    "sourceBadge": "From the Prashna Upanishad · 2.1–2.13"
+  },
+  {
+    "id": "u32-sukesha",
+    "title": "Sukesha Will Not Lie",
+    "subtitle": "\"I don't know\" said to a prince",
+    "sourceBadge": "From the Prashna Upanishad · 6.1–6.8"
+  },
+  {
+    "id": "u33-shaunaka-two-birds",
+    "title": "The Householder's Question, and the Two Birds",
+    "subtitle": "\"What is it that, once known, makes everything known?\"",
+    "sourceBadge": "From the Mundaka Upanishad · 1.1.1–9, 1.2.7–13, 2.2.3–4, 3.1.1–2, 3.1.6, 3.2.8"
+  },
+  {
+    "id": "u34-gods-need-a-home",
+    "title": "The Gods Who Needed a Home",
+    "subtitle": "Why the human body is \"well made\"",
+    "sourceBadge": "From the Aitareya Upanishad · 1.1–1.2"
+  },
+  {
+    "id": "u35-food-ran-away",
+    "title": "The Food That Ran Away",
+    "subtitle": "A funny chase, and a deep question",
+    "sourceBadge": "From the Aitareya Upanishad · 1.3.1–1.3.14"
+  },
+  {
+    "id": "u36-vamadeva",
+    "title": "Vamadeva Speaks from the Womb",
+    "subtitle": "A sage who remembered everything before he was born",
+    "sourceBadge": "From the Aitareya Upanishad · 2.1.5–2.1.6, quoting the Rigveda (4.27.1)"
+  },
+  {
+    "id": "u37-gods-demons-breath",
+    "title": "The Gods, the Demons and the Breath",
+    "subtitle": "The one power that evil couldn't touch",
+    "sourceBadge": "From the Chandogya Upanishad · 1.2"
+  },
+  {
+    "id": "u38-dogs-chant",
+    "title": "The Dogs Who Sang for Their Supper",
+    "subtitle": "A joke from 2,500 years ago",
+    "sourceBadge": "From the Chandogya Upanishad · 1.12"
+  },
+  {
+    "id": "u39-chitra-riddle",
+    "title": "King Chitra's Riddle",
+    "subtitle": "\"Who are you?\" asks Brahma at the end of the journey",
+    "sourceBadge": "From the Kaushitaki Upanishad · 1.1–1.7"
+  },
+  {
+    "id": "u40-pratardana",
+    "title": "Indra's Gift to King Pratardana",
+    "subtitle": "\"Know me. That is the greatest gift.\"",
+    "sourceBadge": "From the Kaushitaki Upanishad · 3.1–3.9"
+  },
+  {
+    "id": "u41-brihadratha",
+    "title": "The King Who Gave Up His Throne",
+    "subtitle": "\"In this world, I am like a frog in a dry well.\"",
+    "sourceBadge": "From the Maitri Upanishad · 1.2–2.2"
+  },
+  {
+    "id": "u42-valakhilyas",
+    "title": "Who Drives the Chariot of the Body?",
+    "subtitle": "The tiny sages and the lifeless puppet",
+    "sourceBadge": "From the Maitri Upanishad · 2.3–2.6"
+  },
+  {
+    "id": "u43-shuka-janaka-maha",
+    "title": "Shuka at King Janaka's Gate",
+    "subtitle": "The young sage who was kept waiting, then tested",
+    "sourceBadge": "Minor Upanishad — later text · Maha Upanishad, chapter 2"
+  },
+  {
+    "id": "u44-ribhu-annapurna",
+    "title": "Ribhu and the Goddess Annapurna",
+    "subtitle": "The boon that was answered with silence",
+    "sourceBadge": "Minor Upanishad — later text · Annapurna Upanishad, chapter 1"
+  },
+  {
+    "id": "u45-ribhu-varaha",
+    "title": "Ribhu Asks for Nothing but Knowledge",
+    "subtitle": "Twelve years of practice, and one simple wish",
+    "sourceBadge": "Minor Upanishad — later text · Varaha Upanishad, chapter 1"
+  },
+  {
+    "id": "u46-dakshinamurti",
+    "title": "The Silent Teacher Under the Banyan Tree",
+    "subtitle": "How did Markandeya live in such bliss?",
+    "sourceBadge": "Minor Upanishad — later text · Dakshinamurti Upanishad"
+  },
+  {
+    "id": "u47-paingala",
+    "title": "Twelve Years of Service",
+    "subtitle": "The student who waited before asking",
+    "sourceBadge": "Minor Upanishad — later text · Paingala Upanishad, chapter 1"
+  },
+  {
+    "id": "u48-muktika",
+    "title": "Hanuman's Question",
+    "subtitle": "Rama names all 108 Upanishads",
+    "sourceBadge": "Minor Upanishad — later text · Muktika Upanishad, chapter 1"
+  },
+  {
+    "id": "u49-kali-santarana",
+    "title": "How to Cross the Age of Kali",
+    "subtitle": "Narada asks, Brahma answers with sixteen names",
+    "sourceBadge": "Minor Upanishad — later text · Kali-santarana Upanishad"
+  },
+  {
+    "id": "u50-who-are-you-rudra-devi",
+    "title": "\"Who Are You?\": Rudra and the Goddess",
+    "subtitle": "Two answers to the same question",
+    "sourceBadge": "Minor Upanishad — later text · Atharvashiras Upanishad 1; Devi Upanishad 1–2"
+  },
+  {
+    "id": "u51-rudraksha",
+    "title": "The Tears of Shiva",
+    "subtitle": "Where the sacred beads came from",
+    "sourceBadge": "Minor Upanishad — later text · Rudrakshajabala Upanishad"
+  },
+  {
+    "id": "u52-gopala-tapani-yamuna",
+    "title": "The River That Parted",
+    "subtitle": "The gopis, the sage Durvasa and a riddle about truth",
+    "sourceBadge": "Minor Upanishad — later text · Gopala-tapani Upanishad, second part (Uttara)"
+  },
+  {
+    "id": "u53-krishna-upanishad",
+    "title": "The Sages Who Longed to Embrace Rama",
+    "subtitle": "A promise across two lifetimes",
+    "sourceBadge": "Minor Upanishad — later text · Krishna Upanishad"
+  },
+  {
+    "id": "u54-shukarahasya",
+    "title": "Shiva Teaches Shuka",
+    "subtitle": "A father asks a god to teach his son",
+    "sourceBadge": "Minor Upanishad — later text · Shukarahasya Upanishad"
+  },
+  {
+    "id": "u55-avadhuta",
+    "title": "Who Is an Avadhuta?",
+    "subtitle": "Dattatreya describes the completely free one",
+    "sourceBadge": "Minor Upanishad — later text · Avadhuta Upanishad"
+  },
+  {
+    "id": "u56-jabala-janaka",
+    "title": "Janaka Asks About Renunciation",
+    "subtitle": "\"When should one renounce?\"",
+    "sourceBadge": "Minor Upanishad — later text · Jabala Upanishad, chapter 4"
+  },
+  {
+    "id": "u57-maitreya-kailasa",
+    "title": "Maitreya Goes to Kailasa",
+    "subtitle": "A sage asks Shiva for the highest truth",
+    "sourceBadge": "Minor Upanishad — later text · Maitreya Upanishad, chapters 2–3"
+  }
+]

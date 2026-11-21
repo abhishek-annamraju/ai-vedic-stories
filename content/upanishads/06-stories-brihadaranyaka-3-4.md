@@ -293,7 +293,7 @@ The Upanishad ends the chapter with this: **Brahman is awareness and bliss.** It
 
 ### Reflection
 
-- **Question:** Shakalya counted the gods all the way from 3,306 down to one. What does that countdown teach?
+- **Question:** Shakalya kept asking how many gods there really are, and the answer came down from 3,306 to one. What does that countdown teach?
 - **Reveal:** That the many gods are different faces of **one** reality. We can describe it in thousands of ways, or in one. The deeper you go, the simpler it gets. It's like looking at waves, then the ocean, then water itself.
 
 ### What this teaches

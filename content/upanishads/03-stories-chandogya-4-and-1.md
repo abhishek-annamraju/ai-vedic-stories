@@ -407,5 +407,5 @@ Then each priest came to him humbly and asked, "What is the deity of my chant?" 
 ### Version notes
 
 - Source: Chandogya Upanishad 1.10–1.11.
-- The same Ushasti (spelled **Ushasta**) appears again in Brihadaranyaka 3.4, questioning Yajnavalkya at King Janaka's court (see file R06).
+- The same Ushasti (spelled **Ushasta**) appears again in Brihadaranyaka 3.4, questioning Yajnavalkya at King Janaka's court.
 - His "head will fall off" warnings are a dramatic way of saying "you'll fail badly". Explain this in the app.

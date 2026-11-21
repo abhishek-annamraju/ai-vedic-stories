@@ -46,12 +46,20 @@ word for word.
 (`RICHARDS` in `chapters.ts`). The rest are TODO until the text can be fetched from realization.org or
 Wikisource (both blocked from the build sandbox) — never fill them in from memory.
 
-## Next collection: Stories from the Upanishads
+## Stories from the Upanishads
 
-Research catalogue in `content/upanishads/research/` (all 108 Upanishads, the stories in the principal and minor
-ones, the retelling order, misattributed stories and caveats). The home page shows the collection as **coming next**
-with the planned order (`lib/content/upanishads/plan.ts`, tested against the research). Retellings go in
-`content/upanishads/` in the same format as the Ashtavakra stories — see `content/upanishads/README.md`.
+57 stories (U01–U57), retold in original plain English in a beginner's order, with Telugu twins. Their path is on the
+Me page (`/me#upanishads`, grouped by Upanishad); each story is at `/upanishads/stories/<id>`.
+
+- Words: `content/upanishads/NN-stories-*.md` (converted from the deliveries in `content/upanishads/incoming/`, with
+  their app notes applied) and `content/upanishads/te/`. Research catalogue: `content/upanishads/research/`.
+- Faces: `lib/content/upanishads/moods.ts` (a hand-picked face per page and per card). Sources: worked out per story
+  in `lib/content/upanishads/stories.ts` (the story's own reference + the public-domain translation to check against).
+- U43–U57 come from minor Upanishads and carry the badge "Minor Upanishad — later text"; some of their details are
+  still to be checked against a translation (noted in each story's version notes and on the grown-ups page).
+- Stories share one builder (`lib/content/story-builder.ts`) with the Ashtavakra stories. Short "…said:" lead-ins
+  join the card they introduce in this collection.
+- Ask Grandpa knows these stories too. Recorded voice: not yet (OpenAI credits); English cards use the device voice.
 
 ## Languages (English · తెలుగు)
 

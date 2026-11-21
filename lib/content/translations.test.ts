@@ -8,6 +8,8 @@ import { CHAPTERS } from "./ashtavakra";
 import { chapterDeck, storyDeck } from "../deck";
 import { chapterTitle, storyTitle } from "../story-titles";
 import { soundEffectsIn } from "../narration";
+import { UPANISHAD_STORIES } from "./upanishads/stories";
+import { UPANISHAD_STORIES_TE } from "./upanishads/stories.te";
 
 const TE_DIR = join(__dirname, "../../content/ashtavakra/te");
 const norm = (s: string) => s.replace(/\*+/g, "").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
@@ -86,5 +88,30 @@ describe("Telugu Gita chapters", () => {
   it("leaves the English chapters' spoken words exactly as recorded", () => {
     const en = CHAPTERS[0];
     expect(chapterDeck(en).cards[0].speak).toBe(`Chapter 1. ${en.title}. ${en.inOneLine}`);
+  });
+});
+
+describe("Telugu Upanishad stories", () => {
+  it("tells every Upanishad story in Telugu", () => {
+    expect(UPANISHAD_STORIES_TE.map((s) => s.id)).toEqual(UPANISHAD_STORIES.map((s) => s.id));
+  });
+
+  it("keeps every card and Grandpa face of the English story, with no English left on a card", () => {
+    for (const te of UPANISHAD_STORIES_TE) {
+      const en = UPANISHAD_STORIES.find((s) => s.id === te.id)!;
+      const [a, b] = [storyDeck(en), storyDeck(te, "te")];
+      expect(b.cards.map((c) => `${c.body.type}:${c.mood}:${c.part}`), te.id).toEqual(a.cards.map((c) => `${c.body.type}:${c.mood}:${c.part}`));
+      for (const c of b.cards) if (c.speak.trim()) expect(c.speak, te.id).toMatch(TELUGU);
+      for (const p of te.pages) expect(p.title, te.id).toMatch(TELUGU);
+      expect(storyTitle(te.id, "te", en).title).toBe(te.title);
+    }
+  });
+
+  it("labels the minor Upanishads as later texts in Telugu too", () => {
+    for (const te of UPANISHAD_STORIES_TE.filter((s) => s.sourceKind === "minor-upanishad")) expect(te.sourceBadge, te.id).toMatch(/తర్వాతి కాలపు/);
+  });
+
+  it("never uses a caste slur", () => {
+    expect(JSON.stringify(UPANISHAD_STORIES_TE)).not.toMatch(/చమార్|మాదిగ/);
   });
 });

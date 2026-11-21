@@ -13,13 +13,15 @@ export const COLLECTIONS: Collection[] = [
       blurb: "ఎనిమిది వంకరలున్న ఒక పిల్లవాడు రాజసభ మొత్తాన్నీ తెలివిలో ఓడిస్తాడు — తర్వాత ఒక రాజుకు, అసలు అతను ఎవరో నేర్పిస్తాడు.",
     },
     available: true,
+    href: "/me#path",
   },
   {
     slug: "upanishads",
     title: "Stories from the Upanishads",
     subtitle: "Seekers, teachers and the biggest questions",
     blurb: "A boy who visits Death, a pinch of salt that vanishes in water, a tiny seed that holds a whole banyan tree — the oldest question-and-answer stories of India.",
-    available: false,
+    available: true,
+    href: "/me#upanishads",
     te: {
       title: "ఉపనిషత్తుల కథలు",
       subtitle: "వెతికేవాళ్ళు, గురువులు, అతిపెద్ద ప్రశ్నలు",

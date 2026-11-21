@@ -7,7 +7,7 @@ import type { GrandpaMood } from "../grandpa";
  * stories and chapters can be added without touching the UI.
  */
 
-export type SourceKind = "mahabharata" | "purana" | "upanishad" | "later-tradition";
+export type SourceKind = "mahabharata" | "purana" | "upanishad" | "later-tradition" | "minor-upanishad";
 
 /**
  * Rich text used in story pages and chapter overviews: each entry is one paragraph.
@@ -176,6 +176,8 @@ export interface Collection {
   subtitle: string;
   blurb: string;
   available: boolean;
+  /** Where its path lives (on the Me page). */
+  href: string;
   /** The same words in Telugu. */
   te?: { title: string; subtitle: string; blurb: string };
 }

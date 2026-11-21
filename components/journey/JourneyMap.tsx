@@ -85,7 +85,7 @@ function Stop({ stop, i, state }: { stop: JourneyStop; i: number; state: "done" 
   );
 }
 
-function Section({ stops, startIndex, states }: { stops: JourneyStop[]; startIndex: number; states: Map<string, "done" | "current" | "upcoming"> }) {
+export function Section({ stops, startIndex, states }: { stops: JourneyStop[]; startIndex: number; states: Map<string, "done" | "current" | "upcoming"> }) {
   return (
     // --trail-k narrows the path's curves on very small phones so nothing pokes off the screen.
     <div className="relative overflow-x-clip [--trail-k:0.55] min-[380px]:[--trail-k:0.85] sm:[--trail-k:1]">

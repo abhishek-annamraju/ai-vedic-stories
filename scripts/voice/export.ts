@@ -7,12 +7,18 @@
 import { CHAPTERS, STORIES } from "../../lib/content/ashtavakra";
 import { STORIES_TE } from "../../lib/content/ashtavakra/stories.te";
 import { CHAPTERS_TE } from "../../lib/content/ashtavakra/chapters.te";
+import { UPANISHAD_STORIES } from "../../lib/content/upanishads/stories";
+import { UPANISHAD_STORIES_TE } from "../../lib/content/upanishads/stories.te";
 import { chapterDeck, storyDeck } from "../../lib/deck";
 import { clipId, narrationInstructions, spokenText } from "../../lib/narration";
 import { toSpeech } from "../../lib/speech";
 
 const decks = [
-  ...STORIES.map((s) => storyDeck(s)), ...STORIES_TE.map((s) => storyDeck(s, "te")), ...CHAPTERS.map((c) => chapterDeck(c)),
+  ...STORIES.map((s) => storyDeck(s)),
+  ...STORIES_TE.map((s) => storyDeck(s, "te")),
+  ...CHAPTERS.map((c) => chapterDeck(c)),
+  ...UPANISHAD_STORIES.map((s) => storyDeck(s)),
+  ...UPANISHAD_STORIES_TE.map((s) => storyDeck(s, "te")),
   ...CHAPTERS_TE.map((c) => chapterDeck(c, "te", CHAPTERS.find((e) => e.number === c.number))),
 ];
 const lines = new Map<string, { id: string; text: string; instructions: string }>();

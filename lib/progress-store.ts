@@ -26,7 +26,8 @@ interface ProgressState {
   settings: Settings;
   /** The latest celebration to show; cleared once shown. Not persisted. */
   celebration: Milestone | null;
-  completeStory: (id: string, title: string, totalStories: number) => void;
+  /** groveIds: the Story Grove's stories, so finishing all of them gets the big celebration (other collections pass none). */
+  completeStory: (id: string, title: string, groveIds?: string[]) => void;
   completeChapter: (n: number, title: string, totalChapters: number) => void;
   setSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
   clearCelebration: () => void;
@@ -50,13 +51,14 @@ export const useProgress = create<ProgressState>()(
       chaptersDone: [],
       settings: DEFAULT_SETTINGS,
       celebration: null,
-      completeStory: (id, title, totalStories) => {
+      completeStory: (id, title, groveIds) => {
         const { storiesDone } = get();
         if (storiesDone.includes(id)) return;
         const next = [...storiesDone, id];
+        const groveDone = !!groveIds?.includes(id) && groveIds.every((g) => next.includes(g));
         set({
           storiesDone: next,
-          celebration: next.length === totalStories ? { kind: "grove-complete" } : { kind: "story", id, title },
+          celebration: groveDone ? { kind: "grove-complete" } : { kind: "story", id, title },
         });
       },
       completeChapter: (n, title, totalChapters) => {

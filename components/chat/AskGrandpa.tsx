@@ -14,6 +14,7 @@ import { detectPersonalInfo, MAX_QUESTION_LENGTH } from "@/lib/safety";
 import { useChat } from "@/lib/chat-store";
 import { isStoryScreen } from "@/lib/routes";
 import { getChapter, getStory } from "@/lib/content/ashtavakra";
+import UPANISHAD_INDEX from "@/lib/content/upanishads/generated/stories-index.json";
 import { isTelugu } from "@/lib/narration";
 
 type Msg = { from: "child"; text: string } | ({ from: "grandpa" } & GrandpaReply);
@@ -43,6 +44,11 @@ function useContextLabel(lang: Lang): { label?: string; title?: string } {
   const story = pathname.match(/^\/ashtavakra\/stories\/([^/]+)/);
   if (story) {
     const s = getStory(story[1]);
+    if (s) return { label: `Story: ${s.title}`, title: storyTitle(s.id, lang, s).title };
+  }
+  const upanishad = pathname.match(/^\/upanishads\/stories\/([^/]+)/);
+  if (upanishad) {
+    const s = UPANISHAD_INDEX.find((x) => x.id === upanishad[1]);
     if (s) return { label: `Story: ${s.title}`, title: storyTitle(s.id, lang, s).title };
   }
   const chapter = pathname.match(/^\/ashtavakra\/chapters\/(\d+)/);

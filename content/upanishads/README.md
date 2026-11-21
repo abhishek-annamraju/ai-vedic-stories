@@ -1,7 +1,7 @@
 # Stories from the Upanishads (next collection)
 
-**Status:** research catalogue in place; retellings to come. Nothing here is shown as a story yet — the app shows this
-collection as "coming next", with the planned stories from `research/04` (`lib/content/upanishads/plan.ts`).
+**Status:** live in the app — 57 stories (U01–U57) with Telugu twins in `te/`. The deliveries are kept as received in
+`incoming/`; `NN-stories-*.md` are converted from them (re-run the conversion if a delivery changes).
 
 ## What's here
 

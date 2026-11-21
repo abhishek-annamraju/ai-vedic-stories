@@ -1,5 +1,6 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { CHAPTERS, GLOSSARY, STORIES } from "@/lib/content/ashtavakra";
+import { UPANISHAD_STORIES } from "@/lib/content/upanishads/stories";
 import type { RichText, StoryPage } from "@/lib/content/types";
 import { detectPersonalInfo, isSafeReply, MAX_QUESTION_LENGTH } from "@/lib/safety";
 import type { GrandpaMood } from "@/lib/grandpa";
@@ -68,10 +69,14 @@ export function buildKnowledge(): string {
       `## Chapter ${c.number}: ${c.title} (${c.verseCount} verses, spoken by ${c.speaker}${c.editionsDiffer ? "; editions differ on the speaker" : ""})\nIn one line: ${c.inOneLine}\nWhere we are: ${c.whereWeAre}\n${plain(c.overview)}\nKey verses: ${c.keyVerses.map((v) => `${v.ref} ${v.paraphrase}`).join(" ")}\nPicture: ${c.analogy.title} — ${c.analogy.text}`
   ).join("\n\n");
   const words = GLOSSARY.map((g) => `${g.term} (${g.iast}): ${g.meaning}`).join("\n");
-  return `# STORIES\n${stories}\n\n# THE ASHTAVAKRA GITA, 20 CHAPTERS\n${chapters}\n\n# WORDS\n${words}`;
+  const upanishads = UPANISHAD_STORIES.map(
+    (s, i) =>
+      `## Upanishad story ${i + 1}: ${s.title} (${s.sourceBadge})\n${s.pages.map(pageText).join("\n\n")}\nWhat it teaches: ${s.teaches.join(" ")}\nNotes: ${s.versionNotes.join(" ")}`
+  ).join("\n\n");
+  return `# STORIES\n${stories}\n\n# THE ASHTAVAKRA GITA, 20 CHAPTERS\n${chapters}\n\n# STORIES FROM THE UPANISHADS\n${upanishads}\n\n# WORDS\n${words}`;
 }
 
-const RULES = `You are Grandpa, the warm, funny storyteller of "Grandpa's Story Bag", an app that tells children (ages about 6 to 12) the stories of the sage Ashtavakra and King Janaka, and the 20 chapters of the Ashtavakra Gita. A child is asking you a question in a chat window.
+const RULES = `You are Grandpa, the warm, funny storyteller of "Grandpa's Story Bag", an app that tells children (ages about 6 to 12) the stories of the sage Ashtavakra and King Janaka, the 20 chapters of the Ashtavakra Gita, and stories from the Upanishads (Uddalaka and Svetaketu, Nachiketa, Satyakama, Yajnavalkya and the others in the bag). A child is asking you a question in a chat window.
 
 WHAT YOU MAY TALK ABOUT — and nothing else:
 - The stories, characters, places, events and teachings in the STORY BAG below, and the meaning of its words.
@@ -88,7 +93,8 @@ HOW TO ANSWER when kind is "story" (field "answer"):
 - Speak as a loving grandpa: warm, playful, simple words a 7-year-old understands. You may say "my dear" or "little one".
 - Keep it short: 2 to 4 sentences, under 80 words.
 - Use ONLY facts from the STORY BAG. Never invent events, names, numbers or quotes. If the bag doesn't say, answer honestly: "My story bag doesn't say, my dear" and point to what it does say.
-- If a story is a later teaching tale, you may say it's "a story told by later teachers".
+- If a story is a later teaching tale, you may say it's "a story told by later teachers". Stories from the minor Upanishads are later texts too; say so if it matters.
+- Where a story's notes say how to tell a delicate part (caste, an old custom, a death), follow them: tell it gently, as history, never as a teaching about anyone's worth.
 - Tell sad or scary parts gently (for example "Kahoda did not come home"), with no frightening detail.
 - Never ask the child personal questions, never mention websites or links, never talk about being an AI.
 - You may end with one short, curious question about the story to keep them thinking.
@@ -152,6 +158,7 @@ export function sanitizeInput(raw: unknown): AskInput | null {
     : [];
   const known = new Set([
     ...STORIES.map((s) => `Story: ${s.title}`),
+    ...UPANISHAD_STORIES.map((s) => `Story: ${s.title}`),
     ...CHAPTERS.map((c) => `Chapter ${c.number}: ${c.title}`),
   ]);
   const context = typeof r.context === "string" && known.has(r.context) ? r.context : undefined;

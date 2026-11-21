@@ -9,6 +9,7 @@ import { useHasMounted } from "@/lib/useHasMounted";
 import { useLang } from "@/lib/useLang";
 import type { Lang } from "@/lib/i18n";
 import { chapterTitle, storyTitle } from "@/lib/story-titles";
+import { PATH_HREF, UPANISHADS_HREF } from "@/lib/routes";
 import { StoryDeck } from "./StoryDeck";
 
 type Next = { href: string; title: string } | undefined;
@@ -17,7 +18,17 @@ type Next = { href: string; title: string } | undefined;
  * Tells one story in the reader's language. Every translation has exactly the same cards as the English story,
  * so switching language mid-story keeps the child's place.
  */
-export function TellStory({ story, translations, next }: { story: Story; translations: Partial<Record<Lang, Story>>; next: Next }) {
+export function TellStory({
+  story,
+  translations,
+  next,
+  collection = "ashtavakra",
+}: {
+  story: Story;
+  translations: Partial<Record<Lang, Story>>;
+  next: Next;
+  collection?: "ashtavakra" | "upanishads";
+}) {
   const lang = useLang();
   const told = translations[lang] ?? story;
   const deck = useMemo(() => storyDeck(told, translations[lang] ? lang : "en"), [told, translations, lang]);
@@ -25,12 +36,16 @@ export function TellStory({ story, translations, next }: { story: Story; transla
   const mounted = useHasMounted();
   const done = useProgress((s) => s.storiesDone.includes(story.id));
   const completeStory = useProgress((s) => s.completeStory);
-  const onComplete = useCallback(() => completeStory(story.id, story.title, STORIES.length), [completeStory, story]);
+  // Only the Story Grove (the Ashtavakra stories) has a whole-path celebration.
+  const onComplete = useCallback(
+    () => completeStory(story.id, story.title, collection === "ashtavakra" ? STORIES.map((s) => s.id) : undefined),
+    [completeStory, story, collection]
+  );
   // Until the saved language is known, the card's words stay hidden (see .lang-pending in globals.css) so a
   // Telugu reader never sees a flash of English.
   return (
     <div className={mounted ? undefined : "lang-pending"}>
-      <StoryDeck deck={deck} next={nextTold} completed={mounted && done} onComplete={onComplete} />
+      <StoryDeck deck={deck} next={nextTold} completed={mounted && done} onComplete={onComplete} backHref={collection === "upanishads" ? UPANISHADS_HREF : PATH_HREF} />
     </div>
   );
 }

@@ -275,6 +275,8 @@ for (const collection of ["upanishads"]) {
   mkdirSync(out, { recursive: true });
   const own = parseStories(src);
   writeFileSync(join(out, "stories.json"), JSON.stringify(own, null, 2) + "\n");
+  // A light list for the path and links, so pages that only show titles don't load every story's words.
+  writeFileSync(join(out, "stories-index.json"), JSON.stringify(own.map(({ id, title, subtitle, sourceBadge }) => ({ id, title, subtitle, sourceBadge })), null, 2) + "\n");
   const langs = readdirSync(src, { withFileTypes: true }).filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name)).map((d) => d.name);
   for (const lang of langs) {
     const words = parseStories(join(src, lang)).map(({ id, title, subtitle, sourceBadge, pages, reflection, teaches }) => ({ id, title, subtitle, sourceBadge, pages, reflection, teaches }));

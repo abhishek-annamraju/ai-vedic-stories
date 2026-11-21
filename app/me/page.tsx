@@ -1,12 +1,16 @@
 import { MyStoryBag } from "@/components/account/MyStoryBag";
 import { SettingsPanel } from "@/components/settings/SettingsPanel";
 import { MyPath } from "@/components/journey/MyPath";
+import { UpanishadPath } from "@/components/journey/UpanishadPath";
 import { GrandpaSays } from "@/components/grandpa/Grandpa";
 import { T } from "@/components/ui/T";
 
 export const metadata = { title: "Me — Grandpa’s Story Bag" };
 
-/** Everything about "me" in one place: my path of stories, my story bag (name and lotuses), and my settings. */
+/**
+ * Everything about "me" in one place: my paths of stories (the Ashtavakra Gita, then the Upanishad stories), my story
+ * bag (name and lotuses), and my settings.
+ */
 export default function MePage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6">
@@ -15,6 +19,10 @@ export default function MePage() {
           🪷 <T en="My path" te="నా దారి" />
         </h1>
         <MyPath />
+      </section>
+
+      <section id="upanishads" aria-label="Stories from the Upanishads" className="mt-12 scroll-mt-20">
+        <UpanishadPath />
       </section>
 
       <section id="bag" aria-labelledby="bag-title" className="mx-auto mt-12 max-w-xl scroll-mt-20">

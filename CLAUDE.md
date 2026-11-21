@@ -27,7 +27,8 @@ with exactly the same structure. In Telugu mode every word changes language exce
 - Key verses show our own paraphrase. Richards' public-domain wording is added ONLY when fetched from
   realization.org / Wikisource (or supplied with sources); otherwise it stays TODO. Never reconstruct it from memory.
   Never paste copyrighted modern translations (Nityaswarupananda, Chinmayananda, Byrom, Osho…).
-- Every story shows its source. Later tradition is labelled "Later teaching tale — not in the Mahabharata".
+- Every story shows its source. Later tradition is labelled "Later teaching tale — not in the Mahabharata";
+  stories from the minor Upanishads are labelled "Minor Upanishad — later text".
 - Say "leather-workers / cobblers", never the caste term. Present historical attitudes as history, not teaching.
 - Don't invent content. Interactive pages copy their text verbatim from the markdown (a test enforces this).
 
@@ -35,7 +36,7 @@ with exactly the same structure. In Telugu mode every word changes language exce
 tells — stories and Gita chapters — is a deck of parchment cards (`lib/deck.ts` → `components/deck/StoryDeck.tsx`):
 Grandpa big on the left, the card on the right, Read to me · dots · Next below. A story screen is exactly one screen
 tall — never a page scroll (cards shrink their text to fit). One moment per card. Every story beat has a hand-picked Grandpa mood (`BEAT_MOODS` in
-`lib/content/ashtavakra/stories.ts`; the build fails if counts don't match). Reaching "The End" completes the story.
+`lib/content/ashtavakra/stories.ts` and `lib/content/upanishads/moods.ts`; the build fails if counts don't match). Reaching "The End" completes the story.
 
 **Progress:** a lotus blooms on the path when a story reaches The End. No points, coins, streaks or
 locks. Small celebration for a story/chapter, bigger only for finishing the Story Grove or the whole Gita.
