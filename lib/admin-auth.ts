@@ -8,19 +8,26 @@ export const ADMIN_COOKIE = "story_bag_admin";
 
 const sha = (s: string) => createHash("sha256").update(s).digest();
 
-/** Constant-time check of a typed passkey. A missing or very short configured passkey never matches. */
+/** The configured passkey, any length; surrounding spaces or a stray newline from the hosting dashboard are ignored. */
+export function configuredPasskey(raw: string | undefined) {
+  const k = raw?.trim();
+  return k ? k : undefined;
+}
+
+/** Constant-time check of a typed passkey. With no passkey configured, nothing matches. */
 export function passkeyMatches(typed: string, configured: string | undefined) {
-  if (!configured || configured.length < 8 || typeof typed !== "string") return false;
-  return timingSafeEqual(sha(typed), sha(configured));
+  const key = configuredPasskey(configured);
+  if (!key || typeof typed !== "string") return false;
+  return timingSafeEqual(sha(typed.trim()), sha(key));
 }
 
 /** The cookie value that proves an admin logged in with the current passkey. */
-export function adminToken(configured: string) {
-  return createHmac("sha256", configured).update("grandpas-story-bag-admin-v1").digest("base64url");
+export function adminToken(configured: string | undefined) {
+  return createHmac("sha256", configuredPasskey(configured) ?? "").update("grandpas-story-bag-admin-v1").digest("base64url");
 }
 
 export function tokenMatches(cookie: string | undefined, configured: string | undefined) {
-  if (!cookie || !configured || configured.length < 8) return false;
+  if (!cookie || !configuredPasskey(configured)) return false;
   const want = Buffer.from(adminToken(configured));
   const got = Buffer.from(cookie);
   return got.length === want.length && timingSafeEqual(got, want);

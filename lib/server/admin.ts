@@ -1,11 +1,11 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { ADMIN_COOKIE, tokenMatches } from "@/lib/admin-auth";
+import { ADMIN_COOKIE, configuredPasskey, tokenMatches } from "@/lib/admin-auth";
 import { ensureTables, getPool, hasDatabase } from "./db";
 import { STORIES } from "@/lib/content/ashtavakra";
 import { UPANISHAD_STORIES } from "@/lib/content/upanishads/stories";
 
-export const adminConfigured = () => Boolean(process.env.ADMIN_PASSKEY && process.env.ADMIN_PASSKEY.length >= 8);
+export const adminConfigured = () => Boolean(configuredPasskey(process.env.ADMIN_PASSKEY));
 
 export async function isAdmin() {
   return tokenMatches((await cookies()).get(ADMIN_COOKIE)?.value, process.env.ADMIN_PASSKEY);

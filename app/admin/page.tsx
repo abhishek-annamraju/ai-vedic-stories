@@ -44,8 +44,9 @@ export default async function AdminPage() {
       <div className="mx-auto max-w-xl px-4 py-8" lang="en">
         {header}
         <p className="card mt-6 p-5">
-          The admin page isn’t set up yet. Add an <code>ADMIN_PASSKEY</code> environment variable (8 or more characters) on the
-          server, then redeploy.
+          The admin page isn’t set up yet. Add an <code>ADMIN_PASSKEY</code> environment variable (any passkey you like) on the
+          server, then redeploy. On Vercel, make sure it is switched on for the environment you are viewing (Production and/or
+          Preview).
         </p>
       </div>
     );
