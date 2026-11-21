@@ -11,9 +11,9 @@ and wired into the app. The build does not read this folder.
 | R02 | U07–U11 Katha, Kena, Taittiriya | received |
 | R03 | U12–U16 Chandogya 4 and 1 | received |
 | R04 | U17–U21 Chandogya 5, 7, 8 | received |
-| R05 | U22–U25 Brihadaranyaka 1, 2, 5 | waiting |
-| R06 | U26–U29 Brihadaranyaka 3–4 | waiting |
-| R07 | U30–U33 Prashna, Mundaka | waiting |
-| R08 | U34–U38 Aitareya, Chandogya 1 | waiting |
-| R09 | U39–U42 Kaushitaki, Maitri | waiting |
+| R05 | U22–U25 Brihadaranyaka 1, 2, 5 | received |
+| R06 | U26–U29 Brihadaranyaka 3–4 | received |
+| R07 | U30–U33 Prashna, Mundaka | received |
+| R08 | U34–U38 Aitareya, Chandogya 1 | received |
+| R09 | U39–U42 Kaushitaki, Maitri | received |
 | R10 | U43–U57 minor Upanishads | waiting |
